@@ -3,5 +3,10 @@
 
 This repository is a boiler palte for a Express web Application. 
 
-It is using ES Modules rather than commonJS, and has a directory structure that seperates our responsiblities and concerns. 
+It is using ES Modules rather than commonJS, and has a directory structure that seperates our responsiblities and concerns.
+
+Group Members-
+S M Tanvir Ferdaws; S.I.D.- 22104706.
+Weixin He; S.I.D.- 20303206.
+Bigyan Shrestha; S.I.D.- 22157609
 
