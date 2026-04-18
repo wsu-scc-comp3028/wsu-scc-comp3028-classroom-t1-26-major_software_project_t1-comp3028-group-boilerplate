@@ -1,31 +1,49 @@
 import express from 'express';
 import debug from 'debug';
 import * as server from './config/server.js';
-import { homeRouter } from './routes/home.js';
+import userRoutes from './routes/userRoutes.js';
 
-// Setup debug module to spit out all messages
-// Do `npn start` to see the debug messages
 export const codeTrace = debug('comp3028:server');
 
-// Start the app
 export const app = express();
-server.setup(app)
+server.setup(app);
 
-// Register any middleware here
+app.use(express.json());
 
-// Register routers here
-app.use('/', homeRouter);
+app.use('/api/users', userRoutes);
 
-// Not encouraged, but this is a simple example of how to register a route without a router.
-app.get('/test', (req, res) => {
-  res.send('Test');
+app.get('/', (req, res) => {
+  res.send('API is running');
 });
+app.get('/create-test-user', async (req, res) => {
+  const bcrypt = (await import('bcrypt')).default;
+  const { users } = await import('./models/userModel.js');
 
-// ####################################### No need to modify below this line #######################################
-// Start the server
+  const email = 'test@test.com';
+
+  const existingUser = users.find((user) => user.email === email);
+  if (existingUser) {
+    return res.status(400).json({ message: 'Email already exists' });
+  }
+
+  const hashedPassword = await bcrypt.hash('123456', 10);
+
+  const newUser = {
+    id: users.length + 1,
+    name: 'Sukhman',
+    email,
+    password: hashedPassword
+  };
+
+  users.push(newUser);
+
+  res.status(201).json({
+    message: 'User created successfully',
+    user: newUser
+  });
+});
 server.errorHandling(app);
-export const runningServer = app.listen(server.port, () => {
-  console.log(`Example app listening on port http://127.0.0.1:${server.port}`);
-  debug('testing');
-});
 
+export const runningServer = app.listen(server.port, () => {
+  console.log(`Server running at http://127.0.0.1:${server.port}`);
+});
