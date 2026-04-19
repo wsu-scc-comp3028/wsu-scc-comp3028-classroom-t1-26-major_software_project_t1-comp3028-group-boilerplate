@@ -24,7 +24,7 @@ app.set("view engine", "ejs");
 
 // Register routers here
 app.use('/', homeRouter);
-app.use('/profile', profileRoutes);
+app.use('/profiles', profileRoutes);
 app.use('/skills', skillRoutes);
 
 // Not encouraged, but this is a simple example of how to register a route without a router.
