@@ -2,6 +2,8 @@ import express from 'express';
 import debug from 'debug';
 import * as server from './config/server.js';
 import { homeRouter } from './routes/home.js';
+import profileRoutes from './routes/profileRoutes.js'
+import skillRoutes from './routes/skillRoutes.js'
 
 // Setup debug module to spit out all messages
 // Do `npn start` to see the debug messages
@@ -12,9 +14,18 @@ export const app = express();
 server.setup(app)
 
 // Register any middleware here
+app.use(express.json());
+app.use(express.urlencoded({ extended:true }));
+app.use(express.static("public"));
+
+app.set("view engine", "ejs");
+
+
 
 // Register routers here
 app.use('/', homeRouter);
+app.use('/profile', profileRoutes);
+app.use('/skills', skillRoutes);
 
 // Not encouraged, but this is a simple example of how to register a route without a router.
 app.get('/test', (req, res) => {
