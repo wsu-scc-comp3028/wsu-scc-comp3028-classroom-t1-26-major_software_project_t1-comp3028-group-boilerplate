@@ -16,13 +16,13 @@ export const addSkill = (req, res) => {
       });
     }
 
-    const existingSkill = skills.find(
-      (skill) =>
-        skill.user_id === user_id &&
-        skill.skill_name.toLowerCase() === skill_name.toLowerCase()
+    const existing = skills.find(
+      (s) =>
+        s.user_id === user_id &&
+        s.skill_name.toLowerCase() === skill_name.toLowerCase()
     );
 
-    if (existingSkill) {
+    if (existing) {
       return res.status(400).json({
         message: 'Skill already exists for this user'
       });
@@ -41,6 +41,7 @@ export const addSkill = (req, res) => {
       message: 'Skill added successfully',
       skill: newSkill
     });
+
   } catch (error) {
     return res.status(500).json({ message: 'Server error' });
   }

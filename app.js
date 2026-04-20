@@ -7,16 +7,21 @@ export const app = express();
 server.setup(app);
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(express.static('public'));
 
 app.use('/api/users', userRoutes);
 app.use('/api/skills', skillRoutes);
 
 app.get('/', (req, res) => {
-  res.send('API is running');
+  res.sendFile(process.cwd() + '/public/skill.html');
 });
 
 server.errorHandling(app);
 
-app.listen(server.port, () => {
-  console.log(`Server running at http://127.0.0.1:${server.port}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(server.port, () => {
+    console.log(`Server running at http://127.0.0.1:${server.port}`);
+  });
+}
