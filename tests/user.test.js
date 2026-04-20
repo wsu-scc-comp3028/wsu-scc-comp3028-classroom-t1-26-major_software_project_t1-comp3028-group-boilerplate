@@ -1,49 +1,50 @@
-const request = require('supertest');
-const app = require('../app');
+import request from 'supertest';
+import { app } from '../app.js';
 
-describe('User API', () => {
+describe('REQ1 Create Profile', () => {
+  test('should create a profile with valid data', async () => {
+    const res = await request(app)
+      .post('/api/users/register')
+      .send({
+        name: 'Sukhman',
+        email: 'sukhman@test.com',
+        password: '123456'
+      });
 
-    test('should create a new user', async () => {
-        const res = await request(app)
-            .post('/api/users/register')
-            .send({
-                name: "Test User",
-                email: "test1@email.com",
-                password: "123456"
-            });
+    expect(res.statusCode).toBe(201);
+    expect(res.body.message).toBe('User created successfully');
+    expect(res.body.user.email).toBe('sukhman@test.com');
+  });
 
-        expect(res.statusCode).toBe(201);
-        expect(res.body.user.email).toBe("test1@email.com");
-    });
+  test('should return error if fields are empty', async () => {
+    const res = await request(app)
+      .post('/api/users/register')
+      .send({
+        email: 'missingname@test.com'
+      });
 
-    test('should not allow duplicate email', async () => {
-        await request(app)
-            .post('/api/users/register')
-            .send({
-                name: "Test User",
-                email: "duplicate@email.com",
-                password: "123456"
-            });
+    expect(res.statusCode).toBe(400);
+    expect(res.body.message).toBe('All fields are required');
+  });
 
-        const res = await request(app)
-            .post('/api/users/register')
-            .send({
-                name: "Test User2",
-                email: "duplicate@email.com",
-                password: "123456"
-            });
+  test('should not allow duplicate email', async () => {
+    await request(app)
+      .post('/api/users/register')
+      .send({
+        name: 'User One',
+        email: 'duplicate@test.com',
+        password: '123456'
+      });
 
-        expect(res.statusCode).toBe(400);
-    });
+    const res = await request(app)
+      .post('/api/users/register')
+      .send({
+        name: 'User Two',
+        email: 'duplicate@test.com',
+        password: 'abcdef'
+      });
 
-    test('should fail if fields missing', async () => {
-        const res = await request(app)
-            .post('/api/users/register')
-            .send({
-                email: "noName@email.com"
-            });
-
-        expect(res.statusCode).toBe(400);
-    });
-
+    expect(res.statusCode).toBe(400);
+    expect(res.body.message).toBe('Email already exists');
+  });
 });
