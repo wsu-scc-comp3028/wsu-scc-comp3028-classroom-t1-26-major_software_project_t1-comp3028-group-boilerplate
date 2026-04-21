@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> – CareerLaunch</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; padding: 24px 16px; }
+    .page-wrapper { max-width: 860px; margin: 0 auto; }
+    nav { margin-bottom: 20px; }
+    nav a { margin-right: 16px; color: #0055a5; text-decoration: none; font-size: 0.9rem; }
+    nav a:hover { text-decoration: underline; }
+    h1 { color: #0055a5; margin-bottom: 6px; }
+    .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 24px; }
+
+    .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 0.9rem; }
+    .alert-success { background: #d5f5e3; color: #1e8449; border: 1px solid #27ae60; }
+    .alert-error   { background: #fde8e8; color: #c0392b; border: 1px solid #e74c3c; }
+
+    .form-card {
+      background: white; border-radius: 8px; padding: 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 32px;
+    }
+    .form-card h2 { color: #0055a5; margin-bottom: 20px; font-size: 1.1rem; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 0.9rem; color: #444; }
+    select, input {
+      width: 100%; padding: 9px 12px; border: 1px solid #ccc;
+      border-radius: 4px; font-size: 0.95rem; margin-bottom: 16px;
+    }
+    button[type="submit"] {
+      background: #0055a5; color: white; border: none;
+      padding: 10px 24px; border-radius: 5px; font-size: 1rem; cursor: pointer;
+    }
+    button[type="submit"]:hover { background: #003d7a; }
+
+    .section-title {
+      font-size: 1.1rem; font-weight: bold; color: #0055a5;
+      margin-bottom: 16px; padding-bottom: 6px;
+      border-bottom: 2px solid #dce4f0;
+    }
+    table {
+      width: 100%; border-collapse: collapse; background: white;
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    thead th { background: #0055a5; color: white; padding: 12px 16px; text-align: left; font-size: 0.9rem; }
+    tbody td { padding: 10px 16px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f7faff; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: bold; }
+    .badge.workshop   { background: #d5f5e3; color: #1e8449; }
+    .badge.assessment { background: #d6eaf8; color: #1a5276; }
+    .empty { text-align: center; padding: 24px; color: #999; font-style: italic; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav>
+    <a href="/">← Home</a>
+    <a href="/analytics/dashboard">Dashboard</a>
+    <a href="/analytics/log-activity">Log Activity</a>
+    <a href="/analytics/cohort">Advisor View</a>
+  </nav>
+
+  <h1>📝 Log Completed Activity</h1>
+  <p class="subtitle">Submit a completed workshop or assessment to update your skill scores automatically (REQ-002).</p>
+
+  <% if (success) { %><div class="alert alert-success">✅ <%= success %></div><% } %>
+  <% if (error) { %><div class="alert alert-error">⚠️ <%= error %></div><% } %>
+
+  <div class="form-card">
+    <h2>New Activity</h2>
+    <form method="POST" action="/analytics/log-activity">
+      <label>Activity Type</label>
+      <select name="eventType" required>
+        <option value="">— Select type —</option>
+        <option value="workshop_attended">Workshop Attended</option>
+        <option value="assessment_completed">Assessment Completed</option>
+      </select>
+
+      <label>Skill Category</label>
+      <select name="skillCategory" required>
+        <option value="">— Select skill —</option>
+        <option value="Communication">Communication</option>
+        <option value="Technical">Technical</option>
+        <option value="Teamwork">Teamwork</option>
+        <option value="Leadership">Leadership</option>
+        <option value="Problem Solving">Problem Solving</option>
+      </select>
+
+      <label>Description</label>
+      <input type="text" name="description" placeholder="e.g. Public Speaking Workshop" required />
+
+      <label>Points Awarded</label>
+      <input type="number" name="pointsAwarded" min="1" max="100" placeholder="e.g. 15" required />
+
+      <button type="submit">Log Activity</button>
+    </form>
+  </div>
+
+  <p class="section-title">Recent Activity Log</p>
+  <% if (recentLogs.length === 0) { %>
+    <p class="empty">No activities logged yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr><th>Description</th><th>Type</th><th>Skill</th><th>Points</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        <% recentLogs.forEach(function(log) { %>
+          <tr>
+            <td><%= log.description %></td>
+            <td>
+              <span class="badge <%= log.eventType === 'workshop_attended' ? 'workshop' : 'assessment' %>">
+                <%= log.eventType === 'workshop_attended' ? 'Workshop' : 'Assessment' %>
+              </span>
+            </td>
+            <td><%= log.skillCategory %></td>
+            <td>+<%= log.pointsAwarded %></td>
+            <td><%= new Date(log.timestamp).toLocaleDateString('en-AU') %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+</body>
+</html>

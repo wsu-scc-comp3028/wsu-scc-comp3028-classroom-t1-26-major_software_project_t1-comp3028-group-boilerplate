@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> – CareerLaunch</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; padding: 24px 16px; }
+    .page-wrapper { max-width: 960px; margin: 0 auto; }
+    nav { margin-bottom: 20px; }
+    nav a { margin-right: 16px; color: #0055a5; text-decoration: none; font-size: 0.9rem; }
+    nav a:hover { text-decoration: underline; }
+    h1 { color: #0055a5; margin-bottom: 6px; }
+    .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 24px; }
+
+    .controls {
+      background: white; border-radius: 8px; padding: 20px 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 24px;
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end;
+    }
+    .controls label { display: block; font-size: 0.85rem; font-weight: bold; color: #444; margin-bottom: 4px; }
+    .controls select, .controls input {
+      padding: 8px 12px; border: 1px solid #ccc;
+      border-radius: 4px; font-size: 0.9rem;
+    }
+    .controls button {
+      background: #0055a5; color: white; border: none;
+      padding: 9px 20px; border-radius: 4px; font-size: 0.9rem; cursor: pointer;
+    }
+    .controls button:hover { background: #003d7a; }
+    .controls a {
+      color: #c0392b; font-size: 0.85rem; text-decoration: none; align-self: center;
+    }
+
+    .section-title {
+      font-size: 1.1rem; font-weight: bold; color: #0055a5;
+      margin-bottom: 16px; padding-bottom: 6px;
+      border-bottom: 2px solid #dce4f0;
+    }
+    table {
+      width: 100%; border-collapse: collapse; background: white;
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    thead th { background: #0055a5; color: white; padding: 12px 16px; text-align: left; font-size: 0.9rem; }
+    tbody td { padding: 10px 16px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f7faff; }
+    .score { font-weight: bold; }
+    .score.danger  { color: #c0392b; }
+    .score.warning { color: #d68910; }
+    .score.success { color: #1e8449; }
+    a.student-link { color: #0055a5; text-decoration: none; font-weight: bold; }
+    a.student-link:hover { text-decoration: underline; }
+    .empty { text-align: center; padding: 32px; color: #999; font-style: italic; background: white; border-radius: 8px; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav>
+    <a href="/">← Home</a>
+    <a href="/analytics/dashboard">Dashboard</a>
+    <a href="/analytics/log-activity">Log Activity</a>
+    <a href="/analytics/cohort">Advisor View</a>
+  </nav>
+
+  <h1>👥 Cohort Progress View</h1>
+  <p class="subtitle">Career advisor view — monitor all students' readiness and engagement (REQ-003).</p>
+
+  <!-- REQ-003 AC §2,4: Sort and filter controls -->
+  <form class="controls" method="GET" action="/analytics/cohort">
+    <div>
+      <label>Sort By</label>
+      <select name="sortBy">
+        <option value="fullName"      <%= sortBy === 'fullName'       ? 'selected' : '' %>>Name</option>
+        <option value="readinessScore"<%= sortBy === 'readinessScore' ? 'selected' : '' %>>Readiness Score ↑</option>
+        <option value="activityCount" <%= sortBy === 'activityCount'  ? 'selected' : '' %>>Most Active</option>
+      </select>
+    </div>
+    <div>
+      <label>Filter — Readiness Below (%)</label>
+      <input type="number" name="filterBelow" min="0" max="100"
+             placeholder="e.g. 30" value="<%= filterBelow ?? '' %>" />
+    </div>
+    <button type="submit">Apply</button>
+    <% if (filterBelow) { %>
+      <a href="/analytics/cohort">✕ Clear filter</a>
+    <% } %>
+  </form>
+
+  <p class="section-title">Students (<%= students.length %>)</p>
+
+  <% if (students.length === 0) { %>
+    <div class="empty">No students match the current filter.</div>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Readiness Score</th>
+          <th>Activities Completed</th>
+          <th>Last Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% students.forEach(function(s) { %>
+          <%
+            const colour = s.readinessScore >= 70 ? 'success' : s.readinessScore >= 40 ? 'warning' : 'danger';
+          %>
+          <tr>
+            <td>
+              <!-- REQ-003 AC §3: click name to see detailed student view -->
+              <a class="student-link" href="/analytics/cohort/<%= s.userID %>"><%= s.fullName %></a>
+            </td>
+            <td><span class="score <%= colour %>"><%= s.readinessScore %>%</span></td>
+            <td><%= s.activityCount %></td>
+            <td><%= s.lastActivity ? new Date(s.lastActivity).toLocaleDateString('en-AU') : 'No activity yet' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+</body>
+</html>

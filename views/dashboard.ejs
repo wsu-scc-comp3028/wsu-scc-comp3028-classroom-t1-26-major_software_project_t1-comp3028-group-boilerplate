@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> – CareerLaunch</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      padding: 24px 16px;
+    }
+
+    /* ── Layout ── */
+    .page-wrapper { max-width: 960px; margin: 0 auto; }
+
+    /* ── Nav ── */
+    nav { margin-bottom: 20px; }
+    nav a {
+      margin-right: 16px; color: #0055a5; text-decoration: none;
+      font-size: 0.9rem;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    /* ── Page header ── */
+    .page-header { margin-bottom: 24px; }
+    .page-header h1 { font-size: 1.6rem; color: #0055a5; }
+    .page-header p  { color: #666; margin-top: 4px; font-size: 0.95rem; }
+
+    /* ── Readiness Score card ── */
+    .readiness-card {
+      background: #0055a5; color: white;
+      border-radius: 10px; padding: 28px 32px;
+      display: flex; align-items: center; gap: 32px;
+      margin-bottom: 28px;
+    }
+    .readiness-circle {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .readiness-circle .score-num { font-size: 2rem; font-weight: bold; line-height: 1; }
+    .readiness-circle .score-pct { font-size: 0.85rem; opacity: 0.8; }
+    .readiness-info h2 { font-size: 1.2rem; margin-bottom: 6px; }
+    .readiness-info p  { font-size: 0.9rem; opacity: 0.85; }
+
+    /* ── Section titles ── */
+    .section-title {
+      font-size: 1.1rem; font-weight: bold; color: #0055a5;
+      margin-bottom: 16px; padding-bottom: 6px;
+      border-bottom: 2px solid #dce4f0;
+    }
+
+    /* ── Skill progress bars ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .skill-card {
+      background: white; border-radius: 8px; padding: 16px 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      text-decoration: none; color: inherit;
+      border: 2px solid transparent;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      display: block;
+    }
+    .skill-card:hover, .skill-card.active {
+      border-color: #0055a5;
+      box-shadow: 0 2px 8px rgba(0,85,165,0.18);
+    }
+    .skill-card.active { background: #eef4fc; }
+    .skill-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 10px;
+    }
+    .skill-name  { font-weight: bold; font-size: 0.95rem; }
+    .skill-score { font-size: 1.05rem; font-weight: bold; }
+    .skill-score.danger  { color: #c0392b; }
+    .skill-score.warning { color: #d68910; }
+    .skill-score.success { color: #1e8449; }
+
+    /* Progress bar */
+    .progress-track {
+      background: #e8ecf0; border-radius: 999px; height: 10px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .progress-fill.danger  { background: #e74c3c; }
+    .progress-fill.warning { background: #f39c12; }
+    .progress-fill.success { background: #27ae60; }
+    .skill-updated {
+      font-size: 0.78rem; color: #999; margin-top: 6px;
+    }
+
+    /* ── Filter badge ── */
+    .filter-banner {
+      background: #eef4fc; border: 1px solid #c0d6f5;
+      border-radius: 6px; padding: 10px 16px;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px; font-size: 0.9rem; color: #0055a5;
+    }
+    .filter-banner a {
+      margin-left: auto; color: #c0392b;
+      text-decoration: none; font-size: 0.85rem; font-weight: bold;
+    }
+    .filter-banner a:hover { text-decoration: underline; }
+
+    /* ── Activity log ── */
+    .activity-section { margin-bottom: 32px; }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: white; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    thead th {
+      background: #0055a5; color: white;
+      padding: 12px 16px; text-align: left; font-size: 0.9rem;
+    }
+    tbody td { padding: 10px 16px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f7faff; }
+    .empty-msg {
+      text-align: center; padding: 32px; color: #999;
+      font-style: italic; background: white; border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Event type badge */
+    .badge {
+      display: inline-block; padding: 2px 8px;
+      border-radius: 999px; font-size: 0.78rem; font-weight: bold;
+    }
+    .badge.workshop    { background: #d5f5e3; color: #1e8449; }
+    .badge.assessment  { background: #d6eaf8; color: #1a5276; }
+
+    /* ── Score trend ── */
+    .trend-section { margin-bottom: 32px; }
+    .trend-chart-wrap {
+      background: white; border-radius: 8px; padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .readiness-card { flex-direction: column; text-align: center; }
+      thead { display: none; }
+      tbody tr { display: block; margin-bottom: 12px;
+        border: 1px solid #ddd; border-radius: 6px; padding: 8px; }
+      tbody td { display: block; border: none; padding: 4px 8px; }
+      tbody td::before { content: attr(data-label) ": "; font-weight: bold; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <nav>
+    <a href="/">← Home</a>
+    <a href="/analytics/dashboard">Dashboard</a>
+  </nav>
+
+  <!-- Page header -->
+  <div class="page-header">
+    <h1>📊 Skill Progress Dashboard</h1>
+    <p>Welcome, <strong><%= user.fullName %></strong> — here's your current employability snapshot.</p>
+  </div>
+
+  <!-- ── REQ-001 AC §2: Readiness Score ─────────────────────────────────── -->
+  <div class="readiness-card">
+    <div class="readiness-circle">
+      <span class="score-num"><%= readinessScore %></span>
+      <span class="score-pct">/ 100</span>
+    </div>
+    <div class="readiness-info">
+      <h2>Overall Readiness Score</h2>
+      <p>
+        Your readiness score is the average of all five skill categories.
+        <% if (readinessScore >= 70) { %>
+          You're well on your way — keep building on your strengths!
+        <% } else if (readinessScore >= 40) { %>
+          Good progress. Focus on your lower-scoring skills to push higher.
+        <% } else { %>
+          You're just getting started — log activities to grow your score.
+        <% } %>
+      </p>
+    </div>
+  </div>
+
+  <!-- ── REQ-001 AC §1: Skill scores as progress bars ──────────────────── -->
+  <p class="section-title">Skills Breakdown — click a card to filter activities below</p>
+  <div class="skills-grid">
+    <% skills.forEach(function(skill) { %>
+      <%
+        const isActive = selectedCategory === skill.skillCategory;
+        const href = isActive
+          ? '/analytics/dashboard'
+          : '/analytics/dashboard?category=' + encodeURIComponent(skill.skillCategory);
+      %>
+      <a href="<%= href %>"
+         class="skill-card <%= isActive ? 'active' : '' %>"
+         aria-label="<%= skill.skillCategory %>: <%= skill.currentScore %> out of 100<%= isActive ? ', click to clear filter' : ', click to see contributing activities' %>">
+        <div class="skill-header">
+          <span class="skill-name"><%= skill.skillCategory %></span>
+          <span class="skill-score <%= skill.colour %>"><%= skill.currentScore %></span>
+        </div>
+        <div class="progress-track" role="progressbar"
+             aria-valuenow="<%= skill.currentScore %>" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill <%= skill.colour %>"
+               style="width: <%= skill.currentScore %>%"></div>
+        </div>
+        <% if (skill.lastUpdated) { %>
+          <p class="skill-updated">Last updated: <%= new Date(skill.lastUpdated).toLocaleDateString('en-AU') %></p>
+        <% } else { %>
+          <p class="skill-updated">No activities logged yet</p>
+        <% } %>
+      </a>
+    <% }) %>
+  </div>
+
+  <!-- ── REQ-001 AC §3: Activity log (filtered by category if selected) ── -->
+  <div class="activity-section">
+
+    <% if (selectedCategory) { %>
+      <div class="filter-banner">
+        🔍 Showing activities for <strong><%= selectedCategory %></strong>
+        <a href="/analytics/dashboard">✕ Clear filter</a>
+      </div>
+    <% } %>
+
+    <p class="section-title">
+      <%= selectedCategory ? selectedCategory + ' Activities' : 'All Activity Log' %>
+      (<%= activityLog.length %>)
+    </p>
+
+    <% if (activityLog.length === 0) { %>
+      <div class="empty-msg">No activities found<%= selectedCategory ? ' for ' + selectedCategory : '' %>.</div>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th>Type</th>
+            <th>Skill Category</th>
+            <th>Points</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% activityLog.forEach(function(log) { %>
+            <tr>
+              <td data-label="Activity"><%= log.description %></td>
+              <td data-label="Type">
+                <% const isWorkshop = log.eventType === 'workshop_attended'; %>
+                <span class="badge <%= isWorkshop ? 'workshop' : 'assessment' %>">
+                  <%= isWorkshop ? 'Workshop' : 'Assessment' %>
+                </span>
+              </td>
+              <td data-label="Skill"><%= log.skillCategory %></td>
+              <td data-label="Points">+<%= log.pointsAwarded %></td>
+              <td data-label="Date"><%= new Date(log.timestamp).toLocaleDateString('en-AU') %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+
+  <!-- ── Score history trend (supports REQ-001 dashboard completeness) ─── -->
+  <div class="trend-section">
+    <p class="section-title">Readiness Score Trend</p>
+    <div class="trend-chart-wrap">
+      <canvas id="trendChart" height="80" aria-label="Readiness score over time" role="img"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- Chart.js from CDN – renders score history trend (DOD §4: works on desktop & mobile) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+  const labels  = <%- JSON.stringify(scoreHistory.map(h => new Date(h.recordedAt).toLocaleDateString('en-AU'))) %>;
+  const scores  = <%- JSON.stringify(scoreHistory.map(h => h.readinessScore)) %>;
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Readiness Score',
+        data: scores,
+        borderColor: '#0055a5',
+        backgroundColor: 'rgba(0,85,165,0.08)',
+        borderWidth: 2,
+        pointRadius: 5,
+        pointBackgroundColor: '#0055a5',
+        fill: true,
+        tension: 0.3,
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { min: 0, max: 100, title: { display: true, text: 'Score (%)' } },
+        x: { title: { display: true, text: 'Date' } },
+      },
+      plugins: { legend: { display: false } },
+    }
+  });
+</script>
+</body>
+</html>
