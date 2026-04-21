@@ -51,7 +51,7 @@ export const register = async (req, res) => {
 }; 
 
 //Display the registration page 
-export const showRegistration = (req, res) => {
+export const showRegister = (req, res) => {
     res.render('auth/register', {
         title: 'Register', 
         errors: [], 
