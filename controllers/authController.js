@@ -50,6 +50,15 @@ export const register = async (req, res) => {
     }
 }; 
 
+//Display the registration page 
+export const showRegistration = (req, res) => {
+    res.render('auth/register', {
+        title: 'Register', 
+        errors: [], 
+        old: {}
+    });
+}; 
+
 //Login as an existing user 
 export const login = async (req, res) => {
     try {
@@ -104,6 +113,15 @@ export const login = async (req, res) => {
         message: 'Something went wrong. Please try again.'
         });
     }
+};
+
+//Display the login page 
+export const showLogin = (req, res) => {
+    res.render('auth/login', {
+        title: 'Login', 
+        errors: [], 
+        old: {}
+    });
 };
 
 //Logout 
