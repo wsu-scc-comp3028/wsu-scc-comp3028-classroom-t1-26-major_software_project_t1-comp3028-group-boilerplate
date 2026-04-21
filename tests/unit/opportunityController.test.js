@@ -1,0 +1,225 @@
+// tests/unit/opportunityController.test.js
+// Unit tests for REQ-01 and REQ-02
+
+import { jest } from '@jest/globals';
+import { browse, search } from '../../controllers/opportunityController.js';
+
+// Helper to create a mock request object
+function mockRequest(query = {}) {
+    return { query };
+}
+
+// Helper to create a mock response object
+function mockResponse() {
+    const res = {};
+    res.render = jest.fn();
+    return res;
+}
+
+// Helper to create a mock next function
+function mockNext() {
+    return jest.fn();
+}
+
+// ─── REQ-01: Browse Opportunities ────────────────────────────────────────────
+
+describe('REQ-01: Browse Opportunities', () => {
+
+    test('AC1: should render the browse view with opportunities', async () => {
+        const req = mockRequest({ page: '1' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        expect(res.render).toHaveBeenCalled();
+        expect(res.render.mock.calls[0][0]).toBe('opportunities/browse');
+    });
+
+    test('AC1: should pass opportunities with required fields to the view', async () => {
+        const req = mockRequest({ page: '1' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        const opportunities = renderData.opportunities;
+
+        expect(opportunities.length).toBeGreaterThan(0);
+
+        opportunities.forEach(opportunity => {
+            expect(opportunity).toHaveProperty('title');
+            expect(opportunity).toHaveProperty('type');
+            expect(opportunity).toHaveProperty('organisation');
+            expect(opportunity).toHaveProperty('deadline');
+            expect(opportunity).toHaveProperty('description');
+        });
+    });
+
+    test('AC2: should show maximum 10 opportunities per page', async () => {
+        const req = mockRequest({ page: '1' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.opportunities.length).toBeLessThanOrEqual(10);
+    });
+
+    test('AC2: should pass correct pagination data to the view', async () => {
+        const req = mockRequest({ page: '1' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData).toHaveProperty('currentPage');
+        expect(renderData).toHaveProperty('totalPages');
+        expect(renderData.currentPage).toBe(1);
+    });
+
+    test('AC2: should show remaining opportunities on page 2', async () => {
+        const req = mockRequest({ page: '2' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.currentPage).toBe(2);
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+    });
+
+    test('AC2: should default to page 1 when no page query is provided', async () => {
+        const req = mockRequest({});
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.currentPage).toBe(1);
+    });
+
+    test('AC3: should set noResults to false when opportunities exist', async () => {
+        const req = mockRequest({ page: '1' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await browse(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.noResults).toBe(false);
+    });
+
+});
+
+// ─── REQ-02: Search Opportunities ────────────────────────────────────────────
+
+describe('REQ-02: Search Opportunities', () => {
+
+    // AC1 - Keyword matches results
+    test('AC1: should return results matching the keyword in title', async () => {
+        const req = mockRequest({ keyword: 'internship' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+        expect(renderData.noResults).toBe(false);
+    });
+
+    // AC1 - Keyword matches organisation name
+    test('AC1: should return results matching the keyword in organisation', async () => {
+        const req = mockRequest({ keyword: 'Canva' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+        expect(renderData.noResults).toBe(false);
+    });
+
+    // AC1 - Keyword matches description
+    test('AC1: should return results matching the keyword in description', async () => {
+        const req = mockRequest({ keyword: 'machine learning' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+        expect(renderData.noResults).toBe(false);
+    });
+
+    // AC1 - Keyword is passed back to view
+    test('AC1: should pass the keyword back to the view', async () => {
+        const req = mockRequest({ keyword: 'internship' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.keyword).toBe('internship');
+    });
+
+    // AC2 - No results for unmatched keyword
+    test('AC2: should set noResults to true when no opportunities match', async () => {
+        const req = mockRequest({ keyword: 'xyznonexistentkeyword123' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.noResults).toBe(true);
+        expect(renderData.opportunities.length).toBe(0);
+    });
+
+    // AC2 - Unmatched keyword is passed back to view
+    test('AC2: should pass unmatched keyword back to the view', async () => {
+        const req = mockRequest({ keyword: 'xyznonexistentkeyword123' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.keyword).toBe('xyznonexistentkeyword123');
+    });
+
+    // AC3 - Empty keyword shows all opportunities
+    test('AC3: should show all opportunities when keyword is empty', async () => {
+        const req = mockRequest({ keyword: '' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.noResults).toBe(false);
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+    });
+
+    // AC3 - Empty keyword clears search
+    test('AC3: should set keyword to empty string when no keyword provided', async () => {
+        const req = mockRequest({});
+        const res = mockResponse();
+        const next = mockNext();
+
+        await search(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.keyword).toBe('');
+    });
+
+});

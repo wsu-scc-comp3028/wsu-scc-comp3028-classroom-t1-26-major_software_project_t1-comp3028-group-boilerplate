@@ -1,3 +1,6 @@
+// controllers/opportunityController.js
+import Fuse from 'fuse.js';
+
 // Hardcoded opportunity data - will be replaced with Sequelize DB calls later
 const opportunities = [
     {
@@ -113,37 +116,36 @@ const opportunities = [
 // How many opportunities to show per page
 const PAGE_SIZE = 10;
 
+// Fuse.js configuration for fuzzy search
+const fuseOptions = {
+    keys: ['title', 'description', 'organisation'],
+    threshold: 0.4  // 0 = exact match, 1 = match anything
+};
+
 /**
  * Renders the browse opportunities page with pagination.
  * Shows PAGE_SIZE opportunities per page.
- * 
+ *
  * @param {Object} req - The request object.
  * @param {Object} res - The response object.
  * @param {Function} next - The next middleware function.
  */
 export async function browse(req, res, next) {
     try {
-        // Get page number from query string, default to page 1
         const page = parseInt(req.query.page) || 1;
-
-        // Calculate start and end index for slicing the array
         const startIndex = (page - 1) * PAGE_SIZE;
         const endIndex = startIndex + PAGE_SIZE;
-
-        // Slice the opportunities array for current page
         const paginatedOpportunities = opportunities.slice(startIndex, endIndex);
-
-        // Calculate total number of pages
         const totalPages = Math.ceil(opportunities.length / PAGE_SIZE);
 
-        // If no opportunities exist at all
         if (opportunities.length === 0) {
             return res.render('opportunities/browse', {
                 title: 'Browse Opportunities',
                 opportunities: [],
                 currentPage: 1,
                 totalPages: 1,
-                noResults: true
+                noResults: true,
+                keyword: ''
             });
         }
 
@@ -152,7 +154,73 @@ export async function browse(req, res, next) {
             opportunities: paginatedOpportunities,
             currentPage: page,
             totalPages: totalPages,
-            noResults: false
+            noResults: false,
+            keyword: ''
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+/**
+ * Searches opportunities by keyword using Fuse.js fuzzy search.
+ * Searches across title, description and organisation fields.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ * @param {Function} next - The next middleware function.
+ */
+export async function search(req, res, next) {
+    try {
+        const keyword = req.query.keyword || '';
+
+        // AC3 - If keyword is empty, show all opportunities
+        if (keyword.trim() === '') {
+            const page = 1;
+            const paginatedOpportunities = opportunities.slice(0, PAGE_SIZE);
+            const totalPages = Math.ceil(opportunities.length / PAGE_SIZE);
+
+            return res.render('opportunities/browse', {
+                title: 'Browse Opportunities',
+                opportunities: paginatedOpportunities,
+                currentPage: page,
+                totalPages: totalPages,
+                noResults: false,
+                keyword: ''
+            });
+        }
+
+        // AC1 - Use Fuse.js to search by keyword
+        const fuse = new Fuse(opportunities, fuseOptions);
+        const results = fuse.search(keyword).map(result => result.item);
+
+        // AC2 - No results found
+        if (results.length === 0) {
+            return res.render('opportunities/browse', {
+                title: 'Browse Opportunities',
+                opportunities: [],
+                currentPage: 1,
+                totalPages: 1,
+                noResults: true,
+                keyword: keyword
+            });
+        }
+
+        // Paginate search results
+        const page = parseInt(req.query.page) || 1;
+        const startIndex = (page - 1) * PAGE_SIZE;
+        const endIndex = startIndex + PAGE_SIZE;
+        const paginatedResults = results.slice(startIndex, endIndex);
+        const totalPages = Math.ceil(results.length / PAGE_SIZE);
+
+        res.render('opportunities/browse', {
+            title: 'Browse Opportunities',
+            opportunities: paginatedResults,
+            currentPage: page,
+            totalPages: totalPages,
+            noResults: false,
+            keyword: keyword
         });
 
     } catch (err) {

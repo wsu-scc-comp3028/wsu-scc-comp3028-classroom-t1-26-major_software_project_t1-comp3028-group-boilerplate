@@ -13,9 +13,40 @@
             padding: 20px;
             background-color: #f5f5f5;
         }
-        h1 {
-            color: #333;
+        h1 { color: #333; margin-bottom: 20px; }
+        .search-bar {
+            display: flex;
+            gap: 10px;
             margin-bottom: 20px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .search-bar button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .search-bar button:hover { background: #2980b9; }
+        .clear-search {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #3498db;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .search-info {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.95rem;
         }
         .opportunity-card {
             background: white;
@@ -40,15 +71,8 @@
             color: white;
             background-color: #3498db;
         }
-        .meta {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
-        .description {
-            color: #444;
-            font-size: 0.95rem;
-        }
+        .meta { color: #666; font-size: 0.9rem; margin-bottom: 8px; }
+        .description { color: #444; font-size: 0.95rem; }
         .deadline {
             color: #e74c3c;
             font-weight: bold;
@@ -76,23 +100,43 @@
             text-decoration: none;
             border-radius: 4px;
         }
-        .pagination a:hover {
-            background: #2980b9;
-        }
-        .pagination span {
-            color: #666;
-        }
+        .pagination a:hover { background: #2980b9; }
+        .pagination span { color: #666; }
     </style>
 </head>
 <body>
 
     <h1>Browse Opportunities</h1>
 
+    <!-- REQ-02: Search Bar -->
+    <form class="search-bar" action="/opportunities/search" method="GET">
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search by title, organisation or keyword..."
+            value="<%= keyword %>"
+        />
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Show clear search link if a keyword is active -->
+    <% if (keyword && keyword.trim() !== '') { %>
+        <div class="search-info">
+            Showing results for: <strong>"<%= keyword %>"</strong>
+        </div>
+        <a class="clear-search" href="/opportunities">✕ Clear search</a>
+    <% } %>
+
     <% if (noResults) { %>
-        <!-- REQ-01 AC3: No opportunities message -->
+        <!-- REQ-01 AC3 / REQ-02 AC2: No results message -->
         <div class="no-results">
-            <h3>No opportunities are currently listed.</h3>
-            <p>Please check back later.</p>
+            <% if (keyword && keyword.trim() !== '') { %>
+                <h3>No opportunities matched "<%= keyword %>"</h3>
+                <p>Try different keywords or <a href="/opportunities">browse all opportunities</a>.</p>
+            <% } else { %>
+                <h3>No opportunities are currently listed.</h3>
+                <p>Please check back later.</p>
+            <% } %>
         </div>
 
     <% } else { %>
@@ -114,13 +158,11 @@
         <!-- REQ-01 AC2: Pagination controls -->
         <div class="pagination">
             <% if (currentPage > 1) { %>
-                <a href="/opportunities?page=<%= currentPage - 1 %>">← Previous</a>
+                <a href="?page=<%= currentPage - 1 %>&keyword=<%= keyword %>">← Previous</a>
             <% } %>
-
             <span>Page <%= currentPage %> of <%= totalPages %></span>
-
             <% if (currentPage < totalPages) { %>
-                <a href="/opportunities?page=<%= currentPage + 1 %>">Next →</a>
+                <a href="?page=<%= currentPage + 1 %>&keyword=<%= keyword %>">Next →</a>
             <% } %>
         </div>
 
