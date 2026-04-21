@@ -5,6 +5,8 @@ import { homeRouter } from './routes/home.js';
 import profileRoutes from './routes/profileRoutes.js';
 import skillRoutes from './routes/skillRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import path from 'path';
+import cookieParser from 'cookie-parser';
 
 // Setup debug module to spit out all messages
 // Do `npn start` to see the debug messages
@@ -18,7 +20,10 @@ server.setup(app)
 app.use(express.json());
 app.use(express.urlencoded({ extended:true }));
 app.use(express.static("public"));
+app.use(cookieParser());
 
+// View engine setup
+app.set("views", path.join(import.meta.dirname, 'views'));
 app.set("view engine", "ejs");
 
 

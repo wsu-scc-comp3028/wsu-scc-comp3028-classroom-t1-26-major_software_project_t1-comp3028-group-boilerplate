@@ -7,16 +7,16 @@ const router = express.Router();
 router.get('/register', authController.showRegister);
 
 //Handle the registration form submission 
-router.post('register', authController.register);
+router.post('/register', authController.register);
 
 //Display the login page 
-router.get('login', authController.showLogin);
+router.get('/login', authController.showLogin);
 
 //Handle the login form submission 
-router.post('login', authController.login);
+router.post('/login', authController.login);
 
 //Handle logout
-router.get('logout', authController.logout);
+router.get('/logout', authController.logout);
 
 
 export default router;
