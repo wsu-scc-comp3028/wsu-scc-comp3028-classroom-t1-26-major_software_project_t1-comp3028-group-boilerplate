@@ -1,0 +1,13 @@
+<h1>User Registration</h1>
+
+<% if (error) { %>
+<p style="color:red;"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/register">
+    <input name="name" placeholder="Name" value="<%= formData.name || '' %>" />
+    <input name="email" placeholder="Email" value="<%= formData.email || '' %>" />
+    <input type="password" name="password" placeholder="Password" />
+    <input type="password" name="confirmPassword" placeholder="Confirm Password" />
+    <button type="submit">Register</button>
+</form>
