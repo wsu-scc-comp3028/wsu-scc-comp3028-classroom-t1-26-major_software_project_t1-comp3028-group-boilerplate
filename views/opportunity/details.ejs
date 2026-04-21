@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-bottom: 15px; }
+        .badge.internship { background: #e3f2fd; color: #1976d2; }
+        .badge.workshop { background: #fff3e0; color: #f57c00; }
+        h1 { color: #333; margin-top: 0; }
+        .info-section { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .info-row { padding: 10px 0; border-bottom: 1px solid #dee2e6; }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { font-weight: bold; display: inline-block; width: 120px; }
+        .apply-btn { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+        .apply-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/opportunity/discover" class="back-link">← Back to Discover</a>
+        
+        <div class="card">
+            <div class="badge <%= opportunity.opp_type %>"><%= opportunity.opp_type %></div>
+            <h1><%= opportunity.opp_title %></h1>
+            
+            <div class="info-section">
+                <div class="info-row">
+                    <span class="info-label">Description:</span>
+                    <span><%= opportunity.opp_description %></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Date:</span>
+                    <span><%= opportunity.opp_date || 'Date TBA' %></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Location:</span>
+                    <span><%= opportunity.opp_location || 'Location TBA' %></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Spots Available:</span>
+                    <span><%= opportunity.opp_spots %></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Facilitator:</span>
+                    <span><%= opportunity.opp_facilitator || 'TBA' %></span>
+                </div>
+            </div>
+            
+            <button class="apply-btn" onclick="alert('Application feature coming soon!')">
+                Apply Now
+            </button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - CareerLaunch</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+        .details-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .opportunity-header {
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .badge.internship { background: #ebf8ff; color: #2b6cb0; }
+        .badge.graduate { background: #f0fff4; color: #276749; }
+        .badge.workshop { background: #fef5e7; color: #c05621; }
+        .badge.event { background: #faf5ff; color: #6b46c1; }
+        
+        .info-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        .info-row {
+            display: flex;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            width: 120px;
+            color: #4a5568;
+        }
+        
+        .info-value {
+            flex: 1;
+            color: #2d3748;
+        }
+        
+        .apply-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .nav-links a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CareerLaunch</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/opportunity/discover">Discover</a>
+            <a href="/profile">My Profile</a>
+        </div>
+    </nav>
+
+    <div class="details-container">
+        <a href="/opportunity/discover" class="back-link">← Back to Discover</a>
+        
+        <div class="opportunity-header">
+            <div class="badge <%= opportunity.opp_type %>"><%= opportunity.opp_type %></div>
+            <h1><%= opportunity.opp_title %></h1>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-row">
+                <div class="info-label">Description:</div>
+                <div class="info-value"><%= opportunity.opp_description %></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Date:</div>
+                <div class="info-value"><%= opportunity.opp_date %></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Time:</div>
+                <div class="info-value"><%= opportunity.opp_time %></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Location:</div>
+                <div class="info-value"><%= opportunity.opp_location %></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Spots Available:</div>
+                <div class="info-value"><%= opportunity.opp_spots %></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Facilitator:</div>
+                <div class="info-value"><%= opportunity.opp_facilitator %></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Application Deadline:</div>
+                <div class="info-value"><%= opportunity.opp_deadline %></div>
+            </div>
+        </div>
+        
+        <button class="apply-btn" onclick="alert('Application feature coming soon!')">
+            Apply Now
+        </button>
+    </div>
+</body>
+</html>

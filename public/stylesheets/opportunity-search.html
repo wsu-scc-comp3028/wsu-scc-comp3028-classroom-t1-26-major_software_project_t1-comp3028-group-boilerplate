@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLaunch - Discover Opportunities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">CareerLaunch</div>
+            <div class="nav-links">
+                <a href="/">Discover</a>
+                <a href="/profile">My Profile</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Discover Your Next Opportunity</h1>
+            <p>Find internships, graduate roles, workshops, and industry events</p>
+        </section>
+
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for 'Cyber Security', 'Data Science', 'Marketing'..." />
+                <button id="searchBtn">Search</button>
+            </div>
+
+            <div class="filters">
+                <label>Filter by Type:</label>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="internship">Internships</option>
+                    <option value="graduate">Graduate Roles</option>
+                    <option value="workshop">Workshops</option>
+                    <option value="event">Industry Events</option>
+                </select>
+
+                <label>Date Range:</label>
+                <input type="date" id="startDate" />
+                <span>to</span>
+                <input type="date" id="endDate" />
+
+                <button id="applyFilters">Apply Filters</button>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div id="resultsCount"></div>
+            <div id="opportunitiesList" class="opportunities-grid">
+                <!-- Results will be displayed here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/search.js"></script>
+    <script src="/js/filter.js"></script>
+</body>
+</html>

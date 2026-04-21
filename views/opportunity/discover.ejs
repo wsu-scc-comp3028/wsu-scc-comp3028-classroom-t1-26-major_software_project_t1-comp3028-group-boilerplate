@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        h1 { color: #333; margin: 0; }
+        .search-section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 15px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .filters { display: flex; gap: 10px; align-items: center; }
+        select { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        .opportunities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-bottom: 10px; }
+        .badge.internship { background: #e3f2fd; color: #1976d2; }
+        .badge.workshop { background: #fff3e0; color: #f57c00; }
+        .card h3 { margin: 0 0 10px 0; color: #333; }
+        .card p { color: #666; line-height: 1.5; margin: 5px 0; }
+        .details-btn { width: 100%; margin-top: 10px; background: #28a745; }
+        .details-btn:hover { background: #218838; }
+        .loading { text-align: center; padding: 40px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 <%= title %></h1>
+        </div>
+        
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for internships, workshops..." />
+                <button onclick="performSearch()">🔍 Search</button>
+            </div>
+            <div class="filters">
+                <label>Filter by type:</label>
+                <select id="typeFilter" onchange="applyFilters()">
+                    <option value="">All Types</option>
+                    <option value="internship">Internships</option>
+                    <option value="workshop">Workshops</option>
+                </select>
+                <button onclick="resetFilters()">Reset</button>
+            </div>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        async function loadOpportunities() {
+            showLoading();
+            try {
+                const response = await fetch('/opportunity/api/search');
+                const data = await response.json();
+                displayResults(data);
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Failed to load opportunities');
+            }
+        }
+        
+        async function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) {
+                alert('Please enter a search term');
+                return;
+            }
+            showLoading();
+            try {
+                const response = await fetch(`/opportunity/api/search?keyword=${encodeURIComponent(keyword)}`);
+                const data = await response.json();
+                if (data.length === 0) {
+                    showMessage('No opportunities found');
+                } else {
+                    displayResults(data);
+                }
+            } catch (error) {
+                console.error('Search failed:', error);
+                showError('Search failed');
+            }
+        }
+        
+        async function applyFilters() {
+            const type = document.getElementById('typeFilter').value;
+            showLoading();
+            try {
+                const response = await fetch(`/opportunity/api/filter?type=${type}`);
+                const data = await response.json();
+                displayResults(data);
+            } catch (error) {
+                console.error('Filter failed:', error);
+                showError('Filter failed');
+            }
+        }
+        
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('typeFilter').value = '';
+            loadOpportunities();
+        }
+        
+        function displayResults(opportunities) {
+            const container = document.getElementById('results');
+            if (!opportunities || opportunities.length === 0) {
+                container.innerHTML = '<div class="loading">No opportunities found</div>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="opportunities-grid">
+                    ${opportunities.map(opp => `
+                        <div class="card">
+                            <div class="badge ${opp.opp_type}">${opp.opp_type}</div>
+                            <h3>${escapeHtml(opp.opp_title)}</h3>
+                            <p>${escapeHtml(opp.opp_description)}</p>
+                            <p>📅 ${opp.opp_date || 'Date TBA'}</p>
+                            <p>📍 ${escapeHtml(opp.opp_location || 'Location TBA')}</p>
+                            <p>🎯 ${opp.opp_spots} spots available</p>
+                            <button class="details-btn" onclick="viewDetails(${opp.opp_id})">
+                                View Details →
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function viewDetails(id) {
+            window.location.href = `/opportunity/details/${id}`;
+        }
+        
+        function showLoading() {
+            document.getElementById('results').innerHTML = '<div class="loading">Loading opportunities...</div>';
+        }
+        
+        function showMessage(message) {
+            document.getElementById('results').innerHTML = `<div class="loading">${message}</div>`;
+        }
+        
+        function showError(message) {
+            document.getElementById('results').innerHTML = `<div class="loading" style="color: red;">❌ ${message}</div>`;
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        // Load opportunities when page loads
+        loadOpportunities();
+    </script>
+</body>
+</html>

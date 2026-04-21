@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+        /* Additional styles for opportunity discovery */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .search-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .search-bar button {
+            padding: 0.75rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background: #5a67d8;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .filters label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .filters select, .filters input {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .filters button {
+            padding: 0.5rem 1rem;
+            background: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .opportunity-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .opportunity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .card-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .card-badge.internship { background: #ebf8ff; color: #2b6cb0; }
+        .card-badge.graduate { background: #f0fff4; color: #276749; }
+        .card-badge.workshop { background: #fef5e7; color: #c05621; }
+        .card-badge.event { background: #faf5ff; color: #6b46c1; }
+        
+        .opportunity-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #2d3748;
+        }
+        
+        .opp-description {
+            color: #718096;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .opp-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+            color: #4a5568;
+        }
+        
+        .details-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: background 0.3s;
+        }
+        
+        .details-btn:hover {
+            background: #5a67d8;
+        }
+        
+        .loading, .no-results, .message, .error-message {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .loading { color: #667eea; }
+        .no-results { color: #718096; }
+        .error-message { color: #e53e3e; }
+        
+        .results-count {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .nav-links a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: #4a5568;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CareerLaunch</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/opportunity/discover" class="active">Discover</a>
+            <a href="/profile">My Profile</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+        <section class="hero">
+            <h1>Discover Your Next Opportunity</h1>
+            <p>Find internships, graduate roles, workshops, and industry events tailored for you</p>
+        </section>
+
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for 'Cyber Security', 'Data Science', 'Marketing'..." />
+                <button id="searchBtn">🔍 Search</button>
+            </div>
+
+            <div class="filters">
+                <label>Filter by Type:</label>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="internship">Internships</option>
+                    <option value="graduate">Graduate Roles</option>
+                    <option value="workshop">Workshops</option>
+                    <option value="event">Industry Events</option>
+                </select>
+
+                <label>Date Range:</label>
+                <input type="date" id="startDate" />
+                <span>to</span>
+                <input type="date" id="endDate" />
+
+                <button id="applyFilters">Apply Filters</button>
+                <button id="resetFilters" style="background: #718096;">Reset</button>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div id="resultsCount" class="results-count"></div>
+            <div id="opportunitiesList" class="opportunities-grid">
+                <div class="loading">Loading opportunities...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // API Functions
+        async function apiRequest(endpoint, options = {}) {
+            try {
+                const response = await fetch(`/opportunity${endpoint}`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                throw error;
+            }
+        }
+
+        async function loadOpportunities() {
+            showLoading();
+            try {
+                const opportunities = await apiRequest('/api/search');
+                displayResults(opportunities);
+            } catch (error) {
+                console.error('Failed to load opportunities:', error);
+                showError('Failed to load opportunities. Please refresh the page.');
+            }
+        }
+
+        async function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            
+            if (!keyword) {
+                showMessage('Please enter a search term');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const results = await apiRequest(`/api/search?keyword=${encodeURIComponent(keyword)}`);
+                
+                if (results.length === 0) {
+                    showMessage('No opportunities found. Search again.');
+                } else {
+                    displayResults(results);
+                }
+            } catch (error) {
+                console.error('Search failed:', error);
+                showError('Search failed. Please try again.');
+            }
+        }
+
+        async function applyFilters() {
+            const type = document.getElementById('typeFilter').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            showLoading();
+            
+            try {
+                let url = '/api/filter?';
+                if (type) url += `type=${encodeURIComponent(type)}&`;
+                if (startDate) url += `startDate=${startDate}&`;
+                if (endDate) url += `endDate=${endDate}`;
+                
+                const results = await apiRequest(url);
+                displayResults(results);
+            } catch (error) {
+                console.error('Filter failed:', error);
+                showError('Failed to apply filters.');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            document.getElementById('searchInput').value = '';
+            loadOpportunities();
+        }
+
+        function displayResults(opportunities) {
+            const container = document.getElementById('opportunitiesList');
+            const countDiv = document.getElementById('resultsCount');
+            
+            if (!opportunities || opportunities.length === 0) {
+                container.innerHTML = '<div class="no-results">No opportunities found. Try adjusting your search.</div>';
+                countDiv.textContent = '';
+                return;
+            }
+            
+            countDiv.textContent = `Found ${opportunities.length} opportunity${opportunities.length !== 1 ? 's' : ''}`;
+            
+            container.innerHTML = opportunities.map(opp => `
+                <div class="opportunity-card" data-id="${opp.opp_id}">
+                    <div class="card-badge ${opp.opp_type}">${opp.opp_type}</div>
+                    <h3>${escapeHtml(opp.opp_title)}</h3>
+                    <p class="opp-description">${escapeHtml(opp.opp_description || 'Information not available')}</p>
+                    <div class="opp-meta">
+                        <div>📅 ${opp.opp_date || 'Date TBA'}</div>
+                        <div>📍 ${escapeHtml(opp.opp_location || 'Location TBA')}</div>
+                        <div>🎯 ${opp.opp_spots} spots available</div>
+                    </div>
+                    <button class="details-btn" onclick="viewOpportunity(${opp.opp_id})">
+                        View Details →
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function viewOpportunity(oppId) {
+            window.location.href = `/opportunity/details/${oppId}`;
+        }
+
+        function showLoading() {
+            const container = document.getElementById('opportunitiesList');
+            container.innerHTML = '<div class="loading">🔍 Searching for opportunities...</div>';
+            document.getElementById('resultsCount').textContent = '';
+        }
+
+        function showMessage(message) {
+            const container = document.getElementById('opportunitiesList');
+            container.innerHTML = `<div class="message">${escapeHtml(message)}</div>`;
+            document.getElementById('resultsCount').textContent = '';
+        }
+
+        function showError(message) {
+            const container = document.getElementById('opportunitiesList');
+            container.innerHTML = `<div class="error-message">⚠️ ${escapeHtml(message)}</div>`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOpportunities();
+            
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+        });
+    </script>
+</body>
+</html>
