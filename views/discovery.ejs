@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Discovery</title>
+    </head>
+    <body>
+        <div class="middle-align">
+            <form action="/search" method="GET">
+                <input type="text" name="query" placeholder="Search..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <br><br>
+
+        <div class="filters">
+            <form action="action_page.php">
+                <label for="filters">Filter by emsp;</label>
+                <label for="filters">Location emsp;</label>
+                <select name="locations" id="locations">
+                    <option value="Hyde_Park">Hyde Park</option>
+                </select>
+            </form>
+
+        <label for="filters">&emsp;Date:</label>
+        <input type"date" id="date" name="date">
+
+    </body>
+</html>
