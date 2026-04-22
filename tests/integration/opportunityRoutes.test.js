@@ -137,6 +137,48 @@ describe('REQ-04: View Opportunity Details - Integration Tests', () => {
     });
 
 });
+// ─── REQ-05: Save and Unsave Opportunity ─────────────────────────────────────
+
+describe('REQ-05: Save and Unsave Opportunity - Integration Tests', () => {
+
+    // AC1 - POST save redirects
+    test('AC1: POST /opportunities/5/save should redirect', async () => {
+        const response = await request(app)
+            .post('/opportunities/5/save');
+        expect(response.status).toBe(302);
+    });
+
+    // AC2 - POST unsave redirects
+    test('AC2: POST /opportunities/5/unsave should redirect', async () => {
+        const response = await request(app)
+            .post('/opportunities/5/unsave');
+        expect(response.status).toBe(302);
+    });
+
+    // AC3 - GET saved list returns 200
+    test('AC3: GET /opportunities/saved should return status 200', async () => {
+        const response = await request(app).get('/opportunities/saved');
+        expect(response.status).toBe(200);
+    });
+
+    // AC3 - Saved list returns HTML
+    test('AC3: GET /opportunities/saved should return HTML content', async () => {
+        const response = await request(app).get('/opportunities/saved');
+        expect(response.headers['content-type']).toMatch(/html/);
+    });
+
+    // AC4 - Saving same opportunity twice redirects with already-saved
+    test('AC4: POST save twice should redirect with already-saved message', async () => {
+        // First save
+        await request(app).post('/opportunities/6/save');
+
+        // Second save
+        const response = await request(app).post('/opportunities/6/save');
+        expect(response.status).toBe(302);
+        expect(response.headers.location).toContain('already-saved');
+    });
+
+});
 
 // Close server after all tests
 afterAll((done) => {

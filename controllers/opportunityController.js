@@ -147,6 +147,13 @@ const fuseOptions = {
     threshold: 0.4  // 0 = exact match, 1 = match anything
 };
 
+// In-memory saved opportunities store
+
+const savedOpportunities = {};
+
+
+const STUDENT_ID = 1;
+
 /**
  * Renders the browse opportunities page with pagination.
  * Shows PAGE_SIZE opportunities per page.
@@ -351,32 +358,134 @@ export async function filter(req, res, next) {
 export async function detail(req, res, next) {
     try {
         const id = parseInt(req.params.id);
+        const message = req.query.message || '';
 
-        // Find the opportunity by ID
         const opportunity = opportunities.find(o => o.id === id);
 
-        // AC3 - Opportunity not found
         if (!opportunity) {
             return res.status(404).render('opportunities/detail', {
                 title: 'Opportunity Not Found',
+                opportunity: null,
+                studentSkills: [],
+                notFound: true,
+                isSaved: false,
+                message: ''
+            });
+        }
+
+        const studentSkills = ['JavaScript', 'Data Analysis', 'Python'];
+        const isSaved = isOpportunitySaved(id);
+
+        res.render('opportunities/detail', {
+            title: opportunity.title,
+            opportunity: opportunity,
+            studentSkills: studentSkills,
+            notFound: false,
+            isSaved: isSaved,
+            message: message
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+
+
+
+/**
+ * Saves an opportunity to the student's shortlist.
+ * Returns already saved message if already saved.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ * @param {Function} next - The next middleware function.
+ */
+export async function saveOpportunity(req, res, next) {
+    try {
+        const opportunityId = parseInt(req.params.id);
+        const key = `${STUDENT_ID}_${opportunityId}`;
+
+        // Find the opportunity
+        const opportunity = opportunities.find(o => o.id === opportunityId);
+        if (!opportunity) {
+            return res.status(404).render('opportunities/detail', {
+                title: 'Not Found',
                 opportunity: null,
                 studentSkills: [],
                 notFound: true
             });
         }
 
-        // Hardcoded student skills for now
-        // Will be replaced with real student profile data later
-        const studentSkills = ['JavaScript', 'Data Analysis', 'Python'];
+        // AC4 - Already saved
+        if (savedOpportunities[key]) {
+            return res.redirect(`/opportunities/${opportunityId}?message=already-saved`);
+        }
 
-        res.render('opportunities/detail', {
-            title: opportunity.title,
-            opportunity: opportunity,
-            studentSkills: studentSkills,
-            notFound: false
+        // AC1 - Save the opportunity
+        savedOpportunities[key] = true;
+        res.redirect(`/opportunities/${opportunityId}?message=saved`);
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+/**
+ * Removes an opportunity from the student's shortlist.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ * @param {Function} next - The next middleware function.
+ */
+export async function unsaveOpportunity(req, res, next) {
+    try {
+        const opportunityId = parseInt(req.params.id);
+        const key = `${STUDENT_ID}_${opportunityId}`;
+
+        // AC2 - Remove from saved
+        delete savedOpportunities[key];
+        res.redirect(`/opportunities/${opportunityId}?message=unsaved`);
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+/**
+ * Renders the saved opportunities page showing all saved items.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ * @param {Function} next - The next middleware function.
+ */
+export async function savedList(req, res, next) {
+    try {
+        // AC3 - Get all saved opportunities for this student
+        const saved = opportunities.filter(o => {
+            const key = `${STUDENT_ID}_${o.id}`;
+            return savedOpportunities[key] === true;
+        });
+
+        res.render('opportunities/saved', {
+            title: 'Saved Opportunities',
+            opportunities: saved,
+            noResults: saved.length === 0
         });
 
     } catch (err) {
         next(err);
     }
+}
+
+/**
+ * Helper function to check if an opportunity is saved.
+ * Used by the detail page to show correct Save/Unsave button.
+ *
+ * @param {number} opportunityId - The opportunity ID to check.
+ * @returns {boolean} - True if saved, false otherwise.
+ */
+export function isOpportunitySaved(opportunityId) {
+    const key = `${STUDENT_ID}_${opportunityId}`;
+    return savedOpportunities[key] === true;
 }

@@ -9,10 +9,11 @@ function mockRequest(query = {}) {
     return { query };
 }
 
-// Helper to create a mock response object
 function mockResponse() {
     const res = {};
     res.render = jest.fn();
+    res.redirect = jest.fn();
+    res.status = jest.fn().mockReturnValue(res); // ← returns res so .render chains correctly
     return res;
 }
 
@@ -346,7 +347,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC1 - Detail page renders correctly
     test('AC1: should render the detail view for a valid opportunity', async () => {
-        const req = { params: { id: '1' } };
+        const req = { params: { id: '1' }, query: {} };
         const res = mockResponse();
         const next = mockNext();
 
@@ -358,7 +359,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC1 - All required fields passed to view
     test('AC1: should pass opportunity with all required fields to the view', async () => {
-        const req = { params: { id: '1' } };
+        const req = { params: { id: '1' }, query: {} };
         const res = mockResponse();
         const next = mockNext();
 
@@ -379,7 +380,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC2 - Student skills passed to view for highlighting
     test('AC2: should pass studentSkills to the view for skill matching', async () => {
-        const req = { params: { id: '1' } };
+        const req = { params: { id: '1' }, query: {} };
         const res = mockResponse();
         const next = mockNext();
 
@@ -392,7 +393,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC2 - Matching skills are present in student skills
     test('AC2: should include skills that match student profile', async () => {
-        const req = { params: { id: '1' } };
+        const req = { params: { id: '1' } , query: {}};
         const res = mockResponse();
         const next = mockNext();
 
@@ -411,7 +412,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC3 - 404 for non-existent opportunity
     test('AC3: should set notFound to true for a non-existent opportunity ID', async () => {
-        const req = { params: { id: '999' } };
+        const req = { params: { id: '999' } , query: {}};
         const res = mockResponse();
         res.status = jest.fn().mockReturnValue(res);
         const next = mockNext();
@@ -425,7 +426,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC3 - 404 status code returned
     test('AC3: should return 404 status for a non-existent opportunity', async () => {
-        const req = { params: { id: '999' } };
+        const req = { params: { id: '999' } , query: {}};
         const res = mockResponse();
         res.status = jest.fn().mockReturnValue(res);
         const next = mockNext();
@@ -437,7 +438,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // AC3 - Invalid ID handled gracefully
     test('AC3: should handle non-numeric ID gracefully', async () => {
-        const req = { params: { id: 'abc' } };
+        const req = { params: { id: 'abc' } , query: {}};
         const res = mockResponse();
         res.status = jest.fn().mockReturnValue(res);
         const next = mockNext();
@@ -450,7 +451,7 @@ describe('REQ-04: View Opportunity Details', () => {
 
     // notFound is false for valid opportunity
     test('should set notFound to false for a valid opportunity', async () => {
-        const req = { params: { id: '2' } };
+        const req = { params: { id: '2' } , query: {}};
         const res = mockResponse();
         const next = mockNext();
 

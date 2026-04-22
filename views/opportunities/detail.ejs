@@ -168,6 +168,41 @@
             </div>
 
             <!-- AC1 - Application instructions -->
+            <!-- REQ-05: Save/Unsave button and message -->
+            <% if (message === 'saved') { %>
+                <div style="background:#2ecc71; color:white; padding:10px 15px; border-radius:4px; margin-bottom:15px;">
+                    ✓ Opportunity saved to your shortlist!
+                </div>
+            <% } else if (message === 'unsaved') { %>
+                <div style="background:#e74c3c; color:white; padding:10px 15px; border-radius:4px; margin-bottom:15px;">
+                    Opportunity removed from your shortlist.
+                </div>
+            <% } else if (message === 'already-saved') { %>
+                <div style="background:#f39c12; color:white; padding:10px 15px; border-radius:4px; margin-bottom:15px;">
+                    This opportunity is already in your shortlist.
+                </div>
+            <% } %>
+
+            <div class="section" style="display:flex; gap:10px; margin-bottom:25px;">
+                <% if (isSaved) { %>
+                    <form action="/opportunities/<%= opportunity.id %>/unsave" method="POST">
+                        <button type="submit" style="padding:10px 25px; background:#e74c3c; color:white; border:none; border-radius:4px; cursor:pointer; font-size:1rem;">
+                            ★ Unsave
+                        </button>
+                    </form>
+                <% } else { %>
+                    <form action="/opportunities/<%= opportunity.id %>/save" method="POST">
+                        <button type="submit" style="padding:10px 25px; background:#2ecc71; color:white; border:none; border-radius:4px; cursor:pointer; font-size:1rem;">
+                            ☆ Save
+                        </button>
+                    </form>
+                <% } %>
+                <a href="/opportunities/saved" style="padding:10px 25px; background:#3498db; color:white; text-decoration:none; border-radius:4px; font-size:1rem;">
+                    View Saved
+                </a>
+            </div>
+
+            <!-- AC1 - Application instructions -->
             <div class="section">
                 <h2>How to Apply</h2>
                 <p><%= opportunity.applicationInstructions %></p>
