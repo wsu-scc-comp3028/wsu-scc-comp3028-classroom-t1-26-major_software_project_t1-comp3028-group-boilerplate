@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .nav {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #007bff;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .empty {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Progress History</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Skill Name</th>
+          <th>Old Level</th>
+          <th>New Level</th>
+          <th>Updated At</th>
+        </tr>
+      </thead>
+      <tbody id="historyTableBody"></tbody>
+    </table>
+
+    <p id="emptyMessage" class="empty"></p>
+
+    <div class="nav">
+      <a href="/profile.html">Profile</a>
+      <a href="/skill.html">Add Skill</a>
+      <a href="/updateSkill.html">Update Skill</a>
+      <a href="/analytics.html">Skill Analytics</a>
+    </div>
+  </div>
+
+  <script>
+    async function loadProgressHistory() {
+      try {
+        const response = await fetch('/api/progress');
+        const data = await response.json();
+
+        const tableBody = document.getElementById('historyTableBody');
+        const emptyMessage = document.getElementById('emptyMessage');
+
+        tableBody.innerHTML = '';
+        emptyMessage.textContent = '';
+
+        if (!data.history || data.history.length === 0) {
+          emptyMessage.textContent = 'No progress history available yet.';
+          return;
+        }
+
+        data.history.forEach((item) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${item.id}</td>
+            <td>${item.user_id}</td>
+            <td>${item.skill_name}</td>
+            <td>${item.old_level}</td>
+            <td>${item.new_level}</td>
+            <td>${item.updated_at}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+      } catch (error) {
+        document.getElementById('emptyMessage').textContent = 'Error loading progress history.';
+      }
+    }
+
+    loadProgressHistory();
+  </script>
+</body>
+</html>

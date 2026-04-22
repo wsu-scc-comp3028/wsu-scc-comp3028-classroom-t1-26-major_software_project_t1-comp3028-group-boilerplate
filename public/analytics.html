@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skill Analytics</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 150px;
+      background: #e9ecef;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .nav {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #007bff;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .empty {
+      text-align: center;
+      margin-top: 15px;
+      color: #666;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Skill Analytics</h1>
+
+    <!-- SUMMARY CARDS -->
+    <div class="cards">
+      <div class="card">Total Skills: <span id="total">0</span></div>
+      <div class="card">Beginner: <span id="beginner">0</span></div>
+      <div class="card">Intermediate: <span id="intermediate">0</span></div>
+      <div class="card">Advanced: <span id="advanced">0</span></div>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Skill Name</th>
+          <th>Level</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <p id="emptyMsg" class="empty"></p>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+      <a href="/profile.html">Profile</a>
+      <a href="/skill.html">Add Skill</a>
+      <a href="/updateSkill.html">Update Skill</a>
+      <a href="/progress.html">Progress</a>
+    </div>
+  </div>
+
+  <script>
+    async function loadAnalytics() {
+      try {
+        const res = await fetch('/api/analytics');
+        const data = await res.json();
+
+        const analytics = data.analytics;
+
+        document.getElementById('total').textContent = analytics.totalSkills;
+        document.getElementById('beginner').textContent = analytics.beginner;
+        document.getElementById('intermediate').textContent = analytics.intermediate;
+        document.getElementById('advanced').textContent = analytics.advanced;
+
+        const tableBody = document.getElementById('tableBody');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        tableBody.innerHTML = '';
+        emptyMsg.textContent = '';
+
+        if (!analytics.skills || analytics.skills.length === 0) {
+          emptyMsg.textContent = 'No skills available.';
+          return;
+        }
+
+        analytics.skills.forEach(skill => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${skill.id}</td>
+            <td>${skill.user_id}</td>
+            <td>${skill.skill_name}</td>
+            <td>${skill.level}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+      } catch (error) {
+        document.getElementById('emptyMsg').textContent = 'Error loading analytics.';
+      }
+    }
+
+    loadAnalytics();
+  </script>
+</body>
+</html>
