@@ -7,7 +7,8 @@
  * @param {Function} next - The next middleware function.
  * @returns {Promise<void>} - A promise that resolves when the rendering is complete.
  */
-export async function index(req, res, next) {
-    res.render('home', { title: 'Express' });
-}
+
+export function loginPage(req, res, next) {
+    res.redirect('/student');
+} //login page is the student dashboard for now, but we can change it later to a login page
 

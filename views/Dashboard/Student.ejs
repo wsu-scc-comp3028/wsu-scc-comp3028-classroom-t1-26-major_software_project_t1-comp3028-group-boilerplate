@@ -1,11 +1,161 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academic Authority | Skill Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#abf0dc",
+                        "surface-variant": "#e4e2e1",
+                        "primary": "#6f0022",
+                        "background": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb2ba",
+                        "inverse-primary": "#ffb2ba",
+                        "outline": "#8d7072",
+                        "on-tertiary-container": "#83c8b4",
+                        "primary-container": "#990033",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container-highest": "#e4e2e1",
+                        "secondary": "#974350",
+                        "on-tertiary-fixed": "#002019",
+                        "secondary-fixed": "#ffd9dc",
+                        "tertiary-fixed-dim": "#8fd4c0",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fd95a2",
+                        "on-tertiary-fixed-variant": "#005142",
+                        "primary-fixed-dim": "#ffb2ba",
+                        "on-primary-fixed": "#400010",
+                        "tertiary": "#003c31",
+                        "tertiary-container": "#005546",
+                        "on-background": "#1b1c1c",
+                        "surface": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface-container": "#f0eded",
+                        "inverse-surface": "#303030",
+                        "on-primary-fixed-variant": "#910030",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#ffa1ab",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#594043",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#782b38",
+                        "on-secondary-fixed": "#400110",
+                        "on-secondary-fixed-variant": "#7a2c39",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf9f8",
+                        "surface-tint": "#b52045",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-fixed": "#ffd9dc",
+                        "outline-variant": "#e1bec0",
+                        "on-surface": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Work Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skill-radar-bg {
+            background-image: radial-gradient(circle, rgba(153,0,51,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glass-sidebar {
+            background: rgba(246, 243, 242, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .action-gradient {
+            background: linear-gradient(135deg, #990033 0%, #6f0022 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container/30">
+<!-- SideNavBar (Updated to match SCREEN_15 style) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low flex-col py-8 glass-sidebar z-50">
+<div class="px-8 mb-12">
+<h1 class="text-primary font-bold text-xl tracking-wide">CareerX</h1>
+<p class="text-[10px] font-label font-medium tracking-widest uppercase opacity-60">Academic Authority</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-8 py-3 text-on-surface opacity-80 font-['Public_Sans'] text-sm font-medium tracking-wide uppercase hover:bg-surface-container-high transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+            Dashboard
+        </a>
+<a class="flex items-center px-8 py-3 text-on-surface opacity-80 font-['Public_Sans'] text-sm font-medium tracking-wide uppercase hover:bg-surface-container-high transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+            Profile
+        </a>
+<a class="flex items-center px-8 py-3 text-on-surface opacity-80 font-['Public_Sans'] text-sm font-medium tracking-wide uppercase hover:bg-surface-container-high transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="description">description</span>
+            Book Consoltation
+        </a>
+<div class="mt-auto border-t border-outline-variant/10 pt-4">
+<a class="flex items-center px-8 py-3 text-on-surface opacity-80 font-['Public_Sans'] text-sm font-medium tracking-wide uppercase hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="logout">logout</span>
+            Sign Out
+        </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopAppBar (Updated to match SCREEN_15 style) -->
+<header class="w-full top-0 sticky z-40 bg-surface flex justify-between items-center px-8 py-4">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-[#990033] tracking-tighter md:hidden">CL</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-50" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm w-64 focus:ring-1 focus:ring-primary-container font-body" placeholder="Search other profiles..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-primary font-bold hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary-container rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant opacity-70 hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-3 ml-2">
+<div class="text-right hidden lg:block">
+<p class="text-xs font-bold text-on-surface">Student Name 2412412412</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Undergraduate</p>
+</div>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-high p-0.5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvceKp8Lk6yduNsXe67kJWHYZaO5FKsl_1Zr3vtqnbqMhnyTCQC_GBYhw6clEa_aCf4KWzKXWmmyZPOFkxW1YG3qEc4oX-5YCekZOq9rKRBnB6RaSIOCIaCzEl8QTRtFR1Sc_AYsUliZ_NvJwPLQUsRFTDlK4y9VAneq-XYmQ_AsPG4WUU2BNehJW1NsYRXD3A8H87Fy9VpGpSXNTpMj3hsQ2akHxOmd5IPmHfXfgttuNcqWDv0_8IdImKAXSo0zcsVloL31___BQ"/>
+</div>
+</div>
+</header>
+<div class="h-[1px] bg-surface-container-high mx-8"></div>
+<!-- Page Content -->
+<div class="px-10 py-12">
+<!-- Page Header -->
+<div class="mb-10">
+<h2 class="font-headline text-4xl font-black text-on-surface tracking-tighter mb-2">Welcome Student Name</h2>
+<p class="text-on-surface-variant/70 max-w-2xl font-body">Here are your analytics for this semester</p>
+</div>
+</main>
+<!-- Floating Content Anchor -->
+</body></html>
