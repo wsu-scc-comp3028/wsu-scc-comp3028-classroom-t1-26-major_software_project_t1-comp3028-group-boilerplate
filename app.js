@@ -2,6 +2,7 @@ import express from 'express';
 import * as server from './config/server.js';
 import userRoutes from './routes/userRoutes.js';
 import skillRoutes from './routes/skillRoutes.js';
+import analyticsRoutes from './routes/analyticsRoutes.js';
 
 export const app = express();
 server.setup(app);
@@ -12,9 +13,10 @@ app.use(express.static('public'));
 
 app.use('/api/users', userRoutes);
 app.use('/api/skills', skillRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 app.get('/', (req, res) => {
-  res.sendFile(process.cwd() + '/public/updateSkill.html');
+  res.sendFile(process.cwd() + '/public/analytics.html');
 });
 
 server.errorHandling(app);
