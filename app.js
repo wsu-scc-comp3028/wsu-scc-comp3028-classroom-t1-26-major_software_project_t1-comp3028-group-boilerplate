@@ -33,6 +33,7 @@ app.use('/', homeRouter);
 app.use('/profiles', profileRoutes);
 app.use('/skills', skillRoutes);
 app.use('/auth', authRoutes);
+app.use('/upload', express.static('uploads'));
 
 // Not encouraged, but this is a simple example of how to register a route without a router.
 app.get('/test', (req, res) => {
