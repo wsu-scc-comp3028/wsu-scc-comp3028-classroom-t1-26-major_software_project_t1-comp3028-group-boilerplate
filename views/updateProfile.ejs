@@ -1,0 +1,38 @@
+<h1>Update Profile Information</h1>
+
+<% if (error) { %>
+    <p style="color: red;"><%= error %></p>
+<% } %>
+
+<% if (success) { %>
+    <p style="color: green;"><%= success %></p>
+<% } %>
+
+<form method="POST" action="/update-profile">
+    <div>
+        <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            value="<%= formData.name || '' %>"
+        >
+    </div>
+
+    <div>
+        <textarea
+            name="bio"
+            placeholder="Write your bio here"
+        ><%= formData.bio || '' %></textarea>
+    </div>
+
+    <div>
+        <input
+            type="text"
+            name="education"
+            placeholder="Education"
+            value="<%= formData.education || '' %>"
+        >
+    </div>
+
+    <button type="submit">Update Profile</button>
+</form>
