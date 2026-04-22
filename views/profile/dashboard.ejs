@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>Welcome, <%= profile.firstname %>!</h1>
+
+    <!--Profile photo-->
+    <div>
+        <% if (profile.profilephoto) {%>
+            <img src="/uploads/<%= profile.profilephoto %>" alt="Profile Photo" width="150"/>
+        <% } else { %>
+            <p>No Profile Photo uploaded yet. </p>
+        <% } %>
+    </div>
+
+    <!--Profile Info-->
+    <div>
+        <h2>Profile Information</h2>
+        <p><strong>Full Name:</strong> <%= profile.firstname %> <%= profile.lastname %></p>
+        <p><strong>Degree Program:</strong> <%= profile.degreeprogram %></p>
+        <p><strong>Year of Study:</strong> <%= profile.yearofstudy %></p>
+        <p><strong>Bio:</strong> <%= profile.bio || 'No bio added yet' %></p>
+        <p><strong>Social URL:</strong>
+            <% if (profile.socialurl) { %>
+                <a href="<%= profile.socialURL %>" target="_blank"><%= profile.socialurl %></a>
+            <% } else { %>
+                Not provided 
+            <% } %>
+        </p>
+    </div>    
+
+    <!--Action buttons-->
+    <div>
+        <a href="/profile/edit">Edit Profile</a>
+        <a href="/skills">My Skills</a>
+        <a href="/auth/logout">Logout</a>
+    </div>
+</body>
+</html>
