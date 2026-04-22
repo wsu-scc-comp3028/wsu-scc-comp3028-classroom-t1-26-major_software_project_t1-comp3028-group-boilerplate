@@ -2,7 +2,7 @@
 // Unit tests for REQ-01 and REQ-02
 
 import { jest } from '@jest/globals';
-import { browse, search, filter } from '../../controllers/opportunityController.js';
+import { browse, search, filter, detail } from '../../controllers/opportunityController.js';
 
 // Helper to create a mock request object
 function mockRequest(query = {}) {
@@ -336,6 +336,128 @@ describe('REQ-03: Filter Opportunities', () => {
         const renderData = res.render.mock.calls[0][1];
         expect(renderData.filters.type).toBe('Internship');
         expect(renderData.filters.location).toBe('Sydney CBD');
+    });
+
+});
+
+// ─── REQ-04: View Opportunity Details ────────────────────────────────────────
+
+describe('REQ-04: View Opportunity Details', () => {
+
+    // AC1 - Detail page renders correctly
+    test('AC1: should render the detail view for a valid opportunity', async () => {
+        const req = { params: { id: '1' } };
+        const res = mockResponse();
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        expect(res.render).toHaveBeenCalled();
+        expect(res.render.mock.calls[0][0]).toBe('opportunities/detail');
+    });
+
+    // AC1 - All required fields passed to view
+    test('AC1: should pass opportunity with all required fields to the view', async () => {
+        const req = { params: { id: '1' } };
+        const res = mockResponse();
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        const opportunity = renderData.opportunity;
+
+        expect(opportunity).toHaveProperty('title');
+        expect(opportunity).toHaveProperty('type');
+        expect(opportunity).toHaveProperty('organisation');
+        expect(opportunity).toHaveProperty('location');
+        expect(opportunity).toHaveProperty('description');
+        expect(opportunity).toHaveProperty('deadline');
+        expect(opportunity).toHaveProperty('skills');
+        expect(opportunity).toHaveProperty('applicationInstructions');
+    });
+
+    // AC2 - Student skills passed to view for highlighting
+    test('AC2: should pass studentSkills to the view for skill matching', async () => {
+        const req = { params: { id: '1' } };
+        const res = mockResponse();
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData).toHaveProperty('studentSkills');
+        expect(Array.isArray(renderData.studentSkills)).toBe(true);
+    });
+
+    // AC2 - Matching skills are present in student skills
+    test('AC2: should include skills that match student profile', async () => {
+        const req = { params: { id: '1' } };
+        const res = mockResponse();
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        const studentSkills = renderData.studentSkills;
+        const opportunitySkills = renderData.opportunity.skills;
+
+        // At least one skill should match for opportunity 1
+        const hasMatch = opportunitySkills.some(skill =>
+            studentSkills.includes(skill)
+        );
+        expect(hasMatch).toBe(true);
+    });
+
+    // AC3 - 404 for non-existent opportunity
+    test('AC3: should set notFound to true for a non-existent opportunity ID', async () => {
+        const req = { params: { id: '999' } };
+        const res = mockResponse();
+        res.status = jest.fn().mockReturnValue(res);
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.notFound).toBe(true);
+        expect(renderData.opportunity).toBeNull();
+    });
+
+    // AC3 - 404 status code returned
+    test('AC3: should return 404 status for a non-existent opportunity', async () => {
+        const req = { params: { id: '999' } };
+        const res = mockResponse();
+        res.status = jest.fn().mockReturnValue(res);
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        expect(res.status).toHaveBeenCalledWith(404);
+    });
+
+    // AC3 - Invalid ID handled gracefully
+    test('AC3: should handle non-numeric ID gracefully', async () => {
+        const req = { params: { id: 'abc' } };
+        const res = mockResponse();
+        res.status = jest.fn().mockReturnValue(res);
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.notFound).toBe(true);
+    });
+
+    // notFound is false for valid opportunity
+    test('should set notFound to false for a valid opportunity', async () => {
+        const req = { params: { id: '2' } };
+        const res = mockResponse();
+        const next = mockNext();
+
+        await detail(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.notFound).toBe(false);
     });
 
 });

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .detail-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .detail-card h1 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 1.8rem;
+        }
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .meta-item {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+            background-color: #3498db;
+        }
+        .deadline {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .section p {
+            color: #444;
+            line-height: 1.6;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .skill-tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background-color: #ecf0f1;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        /* AC2 - Matching skills highlighted in green */
+        .skill-tag.matched {
+            background-color: #2ecc71;
+            color: white;
+            border-color: #27ae60;
+        }
+        .no-skills {
+            color: #999;
+            font-style: italic;
+        }
+        .not-found {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+        }
+        .not-found h1 { color: #e74c3c; }
+        .not-found p { color: #666; margin-bottom: 20px; }
+        .not-found a {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <a class="back-link" href="/opportunities">← Back to Browse</a>
+
+    <% if (notFound) { %>
+
+        <!-- AC3 - 404 not found -->
+        <div class="not-found">
+            <h1>Opportunity Not Found</h1>
+            <p>This opportunity may have been removed or does not exist.</p>
+            <a href="/opportunities">Browse All Opportunities</a>
+        </div>
+
+    <% } else { %>
+
+        <div class="detail-card">
+
+            <h1><%= opportunity.title %></h1>
+
+            <!-- AC1 - Metadata row -->
+            <div class="meta-row">
+                <span class="badge"><%= opportunity.type %></span>
+                <span class="meta-item">🏢 <%= opportunity.organisation %></span>
+                <span class="meta-item">📍 <%= opportunity.location %></span>
+                <span class="meta-item deadline">⏰ Deadline: <%= opportunity.deadline %></span>
+            </div>
+
+            <!-- AC1 - Full description -->
+            <div class="section">
+                <h2>About This Opportunity</h2>
+                <p><%= opportunity.description %></p>
+            </div>
+
+            <!-- AC1 & AC2 - Required skills with matching highlighted -->
+            <div class="section">
+                <h2>Required Skills</h2>
+                <% if (opportunity.skills && opportunity.skills.length > 0) { %>
+                    <div class="skills-list">
+                        <% opportunity.skills.forEach(function(skill) { %>
+                            <% const isMatched = studentSkills.includes(skill); %>
+                            <span class="skill-tag <%= isMatched ? 'matched' : '' %>">
+                                <%= skill %> <%= isMatched ? '✓' : '' %>
+                            </span>
+                        <% }); %>
+                    </div>
+                    <p style="margin-top:10px; font-size:0.85rem; color:#666;">
+                        ✓ Green skills match your profile
+                    </p>
+                <% } else { %>
+                    <p class="no-skills">No specific skills required for this opportunity.</p>
+                <% } %>
+            </div>
+
+            <!-- AC1 - Application instructions -->
+            <div class="section">
+                <h2>How to Apply</h2>
+                <p><%= opportunity.applicationInstructions %></p>
+            </div>
+
+        </div>
+
+    <% } %>
+
+</body>
+</html>

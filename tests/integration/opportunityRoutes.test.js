@@ -102,6 +102,42 @@ describe('REQ-03: Filter Opportunities - Integration Tests', () => {
 
 });
 
+// ─── REQ-04: View Opportunity Details ────────────────────────────────────────
+
+describe('REQ-04: View Opportunity Details - Integration Tests', () => {
+
+    // AC1 - Valid opportunity returns 200
+    test('AC1: GET /opportunities/1 should return status 200', async () => {
+        const response = await request(app).get('/opportunities/1');
+        expect(response.status).toBe(200);
+    });
+
+    // AC1 - Response is HTML
+    test('AC1: GET /opportunities/1 should return HTML content', async () => {
+        const response = await request(app).get('/opportunities/1');
+        expect(response.headers['content-type']).toMatch(/html/);
+    });
+
+    // AC2 - Another valid opportunity returns 200
+    test('AC2: GET /opportunities/2 should return status 200', async () => {
+        const response = await request(app).get('/opportunities/2');
+        expect(response.status).toBe(200);
+    });
+
+    // AC3 - Non-existent opportunity returns 404
+    test('AC3: GET /opportunities/999 should return status 404', async () => {
+        const response = await request(app).get('/opportunities/999');
+        expect(response.status).toBe(404);
+    });
+
+    // AC3 - Invalid ID returns 404
+    test('AC3: GET /opportunities/abc should return 404', async () => {
+        const response = await request(app).get('/opportunities/abc');
+        expect(response.status).toBe(404);
+    });
+
+});
+
 // Close server after all tests
 afterAll((done) => {
     runningServer.close(done);

@@ -17,7 +17,7 @@
         .search-bar {
             display: flex;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         .search-bar input {
             flex: 1;
@@ -36,12 +36,49 @@
             font-size: 1rem;
         }
         .search-bar button:hover { background: #2980b9; }
-        .clear-search {
-            display: inline-block;
+        .filters {
+            display: flex;
+            gap: 10px;
             margin-bottom: 15px;
-            color: #3498db;
+            flex-wrap: wrap;
+        }
+        .filters select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+        }
+        .filters button {
+            padding: 8px 16px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .filters button:hover { background: #27ae60; }
+        .clear-link {
+            padding: 8px 16px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
             text-decoration: none;
+            display: inline-block;
+        }
+        .clear-link:hover { background: #7f8c8d; }
+        .active-filters {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: #eaf4fb;
+            border-radius: 4px;
             font-size: 0.9rem;
+            color: #2980b9;
         }
         .search-info {
             margin-bottom: 15px;
@@ -119,20 +156,63 @@
         <button type="submit">Search</button>
     </form>
 
-    <!-- Show clear search link if a keyword is active -->
+    <!-- REQ-03: Filter Bar -->
+    <form class="filters" action="/opportunities/filter" method="GET">
+        <select name="type">
+            <option value="">All Types</option>
+            <option value="Internship" <%= filters.type === 'Internship' ? 'selected' : '' %>>Internship</option>
+            <option value="Graduate Role" <%= filters.type === 'Graduate Role' ? 'selected' : '' %>>Graduate Role</option>
+            <option value="Workshop" <%= filters.type === 'Workshop' ? 'selected' : '' %>>Workshop</option>
+            <option value="Mentoring" <%= filters.type === 'Mentoring' ? 'selected' : '' %>>Mentoring</option>
+            <option value="Event" <%= filters.type === 'Event' ? 'selected' : '' %>>Event</option>
+        </select>
+
+        <select name="location">
+            <option value="">All Locations</option>
+            <option value="Sydney CBD" <%= filters.location === 'Sydney CBD' ? 'selected' : '' %>>Sydney CBD</option>
+            <option value="Parramatta" <%= filters.location === 'Parramatta' ? 'selected' : '' %>>Parramatta Campus</option>
+            <option value="Remote" <%= filters.location === 'Remote' ? 'selected' : '' %>>Remote</option>
+            <option value="Online" <%= filters.location === 'Online' ? 'selected' : '' %>>Online</option>
+            <option value="Melbourne" <%= filters.location === 'Melbourne' ? 'selected' : '' %>>Melbourne</option>
+            <option value="Canberra" <%= filters.location === 'Canberra' ? 'selected' : '' %>>Canberra</option>
+        </select>
+
+        <select name="deadline">
+            <option value="">Any Deadline</option>
+            <option value="this-week" <%= filters.deadline === 'this-week' ? 'selected' : '' %>>Closing This Week</option>
+            <option value="this-month" <%= filters.deadline === 'this-month' ? 'selected' : '' %>>Closing This Month</option>
+        </select>
+
+        <button type="submit">Apply Filters</button>
+        <a class="clear-link" href="/opportunities">Clear All</a>
+    </form>
+
+    <!-- Show active filters info -->
+    <% if (filters.type || filters.location || filters.deadline) { %>
+        <div class="active-filters">
+            🔍 Active filters:
+            <% if (filters.type) { %> Type: <strong><%= filters.type %></strong><% } %>
+            <% if (filters.location) { %> &nbsp;| Location: <strong><%= filters.location %></strong><% } %>
+            <% if (filters.deadline) { %> &nbsp;| Deadline: <strong><%= filters.deadline %></strong><% } %>
+        </div>
+    <% } %>
+
+    <!-- Show search keyword info -->
     <% if (keyword && keyword.trim() !== '') { %>
         <div class="search-info">
             Showing results for: <strong>"<%= keyword %>"</strong>
+            &nbsp;<a href="/opportunities">✕ Clear search</a>
         </div>
-        <a class="clear-search" href="/opportunities">✕ Clear search</a>
     <% } %>
 
     <% if (noResults) { %>
-        <!-- REQ-01 AC3 / REQ-02 AC2: No results message -->
         <div class="no-results">
             <% if (keyword && keyword.trim() !== '') { %>
                 <h3>No opportunities matched "<%= keyword %>"</h3>
                 <p>Try different keywords or <a href="/opportunities">browse all opportunities</a>.</p>
+            <% } else if (filters.type || filters.location || filters.deadline) { %>
+                <h3>No opportunities matched your filters.</h3>
+                <p>Try different filters or <a href="/opportunities">browse all opportunities</a>.</p>
             <% } else { %>
                 <h3>No opportunities are currently listed.</h3>
                 <p>Please check back later.</p>
@@ -141,10 +221,9 @@
 
     <% } else { %>
 
-        <!-- Opportunity Cards -->
         <% opportunities.forEach(function(opportunity) { %>
             <div class="opportunity-card">
-                <h2><%= opportunity.title %></h2>
+                <h2><a href="/opportunities/<%= opportunity.id %>" style="color:#2c3e50; text-decoration:none;"><%= opportunity.title %></a></h2>
                 <span class="badge"><%= opportunity.type %></span>
                 <div class="meta">
                     🏢 <%= opportunity.organisation %> &nbsp;|&nbsp;
@@ -155,14 +234,13 @@
             </div>
         <% }); %>
 
-        <!-- REQ-01 AC2: Pagination controls -->
         <div class="pagination">
             <% if (currentPage > 1) { %>
-                <a href="?page=<%= currentPage - 1 %>&keyword=<%= keyword %>">← Previous</a>
+                <a href="?page=<%= currentPage - 1 %>&keyword=<%= keyword %>&type=<%= filters.type %>&location=<%= filters.location %>&deadline=<%= filters.deadline %>">← Previous</a>
             <% } %>
             <span>Page <%= currentPage %> of <%= totalPages %></span>
             <% if (currentPage < totalPages) { %>
-                <a href="?page=<%= currentPage + 1 %>&keyword=<%= keyword %>">Next →</a>
+                <a href="?page=<%= currentPage + 1 %>&keyword=<%= keyword %>&type=<%= filters.type %>&location=<%= filters.location %>&deadline=<%= filters.deadline %>">Next →</a>
             <% } %>
         </div>
 

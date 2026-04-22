@@ -10,7 +10,9 @@ const opportunities = [
         organisation: 'Commonwealth Bank',
         location: 'Sydney CBD',
         deadline: '2026-05-30',
-        description: 'Work with data teams to analyse customer trends and build dashboards.'
+        description: 'Work with data teams to analyse customer trends and build dashboards.',
+        skills: ['Data Analysis', 'Python', 'SQL', 'Excel'],
+        applicationInstructions: 'Apply via the Commonwealth Bank careers portal at commbank.com.au/careers'
     },
     {
         id: 2,
@@ -19,7 +21,9 @@ const opportunities = [
         organisation: 'Atlassian',
         location: 'Sydney CBD',
         deadline: '2026-06-15',
-        description: 'Join our graduate program and work on real products used by millions.'
+        description: 'Join our graduate program and work on real products used by millions.',
+        skills: ['JavaScript', 'React', 'Node.js', 'Git'],
+        applicationInstructions: 'Apply via careers.atlassian.com with your resume and cover letter.'
     },
     {
         id: 3,
@@ -28,7 +32,9 @@ const opportunities = [
         organisation: 'WSU Career Services',
         location: 'Parramatta Campus',
         deadline: '2026-05-10',
-        description: 'Learn how to write a standout resume for graduate applications.'
+        description: 'Learn how to write a standout resume for graduate applications.',
+        skills: [],
+        applicationInstructions: 'Register via the WSU CareerHub portal. Free for all students.'
     },
     {
         id: 4,
@@ -37,7 +43,9 @@ const opportunities = [
         organisation: 'WSU Career Services',
         location: 'Remote',
         deadline: '2026-05-20',
-        description: 'Get paired with an industry mentor to guide your career development.'
+        description: 'Get paired with an industry mentor to guide your career development.',
+        skills: ['Communication', 'Networking'],
+        applicationInstructions: 'Submit your expression of interest via WSU CareerHub.'
     },
     {
         id: 5,
@@ -46,7 +54,9 @@ const opportunities = [
         organisation: 'WSU Engineering Society',
         location: 'Parramatta Campus',
         deadline: '2026-05-05',
-        description: 'Meet employers and industry professionals at our annual networking event.'
+        description: 'Meet employers and industry professionals at our annual networking event.',
+        skills: [],
+        applicationInstructions: 'Register via Eventbrite. Free for WSU students.'
     },
     {
         id: 6,
@@ -55,7 +65,9 @@ const opportunities = [
         organisation: 'Canva',
         location: 'Sydney CBD',
         deadline: '2026-06-01',
-        description: 'Build beautiful UI components for Canva\'s design platform.'
+        description: 'Build beautiful UI components for Canva\'s design platform.',
+        skills: ['JavaScript', 'React', 'CSS', 'HTML'],
+        applicationInstructions: 'Apply via canva.com/careers with your portfolio link.'
     },
     {
         id: 7,
@@ -64,7 +76,9 @@ const opportunities = [
         organisation: 'Telstra',
         location: 'Melbourne',
         deadline: '2026-06-30',
-        description: 'Apply machine learning models to solve real business problems at scale.'
+        description: 'Apply machine learning models to solve real business problems at scale.',
+        skills: ['Python', 'Machine Learning', 'SQL', 'Data Analysis'],
+        applicationInstructions: 'Apply via careers.telstra.com. Include your academic transcript.'
     },
     {
         id: 8,
@@ -73,7 +87,10 @@ const opportunities = [
         organisation: 'WSU Career Services',
         location: 'Online',
         deadline: '2026-05-12',
-        description: 'Optimise your LinkedIn profile to attract recruiters and opportunities.'
+        description: 'Optimise your LinkedIn profile to attract recruiters and opportunities.',
+        skills: [],
+        applicationInstructions: 'Register via WSU CareerHub. Zoom link sent on registration.'
+    
     },
     {
         id: 9,
@@ -82,7 +99,9 @@ const opportunities = [
         organisation: 'Services Australia',
         location: 'Canberra',
         deadline: '2026-05-25',
-        description: 'Assist the security team in monitoring and responding to cyber threats.'
+        description: 'Assist the security team in monitoring and responding to cyber threats.',
+        skills: ['Cybersecurity', 'Networking', 'Linux', 'Python'],
+        applicationInstructions: 'Apply via APSJobs portal. Australian citizenship required.'
     },
     {
         id: 10,
@@ -91,7 +110,9 @@ const opportunities = [
         organisation: 'AWS',
         location: 'Sydney CBD',
         deadline: '2026-07-01',
-        description: 'Work on AWS infrastructure and cloud solutions for enterprise clients.'
+        description: 'Work on AWS infrastructure and cloud solutions for enterprise clients.',
+        skills: ['Cloud Computing', 'Python', 'Linux', 'Networking'],
+        applicationInstructions: 'Apply via amazon.jobs with your resume and GitHub profile.'
     },
     {
         id: 11,
@@ -100,7 +121,9 @@ const opportunities = [
         organisation: 'WSU Career Services',
         location: 'Parramatta Campus',
         deadline: '2026-05-18',
-        description: 'Learn Agile and Scrum methodologies used in modern software teams.'
+        description: 'Learn Agile and Scrum methodologies used in modern software teams.',
+        skills: [],
+        applicationInstructions: 'Register via WSU CareerHub. Free for all students.'
     },
     {
         id: 12,
@@ -109,7 +132,9 @@ const opportunities = [
         organisation: 'WSU Career Services',
         location: 'Remote',
         deadline: '2026-05-22',
-        description: 'Get guidance from a senior UX designer on building your portfolio.'
+        description: 'Get guidance from a senior UX designer on building your portfolio.',
+        skills: ['UI Design', 'Figma', 'User Research'],
+        applicationInstructions: 'Submit your expression of interest via WSU CareerHub.'
     }
 ];
 
@@ -308,6 +333,47 @@ export async function filter(req, res, next) {
             noResults: false,
             keyword: '',
             filters: { type: type || '', location: location || '', deadline: deadline || '' }
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+/**
+ * Renders the full detail page for a single opportunity.
+ * Highlights skills that match the student's profile.
+ * Returns 404 if the opportunity does not exist.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ * @param {Function} next - The next middleware function.
+ */
+export async function detail(req, res, next) {
+    try {
+        const id = parseInt(req.params.id);
+
+        // Find the opportunity by ID
+        const opportunity = opportunities.find(o => o.id === id);
+
+        // AC3 - Opportunity not found
+        if (!opportunity) {
+            return res.status(404).render('opportunities/detail', {
+                title: 'Opportunity Not Found',
+                opportunity: null,
+                studentSkills: [],
+                notFound: true
+            });
+        }
+
+        // Hardcoded student skills for now
+        // Will be replaced with real student profile data later
+        const studentSkills = ['JavaScript', 'Data Analysis', 'Python'];
+
+        res.render('opportunities/detail', {
+            title: opportunity.title,
+            opportunity: opportunity,
+            studentSkills: studentSkills,
+            notFound: false
         });
 
     } catch (err) {
