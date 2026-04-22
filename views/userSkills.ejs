@@ -1,0 +1,34 @@
+<h1>Add Skills to Portfolio</h1>
+
+<% if (error) { %>
+    <p style="color: red;"><%= error %></p>
+<% } %>
+
+<% if (success) { %>
+    <p style="color: green;"><%= success %></p>
+<% } %>
+
+<form method="POST" action="/skills">
+    <div>
+        <input
+            type="text"
+            name="skillName"
+            placeholder="Enter a skill"
+            value="<%= formData.skillName || '' %>"
+        >
+    </div>
+
+    <button type="submit">Add Skill</button>
+</form>
+
+<h2>Skills List</h2>
+
+<% if (skills.length === 0) { %>
+    <p>No skills added yet.</p>
+<% } else { %>
+    <ul>
+        <% skills.forEach(function(skill) { %>
+            <li><%= skill %></li>
+        <% }) %>
+    </ul>
+<% } %>
