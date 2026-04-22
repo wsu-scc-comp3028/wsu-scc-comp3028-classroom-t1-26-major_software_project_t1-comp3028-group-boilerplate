@@ -2,7 +2,7 @@
 // Unit tests for REQ-01 and REQ-02
 
 import { jest } from '@jest/globals';
-import { browse, search } from '../../controllers/opportunityController.js';
+import { browse, search, filter } from '../../controllers/opportunityController.js';
 
 // Helper to create a mock request object
 function mockRequest(query = {}) {
@@ -220,6 +220,122 @@ describe('REQ-02: Search Opportunities', () => {
 
         const renderData = res.render.mock.calls[0][1];
         expect(renderData.keyword).toBe('');
+    });
+
+});
+
+// ─── REQ-03: Filter Opportunities ────────────────────────────────────────────
+
+describe('REQ-03: Filter Opportunities', () => {
+
+    // AC1 - Filter by type
+    test('AC1: should return only opportunities matching the selected type', async () => {
+        const req = mockRequest({ type: 'Internship' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        renderData.opportunities.forEach(o => {
+            expect(o.type).toBe('Internship');
+        });
+    });
+
+    test('AC1: should return only Workshop opportunities when type is Workshop', async () => {
+        const req = mockRequest({ type: 'Workshop' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+        renderData.opportunities.forEach(o => {
+            expect(o.type).toBe('Workshop');
+        });
+    });
+
+    // AC2 - Filter by location
+    test('AC2: should return only opportunities matching the selected location', async () => {
+        const req = mockRequest({ location: 'Remote' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.opportunities.length).toBeGreaterThan(0);
+        renderData.opportunities.forEach(o => {
+            expect(o.location.toLowerCase()).toContain('remote');
+        });
+    });
+
+    // AC3 - Filter by deadline this-month
+    test('AC3: should return opportunities closing this month', async () => {
+        const req = mockRequest({ deadline: 'this-month' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        // Should render successfully regardless of how many results
+        expect(res.render).toHaveBeenCalled();
+        expect(renderData).toHaveProperty('noResults');
+    });
+
+    // AC3 - Filter by deadline this-week
+    test('AC3: should return opportunities closing this week', async () => {
+        const req = mockRequest({ deadline: 'this-week' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(res.render).toHaveBeenCalled();
+        expect(renderData).toHaveProperty('noResults');
+    });
+
+    // AC4 - Multiple filters combined
+    test('AC4: should apply multiple filters together', async () => {
+        const req = mockRequest({ type: 'Internship', location: 'Sydney CBD' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        renderData.opportunities.forEach(o => {
+            expect(o.type).toBe('Internship');
+            expect(o.location.toLowerCase()).toContain('sydney');
+        });
+    });
+
+    // AC4 - Filters with no matching results
+    test('AC4: should set noResults to true when no opportunities match combined filters', async () => {
+        const req = mockRequest({ type: 'Event', location: 'Melbourne' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.noResults).toBe(true);
+    });
+
+    // Filters are preserved in view data
+    test('should pass active filters back to the view', async () => {
+        const req = mockRequest({ type: 'Internship', location: 'Sydney CBD' });
+        const res = mockResponse();
+        const next = mockNext();
+
+        await filter(req, res, next);
+
+        const renderData = res.render.mock.calls[0][1];
+        expect(renderData.filters.type).toBe('Internship');
+        expect(renderData.filters.location).toBe('Sydney CBD');
     });
 
 });

@@ -66,6 +66,42 @@ describe('REQ-02: Search Opportunities - Integration Tests', () => {
 
 });
 
+// ─── REQ-03: Filter Opportunities ────────────────────────────────────────────
+
+describe('REQ-03: Filter Opportunities - Integration Tests', () => {
+
+    test('AC1: GET /opportunities/filter?type=Internship should return 200', async () => {
+        const response = await request(app).get('/opportunities/filter?type=Internship');
+        expect(response.status).toBe(200);
+    });
+
+    test('AC1: GET /opportunities/filter?type=Workshop should return 200', async () => {
+        const response = await request(app).get('/opportunities/filter?type=Workshop');
+        expect(response.status).toBe(200);
+    });
+
+    test('AC2: GET /opportunities/filter?location=Remote should return 200', async () => {
+        const response = await request(app).get('/opportunities/filter?location=Remote');
+        expect(response.status).toBe(200);
+    });
+
+    test('AC3: GET /opportunities/filter?deadline=this-month should return 200', async () => {
+        const response = await request(app).get('/opportunities/filter?deadline=this-month');
+        expect(response.status).toBe(200);
+    });
+
+    test('AC4: GET /opportunities/filter with multiple filters should return 200', async () => {
+        const response = await request(app).get('/opportunities/filter?type=Internship&location=Sydney CBD');
+        expect(response.status).toBe(200);
+    });
+
+    test('AC4: combined filters with no results should still return 200', async () => {
+        const response = await request(app).get('/opportunities/filter?type=Event&location=Melbourne');
+        expect(response.status).toBe(200);
+    });
+
+});
+
 // Close server after all tests
 afterAll((done) => {
     runningServer.close(done);

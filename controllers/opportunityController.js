@@ -145,7 +145,8 @@ export async function browse(req, res, next) {
                 currentPage: 1,
                 totalPages: 1,
                 noResults: true,
-                keyword: ''
+                keyword: '',
+                filters: { type: '', location: '', deadline: '' }
             });
         }
 
@@ -155,7 +156,8 @@ export async function browse(req, res, next) {
             currentPage: page,
             totalPages: totalPages,
             noResults: false,
-            keyword: ''
+            keyword: '',
+            filters: { type: '', location: '', deadline: '' }
         });
 
     } catch (err) {
@@ -187,7 +189,8 @@ export async function search(req, res, next) {
                 currentPage: page,
                 totalPages: totalPages,
                 noResults: false,
-                keyword: ''
+                keyword: '',
+                filters: { type: '', location: '', deadline: '' }
             });
         }
 
@@ -203,7 +206,8 @@ export async function search(req, res, next) {
                 currentPage: 1,
                 totalPages: 1,
                 noResults: true,
-                keyword: keyword
+                keyword: keyword,
+                filters: { type: '', location: '', deadline: '' }
             });
         }
 
@@ -220,7 +224,90 @@ export async function search(req, res, next) {
             currentPage: page,
             totalPages: totalPages,
             noResults: false,
-            keyword: keyword
+            keyword: keyword,
+            filters: { type: '', location: '', deadline: '' }
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+/**
+ * Filters opportunities by type, location and deadline.
+ * Multiple filters can be applied at the same time.
+ * Filter selections are preserved in the URL query string.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} res - The response object.
+ * @param {Function} next - The next middleware function.
+ */
+export async function filter(req, res, next) {
+    try {
+        const { type, location, deadline, page } = req.query;
+
+        let filtered = [...opportunities];
+
+        // AC1 - Filter by type
+        if (type && type.trim() !== '') {
+            filtered = filtered.filter(o => o.type === type);
+        }
+
+        // AC2 - Filter by location
+        if (location && location.trim() !== '') {
+            filtered = filtered.filter(o =>
+                o.location.toLowerCase().includes(location.toLowerCase())
+            );
+        }
+
+        // AC3 - Filter by deadline
+        if (deadline && deadline.trim() !== '') {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (deadline === 'this-week') {
+                const endOfWeek = new Date(today);
+                endOfWeek.setDate(today.getDate() + 7);
+                filtered = filtered.filter(o => {
+                    const d = new Date(o.deadline);
+                    return d >= today && d <= endOfWeek;
+                });
+            } else if (deadline === 'this-month') {
+                const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                filtered = filtered.filter(o => {
+                    const d = new Date(o.deadline);
+                    return d >= today && d <= endOfMonth;
+                });
+            }
+        }
+
+        // Paginate filtered results
+        const currentPage = parseInt(page) || 1;
+        const startIndex = (currentPage - 1) * PAGE_SIZE;
+        const endIndex = startIndex + PAGE_SIZE;
+        const paginatedResults = filtered.slice(startIndex, endIndex);
+        const totalPages = Math.ceil(filtered.length / PAGE_SIZE) || 1;
+
+        // No results after filtering
+        if (filtered.length === 0) {
+            return res.render('opportunities/browse', {
+                title: 'Browse Opportunities',
+                opportunities: [],
+                currentPage: 1,
+                totalPages: 1,
+                noResults: true,
+                keyword: '',
+                filters: { type: type || '', location: location || '', deadline: deadline || '' }
+            });
+        }
+
+        res.render('opportunities/browse', {
+            title: 'Browse Opportunities',
+            opportunities: paginatedResults,
+            currentPage: currentPage,
+            totalPages: totalPages,
+            noResults: false,
+            keyword: '',
+            filters: { type: type || '', location: location || '', deadline: deadline || '' }
         });
 
     } catch (err) {
