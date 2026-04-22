@@ -1,0 +1,45 @@
+<h1>Upload Achievement</h1>
+
+<% if (error) { %>
+    <p style="color: red;"><%= error %></p>
+<% } %>
+
+<% if (success) { %>
+    <p style="color: green;"><%= success %></p>
+<% } %>
+
+<form method="POST" action="/achievement">
+    <div>
+        <input
+            type="text"
+            name="title"
+            placeholder="Achievement Title"
+            value="<%= formData.title || '' %>"
+        >
+    </div>
+
+    <div>
+        <input
+            type="text"
+            name="fileName"
+            placeholder="File name (e.g. certificate.pdf)"
+            value="<%= formData.fileName || '' %>"
+        >
+    </div>
+
+    <button type="submit">Upload Achievement</button>
+</form>
+
+<h2>Uploaded Achievements</h2>
+
+<% if (achievements.length === 0) { %>
+    <p>No achievements uploaded yet.</p>
+<% } else { %>
+    <ul>
+        <% achievements.forEach(function(achievement) { %>
+            <li>
+                <strong><%= achievement.title %></strong> - <%= achievement.fileName %>
+            </li>
+        <% }) %>
+    </ul>
+<% } %>
