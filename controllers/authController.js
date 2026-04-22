@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import * as userModel from '../models/userModel.js';
-import { registerSchema, loginSchemas } from '../validators/authValidator.js';
+import { registerSchema, loginSchema } from '../validators/authValidator.js';
 
 //Register a new user 
 export const register = async (req, res) => {
@@ -83,7 +83,7 @@ export const login = async (req, res) => {
         }
 
         //Check if password is correct 
-        const validPassword = await bcrypt.compare(value.password, user.passwordHash); 
+        const validPassword = await bcrypt.compare(value.password, user.passwordhash); 
         if (!validPassword) {
             return res.status(401).render('auth/login', {
                 title: 'Login', 
@@ -100,7 +100,10 @@ export const login = async (req, res) => {
         );
 
         //Save token in cookie and redirect 
-        res.cookie('token', token, {httpOnly: true });
+        res.cookie('token', token, { 
+            httpOnly: true,
+            sameSite: 'lax'
+        });
         if (user.role === 'student'){
             return res.redirect('/profile/dashboard');
         } else {

@@ -60,7 +60,7 @@ export const dashboard = async (req, res) => {
             return res.redirect('/profile/setup');
         }
 
-        res.render('/profile/dashboard', {
+        res.render('profile/dashboard', {
             title: 'Dashboard', 
             profile, 
             user: req.user

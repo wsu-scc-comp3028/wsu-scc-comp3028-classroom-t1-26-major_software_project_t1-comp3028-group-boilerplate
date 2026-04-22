@@ -2,7 +2,6 @@ import express from 'express';
 import * as profileController from '../controllers/profileController.js';
 import authMiddleware, { requireRole } from '../middleware/authMiddleware.js';
 import { uploadPhoto } from '../middleware/uploadMiddleware.js';
-import { profile } from 'node:console';
 
 const router = express.Router();
 
