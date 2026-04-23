@@ -29,3 +29,29 @@ export const runningServer = app.listen(server.port, () => {
   debug('testing');
 });
 
+import homeRouter from './routes/home.js';
+import dashboardRouter from './routes/dashboard.js';
+import alertsRouter from './routes/alerts.js';
+import notFound from './middleware/notFound.js';
+import errorHandler from './middleware/errorHandler.js';
+
+const app = express();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+app.use('/', homeRouter);
+app.use('/dashboard', dashboardRouter);
+app.use('/alerts', alertsRouter);
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
