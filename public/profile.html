@@ -12,7 +12,8 @@
 
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
+      padding: 30px 0;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -20,7 +21,7 @@
     }
 
     .card {
-      width: 420px;
+      width: 500px;
       background: #ffffff;
       padding: 60px 30px 30px;
       border-radius: 20px;
@@ -56,14 +57,11 @@
       display: block;
     }
 
-    .input-box {
-      position: relative;
-      margin-top: 5px;
-    }
-
     input {
       width: 100%;
-      padding: 12px 12px;
+      padding: 12px;
+      margin-top: 5px;
+      margin-bottom: 10px;
       border-radius: 10px;
       border: 1px solid #ddd;
       outline: none;
@@ -75,9 +73,18 @@
       border-color: #4a7cff;
     }
 
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row div {
+      flex: 1;
+    }
+
     button {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 15px;
       padding: 14px;
       border: none;
       border-radius: 12px;
@@ -121,7 +128,6 @@
       font-weight: bold;
       font-size: 14px;
     }
-
   </style>
 </head>
 
@@ -133,11 +139,18 @@
     <h1>Create Profile</h1>
 
     <form id="form">
-      <label>First Name</label>
-      <input id="firstName" placeholder="Enter first name" />
 
-      <label>Last Name</label>
-      <input id="lastName" placeholder="Enter last name" />
+      <div class="row">
+        <div>
+          <label>First Name</label>
+          <input id="firstName" placeholder="First name" />
+        </div>
+
+        <div>
+          <label>Last Name</label>
+          <input id="lastName" placeholder="Last name" />
+        </div>
+      </div>
 
       <label>Email</label>
       <input id="email" placeholder="Enter email" />
@@ -145,7 +158,26 @@
       <label>Password</label>
       <input id="password" type="password" placeholder="Enter password" />
 
-      <button>Create Profile</button>
+      <label>Student ID</label>
+      <input id="studentId" placeholder="Enter student ID" />
+
+      <div class="row">
+        <div>
+          <label>Course / Degree</label>
+          <input id="course" placeholder="Course" />
+        </div>
+
+        <div>
+          <label>Year Level</label>
+          <input id="yearLevel" type="number" placeholder="Year" />
+        </div>
+      </div>
+
+      <label>Career Interest</label>
+      <input id="careerInterest" placeholder="Enter career interest" />
+
+      <button type="submit">Create Profile</button>
+
     </form>
 
     <div id="msg" class="message"></div>
