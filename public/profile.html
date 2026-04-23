@@ -2,23 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create Profile</title>
+
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      margin: 0;
-      padding: 0;
     }
 
-    .container {
-      width: 400px;
-      margin: 60px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f6f8;
+    }
+
+    .card {
+      width: 420px;
+      background: #ffffff;
+      padding: 60px 30px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #f5f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     }
 
     h1 {
@@ -27,33 +51,46 @@
     }
 
     label {
-      display: block;
-      margin-bottom: 6px;
       font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    .input-box {
+      position: relative;
+      margin-top: 5px;
     }
 
     input {
       width: 100%;
-      padding: 10px;
-      margin-bottom: 18px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      box-sizing: border-box;
+      padding: 12px 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      outline: none;
+      font-size: 14px;
+      background: #fafafa;
+    }
+
+    input:focus {
+      border-color: #4a7cff;
     }
 
     button {
       width: 100%;
-      padding: 12px;
+      margin-top: 20px;
+      padding: 14px;
       border: none;
-      background: #007bff;
+      border-radius: 12px;
+      background: linear-gradient(to right, #4a7cff, #6f8cff);
       color: white;
       font-size: 16px;
-      border-radius: 8px;
+      font-weight: bold;
       cursor: pointer;
+      transition: 0.3s;
     }
 
     button:hover {
-      background: #0056b3;
+      transform: translateY(-2px);
     }
 
     .message {
@@ -62,35 +99,66 @@
       font-weight: bold;
     }
 
+    .error {
+      color: red;
+    }
+
     .success {
       color: green;
     }
 
-    .error {
-      color: red;
+    .nav {
+      margin-top: 20px;
+      text-align: center;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
     }
+
+    .nav a {
+      margin: 0 8px;
+      text-decoration: none;
+      color: #4a7cff;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
   </style>
 </head>
+
 <body>
-  <div class="container">
+
+  <div class="card">
+    <div class="avatar">👤</div>
+
     <h1>Create Profile</h1>
 
-    <form id="profileForm">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" placeholder="Enter your name" />
+    <form id="form">
+      <label>First Name</label>
+      <input id="firstName" placeholder="Enter first name" />
 
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="Enter your email" />
+      <label>Last Name</label>
+      <input id="lastName" placeholder="Enter last name" />
 
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" placeholder="Enter your password" />
+      <label>Email</label>
+      <input id="email" placeholder="Enter email" />
 
-      <button type="submit">Create Profile</button>
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Enter password" />
+
+      <button>Create Profile</button>
     </form>
 
-    <div id="message" class="message"></div>
+    <div id="msg" class="message"></div>
+
+    <div class="nav">
+      <a href="/skill.html">Add Skill</a>
+      <a href="/updateSkill.html">Update Skill</a>
+      <a href="/analytics.html">Analytics</a>
+      <a href="/progress.html">Progress</a>
+    </div>
   </div>
 
   <script src="profile.js"></script>
+
 </body>
 </html>
