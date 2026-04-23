@@ -2,12 +2,13 @@ import bcrypt from 'bcrypt';
 import {
   createUser,
   findUserByEmail,
-  getUserById
+  getUserById,
+  updateUserById
 } from '../models/userModel.js';
 
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password ,studentId, course,yearLevel,careerInterest} = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
@@ -33,7 +34,11 @@ export const registerUser = async (req, res) => {
       id: Date.now().toString(),
       name,
       email,
-      password: hashedPassword
+      password: hashedPassword,
+      studentId: studentId || '',
+      course: course || '',
+      yearLevel: yearLevel || '',
+      careerInterest: careerInterest || ''
     };
 
     createUser(newUser);
@@ -43,7 +48,11 @@ export const registerUser = async (req, res) => {
       user: {
         id: newUser.id,
         name: newUser.name,
-        email: newUser.email
+        email: newUser.email,
+        studentId: newUser.studentId,
+        course: newUser.course,
+        yearLevel: newUser.yearLevel,
+        careerInterest: newUser.careerInterest
       }
     });
   } catch (error) {
@@ -89,7 +98,50 @@ export const getProfile = (req, res) => {
     return res.status(200).json({
       id: user.id,
       name: user.name,
-      email: user.email
+      email: user.email,
+       studentId: user.studentId,
+      course: user.course,
+      yearLevel: user.yearLevel,
+      careerInterest: user.careerInterest
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
+export const updateProfile = (req, res) => {
+  try {
+    const {
+      name,
+      studentId,
+      course,
+      yearLevel,
+      careerInterest
+    } = req.body;
+
+    const updatedUser = updateUserById(req.userId, {
+      name,
+      studentId,
+      course,
+      yearLevel,
+      careerInterest
+    });
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    return res.status(200).json({
+      message: 'Profile updated successfully',
+      user: {
+        id: updatedUser.id,
+        name: updatedUser.name,
+        email: updatedUser.email,
+        studentId: updatedUser.studentId,
+        course: updatedUser.course,
+        yearLevel: updatedUser.yearLevel,
+        careerInterest: updatedUser.careerInterest
+      }
     });
   } catch (error) {
     return res.status(500).json({ message: 'Server error' });
