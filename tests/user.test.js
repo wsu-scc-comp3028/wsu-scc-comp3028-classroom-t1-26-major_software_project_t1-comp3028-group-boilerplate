@@ -54,7 +54,7 @@ describe('REQ1 Create Profile', () => {
       .send({
         name: 'Sukhman Kaur',
         email: 'sukhman@test.com',
-        password: '1234567'
+        password: '12345'
       });
 
     expect(res.statusCode).toBe(400);
