@@ -2,11 +2,13 @@
   "name": "comp3028",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-  "start": "node app.js",
-  "test": "jest"
-},
+    "start": "node app.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cookie-parser": "~1.4.4",
     "debug": "~2.6.9",
     "ejs": "^3.1.10",
@@ -14,5 +16,8 @@
     "http-errors": "~1.6.3",
     "morgan": "~1.9.1"
   },
-  "type": "module"
+  "devDependencies": {
+    "jest": "^30.3.0",
+    "supertest": "^7.2.2"
+  }
 }

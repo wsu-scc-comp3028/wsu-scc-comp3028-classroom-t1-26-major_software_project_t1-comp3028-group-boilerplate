@@ -1,21 +1,18 @@
 import express from 'express';
 import * as server from './config/server.js';
 import userRoutes from './routes/userRoutes.js';
-import skillRoutes from './routes/skillRoutes.js';
 
 export const app = express();
 server.setup(app);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 app.use(express.static('public'));
 
 app.use('/api/users', userRoutes);
-app.use('/api/skills', skillRoutes);
 
 app.get('/', (req, res) => {
-  res.sendFile(process.cwd() + '/public/skill.html');
+  res.sendFile(process.cwd() + '/public/profile.html');
 });
 
 server.errorHandling(app);
