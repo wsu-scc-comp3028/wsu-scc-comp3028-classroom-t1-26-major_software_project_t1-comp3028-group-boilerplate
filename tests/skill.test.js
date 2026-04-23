@@ -34,7 +34,7 @@ describe('REQ2 Add Skill', () => {
       });
 
     expect(res.statusCode).toBe(400);
-    expect(res.body.message).toBe('All fields are required');
+    expect(res.body.message).toBe('Skill name and level are required');
   });
 
   test('should return error for invalid skill level', async () => {
