@@ -1,19 +1,20 @@
 import bcrypt from 'bcrypt';
-import { users } from '../models/userModel.js';
+import {
+  createUser,
+  findUserByEmail,
+  getUserById
+} from '../models/userModel.js';
 
-export const createUser = async (req, res) => {
+export const registerUser = async (req, res) => {
   try {
-    let { name, email, password } = req.body;
-
-    name = name?.trim();
-    email = email?.trim();
-    password = password?.trim();
+    const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
     }
 
-    if (!email.includes('@')) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
       return res.status(400).json({ message: 'Invalid email format' });
     }
 
@@ -21,7 +22,7 @@ export const createUser = async (req, res) => {
       return res.status(400).json({ message: 'Password must be at least 6 characters' });
     }
 
-    const existingUser = users.find((user) => user.email === email);
+    const existingUser = findUserByEmail(email);
     if (existingUser) {
       return res.status(400).json({ message: 'Email already exists' });
     }
@@ -29,17 +30,66 @@ export const createUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = {
-      id: users.length + 1,
+      id: Date.now().toString(),
       name,
       email,
       password: hashedPassword
     };
 
-    users.push(newUser);
+    createUser(newUser);
 
     return res.status(201).json({
       message: 'User created successfully',
-      user: newUser
+      user: {
+        id: newUser.id,
+        name: newUser.name,
+        email: newUser.email
+      }
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
+export const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
+
+    const user = findUserByEmail(email);
+    if (!user) {
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) {
+      return res.status(401).json({ message: 'Invalid credentials' });
+    }
+
+    return res.status(200).json({
+      message: 'Login successful',
+      token: user.id
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
+export const getProfile = (req, res) => {
+  try {
+    const user = getUserById(req.userId);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    return res.status(200).json({
+      id: user.id,
+      name: user.name,
+      email: user.email
     });
   } catch (error) {
     return res.status(500).json({ message: 'Server error' });
