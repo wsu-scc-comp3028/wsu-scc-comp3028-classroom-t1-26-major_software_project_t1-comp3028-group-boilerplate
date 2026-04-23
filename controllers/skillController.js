@@ -1,47 +1,45 @@
-import { skills } from '../models/skillModel.js';
+import { createSkill, getAllSkills, getSkillsByUserId } from '../models/skillModel.js';
 
 export const addSkill = (req, res) => {
   try {
-    const { user_id, skill_name, level } = req.body;
+    const { skillName, level, category } = req.body;
 
-    if (!user_id || !skill_name || !level) {
-      return res.status(400).json({ message: 'All fields are required' });
+    if (!skillName || !level) {
+      return res.status(400).json({ message: 'Skill name and level are required' });
     }
 
     const validLevels = ['Beginner', 'Intermediate', 'Advanced'];
-
     if (!validLevels.includes(level)) {
-      return res.status(400).json({
-        message: 'Level must be Beginner, Intermediate, or Advanced'
-      });
-    }
-
-    const existing = skills.find(
-      (s) =>
-        s.user_id === user_id &&
-        s.skill_name.toLowerCase() === skill_name.toLowerCase()
-    );
-
-    if (existing) {
-      return res.status(400).json({
-        message: 'Skill already exists for this user'
-      });
+      return res.status(400).json({ message: 'Invalid skill level' });
     }
 
     const newSkill = {
-      id: skills.length + 1,
-      user_id,
-      skill_name,
-      level
+      id: Date.now().toString(),
+      userId: req.userId || 'guest',
+      skillName,
+      level,
+      category: category || ''
     };
 
-    skills.push(newSkill);
+    createSkill(newSkill);
 
     return res.status(201).json({
       message: 'Skill added successfully',
       skill: newSkill
     });
+  } catch (error) {
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
 
+export const getSkills = (req, res) => {
+  try {
+    const userSkills = req.userId ? getSkillsByUserId(req.userId) : getAllSkills();
+
+    return res.status(200).json({
+      message: 'Skills retrieved successfully',
+      skills: userSkills
+    });
   } catch (error) {
     return res.status(500).json({ message: 'Server error' });
   }
