@@ -1,47 +1,57 @@
-const form = document.getElementById('skillForm');
-const message = document.getElementById('message');
+const skillForm = document.getElementById('skillForm');
+const msg = document.getElementById('msg');
 
-form.addEventListener('submit', async (e) => {
+skillForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
-  const user_id = Number(document.getElementById('user_id').value);
-  const skill_name = document.getElementById('skill_name').value.trim();
+  msg.textContent = '';
+  msg.className = 'message';
+
+  const skillName = document.getElementById('skillName').value.trim();
   const level = document.getElementById('level').value;
+  const category = document.getElementById('category').value.trim();
 
-  message.textContent = '';
-  message.className = 'message';
+  if (!skillName || !level) {
+    msg.textContent = 'Skill name and level are required';
+    msg.classList.add('error');
+    return;
+  }
 
-  if (!user_id || !skill_name || !level) {
-    message.textContent = 'All fields are required';
-    message.classList.add('error');
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    msg.textContent = 'Please log in first';
+    msg.classList.add('error');
     return;
   }
 
   try {
-    const response = await fetch('/api/skills/add', {
+    const response = await fetch('/api/skills', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': token
       },
       body: JSON.stringify({
-        user_id,
-        skill_name,
-        level
+        skillName,
+        level,
+        category
       })
     });
 
     const data = await response.json();
 
-    if (response.ok) {
-      message.textContent = 'Skill added successfully';
-      message.classList.add('success');
-      form.reset();
-    } else {
-      message.textContent = data.message || 'Something went wrong';
-      message.classList.add('error');
+    if (!response.ok) {
+      msg.textContent = data.message || 'Failed to add skill';
+      msg.classList.add('error');
+      return;
     }
+
+    msg.textContent = data.message;
+    msg.classList.add('success');
+    skillForm.reset();
   } catch (error) {
-    message.textContent = 'Server error';
-    message.classList.add('error');
+    msg.textContent = 'Something went wrong';
+    msg.classList.add('error');
   }
 });
