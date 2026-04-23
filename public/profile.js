@@ -1,41 +1,57 @@
-const profileForm = document.getElementById('profileForm');
-const messageDiv = document.getElementById('message');
+const form = document.getElementById('form');
+const msg = document.getElementById('msg');
 
-profileForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
 
-  const name = document.getElementById('name').value.trim();
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value.trim();
 
-  messageDiv.textContent = '';
-  messageDiv.className = 'message';
+  msg.textContent = '';
+  msg.className = 'message';
 
-  if (!name || !email || !password) {
-    messageDiv.textContent = 'All fields are required';
-    messageDiv.classList.add('error');
+  if (!firstName || !lastName || !email || !password) {
+    msg.textContent = 'All fields are required';
+    msg.classList.add('error');
     return;
   }
 
+  if (!email.includes('@')) {
+    msg.textContent = 'Invalid email';
+    msg.classList.add('error');
+    return;
+  }
+
+  if (password.length < 6) {
+    msg.textContent = 'Password must be 6+ characters';
+    msg.classList.add('error');
+    return;
+  }
+
+  const name = `${firstName} ${lastName}`;
+
   try {
-    const response = await fetch('/api/users/register', {
+    const res = await fetch('/api/users/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password })
     });
 
-    const data = await response.json();
+    const data = await res.json();
 
-    if (response.ok) {
-      messageDiv.textContent = 'Profile created successfully';
-      messageDiv.classList.add('success');
-      profileForm.reset();
+    msg.textContent = data.message;
+
+    if (res.ok) {
+      msg.classList.add('success');
+      form.reset();
     } else {
-      messageDiv.textContent = data.message || 'Something went wrong';
-      messageDiv.classList.add('error');
+      msg.classList.add('error');
     }
-  } catch (error) {
-    messageDiv.textContent = 'Server error';
-    messageDiv.classList.add('error');
+
+  } catch {
+    msg.textContent = 'Server error';
+    msg.classList.add('error');
   }
 });
