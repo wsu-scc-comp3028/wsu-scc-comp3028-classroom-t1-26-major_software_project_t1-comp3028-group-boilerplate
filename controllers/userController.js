@@ -3,10 +3,22 @@ import { users } from '../models/userModel.js';
 
 export const createUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    let { name, email, password } = req.body;
+
+    name = name?.trim();
+    email = email?.trim();
+    password = password?.trim();
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
+    }
+
+    if (!email.includes('@')) {
+      return res.status(400).json({ message: 'Invalid email format' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters' });
     }
 
     const existingUser = users.find((user) => user.email === email);
