@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <!--Display the title based on add or edit-->
+   <h1><%= skill ? 'Edit Skill' : 'Add New Skill' %></h1>
+
+    <!--If there's any error, display the error message-->
+    <% if (errors && errors.length > 0) { %>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <!--Form action changes based on add or edit-->
+    <form action="<%= skill ? '/skills/' + skill.skillid + '/edit' : '/skills/add' %>" method="POST">
+        <div>
+            <label>Skill Name</label>
+            <input type="text" name="skillName" value="<%= old.skillName || (skill ? skill.skillname : '')%>" placeholder="Enter skill name"/>
+        </div>
+
+        <div>
+            <label>Category</label>
+            <select name="category">
+                <option value="">Select a category</option>
+                <option value="techincal" <%= (old.category || (skill ? skill.category : '')) === 'technical' ? 'selected' : '' %>>Technical</option>
+                <option value="soft" <%= (old.category || (skill ? skill.category : '')) === 'soft' ? 'selected' : '' %>>Soft</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Proficiency Level</label>
+            <select name="proficiency">
+                <option value="">Select a proficiency level</option>
+                <option value="beginner" <%= (old.proficiency || (skill ? skill.proficiency: '')) === 'beginner' ? 'selected' : '' %>>Beginner</option>
+                <option value="intermediate" <%= (old.proficiency || (skill ? skill.proficiency : '')) === 'intermediate' ? 'selected' : '' %>>Intermediate</option>
+                <option value="advanced" <%= (old.proficiency || (skill ? skill.proficiency : '')) === 'advanced' ? 'selected' : '' %>>Advanced</option>
+            </select>
+        </div>
+
+        <button type="submit"><%= skill ? 'Update Skill' : 'Add Skill' %></button>
+        <a href="/skills">Cancel</a>
+
+    </form>
+</body>
+</html>
