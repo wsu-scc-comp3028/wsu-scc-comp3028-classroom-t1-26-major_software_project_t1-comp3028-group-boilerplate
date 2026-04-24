@@ -1,0 +1,46 @@
+<h1>Smart Career Notifications</h1>
+
+<p>
+  This page displays career-related alerts, reminders, and nudges to help students stay engaged with their professional development.
+</p>
+
+<div style="margin-bottom: 15px;">
+  <a href="/notifications/create">Create General Notification</a> |
+  <a href="/notifications/deadline-demo">Create Deadline Reminder</a> |
+  <a href="/notifications/inactivity-demo">Create Inactivity Reminder</a>
+</div>
+
+<hr>
+
+<% if (!notifications || notifications.length === 0) { %>
+  <p>No notifications available yet.</p>
+<% } else { %>
+  <ul>
+    <% notifications.forEach(notification => { %>
+      <li style="margin-bottom: 15px;">
+        
+        <strong>Type:</strong> <%= notification.type %><br>
+        <strong>Message:</strong> <%= notification.message %><br>
+        <strong>Status:</strong> 
+        <% if (notification.status === 'read') { %>
+          <span style="color: green;">Read</span>
+        <% } else { %>
+          <span style="color: red;">Unread</span>
+        <% } %>
+        <br>
+
+        <strong>Created:</strong> <%= notification.created_at %><br>
+
+        <% if (notification.status !== 'read') { %>
+          <a href="/notifications/read/<%= notification.notification_id %>">Mark as read</a>
+        <% } else { %>
+          <span>Already read</span>
+        <% } %>
+
+        |
+        <a href="/notifications/delete/<%= notification.notification_id %>">Delete</a>
+
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
