@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <h1>CareerLaunch Dashboard</h1>
+
+  <section>
+    <h2>Student Information</h2>
+    <p><strong>Name:</strong> <%= user.fullName %></p>
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Role:</strong> <%= user.role %></p>
+  </section>
+
+  <section>
+    <h2>Completed Activities</h2>
+    <% if (activities && activities.length > 0) { %>
+      <ul>
+        <% activities.forEach(activity => { %>
+          <li><strong><%= activity.title %></strong> - <%= activity.activity_type %> - <%= activity.completion_date %></li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>No progress data is available.</p>
+    <% } %>
+  </section>
+
+  <section>
+    <h2>Skill Progress</h2>
+    <% if (skills && skills.length > 0) { %>
+      <ul>
+        <% skills.forEach(skill => { %>
+          <li><strong><%= skill.skillName %></strong> - <%= skill.proficiency %></li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p>No progress data is available.</p>
+    <% } %>
+  </section>
+
+  <section>
+    <h2>Readiness Level</h2>
+    <% if (readiness) { %>
+      <p><%= readiness.level %></p>
+    <% } else { %>
+      <p>No progress data is available.</p>
+    <% } %>
+  </section>
+</body>
+</html>
