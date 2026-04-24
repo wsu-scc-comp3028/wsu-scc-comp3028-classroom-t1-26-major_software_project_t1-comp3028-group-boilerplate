@@ -3,5 +3,32 @@
 <form>
     <input type="text" placeholder="Name" />
     <input type="email" placeholder="Email" />
-    <button type="submit">Save</button>
+
+    <h2>Add Skill</h2>
+    <input type="text" id="skillInput" placeholder="Skill name" />
+    <button type="button" onclick="addSkill()">Add Skill</button>
 </form>
+
+<br>
+
+<h2>Skills</h2>
+<ul id="skillList">
+    <li>JavaScript</li>
+    <li>Node.js</li>
+</ul>
+
+<script>
+    function addSkill() {
+        const input = document.getElementById('skillInput');
+        const skill = input.value;
+
+        if (skill === '') return;
+
+        const li = document.createElement('li');
+        li.textContent = skill;
+
+        document.getElementById('skillList').appendChild(li);
+
+        input.value = '';
+    }
+</script>
