@@ -5,7 +5,7 @@ import { homeRouter } from './routes/home.js';
 import profileRoutes from './routes/profileRoutes.js';
 import skillRoutes from './routes/skillRoutes.js';
 import authRoutes from './routes/authRoutes.js';
-
+import notificationRoutes from './routes/notificationRoutes.js';
 
 // Setup debug module to spit out all messages
 // Do `npn start` to see the debug messages
@@ -22,7 +22,7 @@ app.use('/profile', profileRoutes);
 app.use('/skills', skillRoutes);
 app.use('/auth', authRoutes);
 app.use('/uploads', express.static('uploads'));
-
+app.use('/notifications', notificationRoutes);
 // Not encouraged, but this is a simple example of how to register a route without a router.
 app.get('/test', (req, res) => {
   res.send('Test');
