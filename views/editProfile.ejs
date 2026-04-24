@@ -13,22 +13,27 @@
 
 <h2>Skills</h2>
 <ul id="skillList">
-    <li>JavaScript</li>
-    <li>Node.js</li>
-</ul>
+    <ul id="skillList">
+        <li>JavaScript <button type="button" onclick="deleteSkill(this)">Delete</button></li>
+        <li>Node.js <button type="button" onclick="deleteSkill(this)">Delete</button></li>
 
-<script>
-    function addSkill() {
-        const input = document.getElementById('skillInput');
-        const skill = input.value;
+        <script>
+            function addSkill() {
+                const input = document.getElementById('skillInput');
+                const skill = input.value;
 
-        if (skill === '') return;
+                if (skill === '') return;
 
-        const li = document.createElement('li');
-        li.textContent = skill;
+                const li = document.createElement('li');
+                li.innerHTML = skill + ' <button type="button" onclick="deleteSkill(this)">Delete</button>';
 
-        document.getElementById('skillList').appendChild(li);
+                document.getElementById('skillList').appendChild(li);
 
-        input.value = '';
-    }
-</script>
+                input.value = '';
+            }
+
+            function deleteSkill(button) {
+                const li = button.parentElement;
+                li.remove();
+            }
+        </script>
