@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>Sign in to CareerBuddy</h1>
+
+    <!--If there's any errors, display the error message-->
+    <% if (errors && errors.length > 0) {%>
+        <ul>
+            <%errors.forEach(error => {%>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <!--Login form-->
+    <form action="/auth/login" method="POST">
+        <div>
+            <label>Email</label>
+            <input type="email" name="email" value="<%= old.email || '' %>" placeholder="Enter your email"/>
+        </div>
+
+        <div>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password"/>
+        </div>
+
+        <button type="submit">Sign in</button>
+    </form>
+
+    <p>Don't have an account? <a href="/auth/register">Sign up here</a></p>
+    
+</body>
+</html>

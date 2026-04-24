@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>Edit Your Profile</h1>
+     <!--If there's any error, display the error message-->
+    <% if (errors && errors.length > 0) { %>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <!--Edit Profile Form-->
+    <form action="/profile/edit" method="POST">
+        <div>
+            <label>First Name</label>
+            <input type="text" name="firstName" value="<%= old.firstName || profile.firstname %>" placeholder="Enter your first name"/>
+        </div>
+
+        <div>
+            <label>Last Name</label>
+            <input type="text" name="lastName" value="<%= old.lastName || profile.lastname %>" placeholder="Enter your last name"/>
+        </div>
+
+        <div>
+            <label>Degree Program</label>
+            <input type="text" name="degreeProgram" value="<%= old.degreeProgram || profile.degreeprogram %>" placeholder="Enter your degree program"/>
+        </div>
+
+        <div>
+            <labeL>Year of Study</labeL>
+            <input type="number" name="yearOfStudy" value="<%= old.yearOfStudy || profile.yearofstudy %>" placeholder="Enter year of study" min="1" max="10"/>
+        </div>
+
+        <div>
+            <label>Social URL</label>
+            <input type="text" name="socialURL" value="<%= old.socialURL || profile.socialurl || '' %>" placeholder="e.g. https://linkedin.com/in/yourname"/>
+        </div>
+
+        <button type="submit">Update Profile</button>
+        <a href="/profile/dashboard">Cancel</a>
+    </form>
+
+    <!--Upload Profile Photo-->
+    <h2>Update Profile Photo</h2>
+    <form action="/profile/photo" method="POST" enctype="multipart/form-data">
+        <input type="file" name="profilePhoto" accept=".jpg, .jpeg, .png" />
+        <button type="submit">Upload Photo</button>
+    </form>
+
+    <!--Delete Account-->
+    <h3>Delete Account</h3>
+    <form action="/profile/delete" method="POST">
+        <button type="submit" onclick="return confirm('Are you sure you want to delete your account? This cannot be undone.')">Delete Accont</button>
+    </form>
+
+    <a href="/profile/dashboard">Back to Dashboard</a>
+</body>
+</html>
