@@ -29,7 +29,7 @@
             <label>Category</label>
             <select name="category">
                 <option value="">Select a category</option>
-                <option value="techincal" <%= (old.category || (skill ? skill.category : '')) === 'technical' ? 'selected' : '' %>>Technical</option>
+                <option value="technical" <%= (old.category || (skill ? skill.category : '')) === 'technical' ? 'selected' : '' %>>Technical</option>
                 <option value="soft" <%= (old.category || (skill ? skill.category : '')) === 'soft' ? 'selected' : '' %>>Soft</option>
             </select>
         </div>

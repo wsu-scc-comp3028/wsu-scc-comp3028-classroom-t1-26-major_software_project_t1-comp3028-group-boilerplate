@@ -77,7 +77,7 @@ export const add = async (req, res) => {
 //Display edit skill page 
 export const showEdit = async (req, res) => {
     try{
-        const skill = await skillModel.getSkillsByID(req.params.skillID);
+        const skill = await skillModel.getSkillByID(req.params.skillID);
         res.render('skills/add', {
             title: 'Edit Skill', 
             errors: [], 
@@ -98,10 +98,10 @@ export const edit = async (req, res) => {
         //Validate the input 
         const { error, value } = skillSchema.validate(req.body, { abortEarly: false });
         if(error) {
-            const skill = await skillModel.getSkillsByID(req.params.skillID); 
+            const skill = await skillModel.getSkillByID(req.params.skillID); 
             return res.status(400).render('skills/add', {
                 title: 'Edit Skill', 
-                erros: error.details.map(d => d.message), 
+                errors: error.details.map(d => d.message), 
                 old: req.body, 
                 skill
             });

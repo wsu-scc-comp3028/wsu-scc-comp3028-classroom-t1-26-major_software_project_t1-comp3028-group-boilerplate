@@ -10,7 +10,7 @@ const getSkillsByProfileID = async (profileID) => {
 };
 
 //Get a single skill by skillID
-const getSkillsByID = async (skillID) => {
+const getSkillByID = async (skillID) => {
     const result = await pool.query(
         `SELECT * FROM skills WHERE skillID = $1`, 
         [skillID]
@@ -21,9 +21,9 @@ const getSkillsByID = async (skillID) => {
 //Create a new skill 
 const createSkill = async (profileID, skillName, category, proficiency) => {
     const result = await pool.query(
-        `INSERT INTO skills (profielID, skillName, category, proficiency)
-        VALUE ($1, $2, $3, $4)
-        RETURNING *`
+        `INSERT INTO skills (profileID, skillName, category, proficiency)
+        VALUES ($1, $2, $3, $4)
+        RETURNING *`,
         [profileID, skillName, category, proficiency]
     );
     return result.rows[0];
@@ -51,7 +51,7 @@ const deleteSkill = async (skillID) => {
 
 export {
     getSkillsByProfileID, 
-    getSkillsByID, 
+    getSkillByID, 
     createSkill, 
     updateSkill, 
     deleteSkill
