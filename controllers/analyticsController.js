@@ -8,6 +8,7 @@ const sampleProgressData = {
       { name: "Teamwork", progress: 85 },
       { name: "Technical Skills", progress: 65 },
       { name: "Leadership", progress: 75 }
+      { name: "Adaptability", progress: 68 }
     ]
   };
   
