@@ -90,7 +90,7 @@ export const createInactivityDemo = async (req, res) => {
     console.error(err);
     res.status(500).render('error', {
       title: 'Error',
-      message: 'Unable to create inactivity reminder.'
+      message: 'Failed to create notification. Please try again.'
     });
   }
 };
