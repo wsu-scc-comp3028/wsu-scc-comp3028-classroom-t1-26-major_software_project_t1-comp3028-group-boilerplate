@@ -6,3 +6,37 @@ body {
 a {
   color: #00B7FF;
 }
+
+}
+
+header {
+  background: #8b0000;
+  color: white;
+  padding: 16px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 16px;
+}
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+ul {
+  padding-left: 20px;
+}
