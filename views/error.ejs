@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
+  <title><%= typeof title !== 'undefined' ? title : 'Error' %></title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -23,22 +23,25 @@
       font-size: 16px;
       color: #888;
     }
-    a {
-      text-decoration: none;
-      color: #007bff;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
   </style>
 </head>
 <body>
-  <h1>⚠️ <%= message %></h1>
-  <p>Oops! It looks like something went wrong.</p>
+  <h1>Oops! Something went wrong.</h1>
+
+  <p><%= typeof message !== 'undefined' ? message : 'Unexpected error occurred.' %></p>
+
   <div class="error-details">
-    <p>Status Code: <%= error.status %> - <%= error.message %></p>
+    <p>
+      Status Code:
+      <%= typeof error !== 'undefined' && error.status ? error.status : 500 %>
+      -
+      <%= typeof error !== 'undefined' && error.message ? error.message : 'No error details available.' %>
+    </p>
   </div>
-  <p>Stack:</p>
-  <pre><%= error.stack %></pre>
+
+  <% if (typeof error !== 'undefined' && error.stack) { %>
+    <p>Stack:</p>
+    <pre><%= error.stack %></pre>
+  <% } %>
 </body>
 </html>
