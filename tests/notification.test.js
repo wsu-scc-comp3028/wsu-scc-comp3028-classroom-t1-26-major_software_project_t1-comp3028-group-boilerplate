@@ -96,3 +96,12 @@ test('notification helper returns readable deadline label', () => {
 test('notification helper returns fallback label', () => {
   assert.strictEqual(getNotificationLabel('unknown'), 'Notification');
 });
+
+test('notification helper handles skill_gap type', () => {
+  const result = validateNotificationInput({
+    message: 'Improve communication skills',
+    type: 'skill_gap'
+  });
+
+  assert.strictEqual(result.isValid, true);
+});
