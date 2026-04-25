@@ -33,7 +33,16 @@ section {
   <p><%= data.studentName %></p>
 
   <h2>Career Readiness Score</h2>
-  <p><%= readinessScore %>%</p>
+<p><%= readinessScore %>%</p>
+<p>Status: 
+<% if (readinessScore >= 80) { %>
+Excellent
+<% } else if (readinessScore >= 60) { %>
+Moderate
+<% } else { %>
+Needs Improvement
+<% } %>
+</p>
 
   <h2>Completed Activities</h2>
   <p><%= data.completedActivities %> out of <%= data.totalActivities %></p>
