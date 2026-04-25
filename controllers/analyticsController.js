@@ -97,5 +97,6 @@ function getCareerRecommendations(skills) {
       averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
       strongSkills: countStrongSkills(sampleProgressData.skills),
       recommendations: getCareerRecommendations(sampleProgressData.skills),
+      summaryMessage: "Student is progressing steadily with moderate career readiness.",
     });
   };
