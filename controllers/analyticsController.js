@@ -98,5 +98,7 @@ function getCareerRecommendations(skills) {
       strongSkills: countStrongSkills(sampleProgressData.skills),
       recommendations: getCareerRecommendations(sampleProgressData.skills),
       summaryMessage: "Student is progressing steadily with moderate career readiness.",
+      priorityImprovement: sampleProgressData.skills[sampleProgressData.skills.length - 1].name,
     });
+    
   };
