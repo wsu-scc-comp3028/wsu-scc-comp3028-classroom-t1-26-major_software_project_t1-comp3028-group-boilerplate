@@ -86,3 +86,13 @@ test('unread notification count should be a number', () => {
   const unreadCount = Number(3);
   assert.strictEqual(typeof unreadCount, 'number');
 });
+
+import { getNotificationLabel } from '../helpers/notificationHelper.js';
+
+test('notification helper returns readable deadline label', () => {
+  assert.strictEqual(getNotificationLabel('deadline'), 'Deadline Reminder');
+});
+
+test('notification helper returns fallback label', () => {
+  assert.strictEqual(getNotificationLabel('unknown'), 'Notification');
+});
