@@ -73,5 +73,6 @@ const sampleProgressData = {
       readinessScore,
       readinessStatus,
       totalSkills: sampleProgressData.skills.length,
+      completionPercentage: calculateCompletionPercentage(sampleProgressData),
     });
   };
