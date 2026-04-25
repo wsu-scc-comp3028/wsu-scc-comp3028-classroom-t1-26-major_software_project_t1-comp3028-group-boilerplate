@@ -3,15 +3,26 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "DEBUG=* node app.js"
+    "start": "DEBUG=* node app.js",
+    "dev": "nodemon app.js"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cookie-parser": "~1.4.4",
     "debug": "~2.6.9",
+    "dotenv": "^17.4.2",
     "ejs": "^3.1.10",
-    "express": "^4.19.2",
-    "http-errors": "~1.6.3",
-    "morgan": "~1.9.1"
+    "express": "^4.22.1",
+    "http-errors": "^2.0.1",
+    "joi": "^18.1.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "~1.9.1",
+    "multer": "^2.1.1",
+    "pg": "^8.20.0",
+    "uuid": "^14.0.0"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
 }
