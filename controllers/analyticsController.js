@@ -95,6 +95,7 @@ function getCareerRecommendations(skills) {
       readinessScore,
       readinessStatus,
       readinessColor: readinessScore >= 80 ? "green" : readinessScore >= 60 ? "orange" : "red",
+      pointsToHighReadiness: readinessScore >= 80 ? 0 : 80 - readinessScore,
       totalSkills: sampleProgressData.skills.length,
       completionPercentage: calculateCompletionPercentage(sampleProgressData),
       lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
