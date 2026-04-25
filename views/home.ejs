@@ -1,11 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
+    <header>
+      <h1>CareerLaunch</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/alerts">Alerts</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Welcome</h2>
+      <p>This is the starting page for the CareerLaunch project.</p>
+      <p>Use the links above to open the dashboard and alerts pages.</p>
+    </main>
   </body>
 </html>
