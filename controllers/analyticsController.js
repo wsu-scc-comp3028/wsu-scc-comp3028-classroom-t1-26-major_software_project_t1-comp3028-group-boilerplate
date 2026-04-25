@@ -59,6 +59,11 @@ const sampleProgressData = {
     return skills.filter(skill => skill.progress < 70).length;
 }
 
+function calculateAverageSkillScore(skills) {
+    const total = skills.reduce((sum, skill) => sum + skill.progress, 0);
+    return Math.round(total / skills.length);
+}
+
   export const getAnalyticsApi = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
@@ -79,5 +84,6 @@ const sampleProgressData = {
       totalSkills: sampleProgressData.skills.length,
       completionPercentage: calculateCompletionPercentage(sampleProgressData),
       lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
+      averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
     });
   };
