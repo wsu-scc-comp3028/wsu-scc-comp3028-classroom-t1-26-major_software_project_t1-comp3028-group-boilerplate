@@ -68,6 +68,12 @@ function countStrongSkills(skills) {
     return skills.filter(skill => skill.progress >= 75).length;
 }
 
+function getCareerRecommendations(skills) {
+    return skills
+      .filter(skill => skill.progress < 70)
+      .map(skill => `Improve ${skill.name} by completing a related career activity`);
+  }
+
   export const getAnalyticsApi = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
@@ -90,5 +96,6 @@ function countStrongSkills(skills) {
       lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
       averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
       strongSkills: countStrongSkills(sampleProgressData.skills),
+      recommendations: getCareerRecommendations(sampleProgressData.skills),
     });
   };
