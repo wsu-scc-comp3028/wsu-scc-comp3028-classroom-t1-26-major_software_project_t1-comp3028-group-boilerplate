@@ -1,3 +1,4 @@
+-- Notifications table stores career alerts and reminders for users
 CREATE TABLE IF NOT EXISTS notifications (
   notification_id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL,
