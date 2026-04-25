@@ -83,6 +83,7 @@ function getCareerRecommendations(skills) {
     res.json({
       apiVersion: "1.0",
       status: "OK",
+      generatedAt: new Date().toISOString(),
       message: "Analytics data retrieved successfully",
       generatedAt: new Date().toISOString(),
       success: true,
