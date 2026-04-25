@@ -61,6 +61,7 @@ const sampleProgressData = {
       totalActivities: sampleProgressData.totalActivities,
       skills: sampleProgressData.skills,
       readinessScore,
-      readinessStatus
+      readinessStatus,
+      totalSkills: sampleProgressData.skills.length,
     });
   };
