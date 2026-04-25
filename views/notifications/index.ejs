@@ -4,10 +4,20 @@
   This page displays career-related alerts, reminders, and nudges to help students stay engaged with their professional development.
 </p>
 
+<p><strong>Unread notifications:</strong> <%= unreadCount %></p>
+
 <div style="margin-bottom: 15px;">
-  <a href="/notifications/create">Create General Notification</a> |
-  <a href="/notifications/deadline-demo">Create Deadline Reminder</a> |
-  <a href="/notifications/inactivity-demo">Create Inactivity Reminder</a>
+  <form action="/notifications/create" method="POST" style="display:inline;">
+    <button type="submit">Create General Notification</button>
+  </form>
+
+  <form action="/notifications/deadline-demo" method="POST" style="display:inline;">
+    <button type="submit">Create Deadline Reminder</button>
+  </form>
+
+  <form action="/notifications/inactivity-demo" method="POST" style="display:inline;">
+    <button type="submit">Create Inactivity Reminder</button>
+  </form>
 </div>
 
 <hr>
@@ -18,10 +28,10 @@
   <ul>
     <% notifications.forEach(notification => { %>
       <li style="margin-bottom: 15px;">
-        
         <strong>Type:</strong> <%= notification.type %><br>
         <strong>Message:</strong> <%= notification.message %><br>
-        <strong>Status:</strong> 
+
+        <strong>Status:</strong>
         <% if (notification.status === 'read') { %>
           <span style="color: green;">Read</span>
         <% } else { %>
@@ -32,14 +42,16 @@
         <strong>Created:</strong> <%= notification.created_at %><br>
 
         <% if (notification.status !== 'read') { %>
-          <a href="/notifications/read/<%= notification.notification_id %>">Mark as read</a>
+          <form action="/notifications/read/<%= notification.notification_id %>" method="POST" style="display:inline;">
+            <button type="submit">Mark as read</button>
+          </form>
         <% } else { %>
           <span>Already read</span>
         <% } %>
 
-        |
-        <a href="/notifications/delete/<%= notification.notification_id %>">Delete</a>
-
+        <form action="/notifications/delete/<%= notification.notification_id %>" method="POST" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
       </li>
     <% }) %>
   </ul>
