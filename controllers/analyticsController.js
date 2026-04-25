@@ -100,8 +100,10 @@ function getCareerRecommendations(skills) {
       averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
       strongSkills: countStrongSkills(sampleProgressData.skills),
       recommendations: getCareerRecommendations(sampleProgressData.skills),
+      totalRecommendations: getCareerRecommendations(sampleProgressData.skills).length,
       summaryMessage: "Student is progressing steadily with moderate career readiness.",
       priorityImprovement: sampleProgressData.skills[sampleProgressData.skills.length - 1].name,
+      
     });
     
   };
