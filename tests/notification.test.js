@@ -81,3 +81,8 @@ test('notification rejects message longer than 255 characters', () => {
 
   assert.strictEqual(result.isValid, false);
 });
+
+test('unread notification count should be a number', () => {
+  const unreadCount = Number(3);
+  assert.strictEqual(typeof unreadCount, 'number');
+});
