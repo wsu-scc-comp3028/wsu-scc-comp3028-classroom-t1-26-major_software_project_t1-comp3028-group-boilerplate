@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+</head>
+<body>
+  <h1>Skill Progress Tracking & Analytics</h1>
+
+  <h2>Student</h2>
+  <p><%= data.studentName %></p>
+
+  <h2>Career Readiness Score</h2>
+  <p><%= readinessScore %>%</p>
+
+  <h2>Completed Activities</h2>
+  <p><%= data.completedActivities %> out of <%= data.totalActivities %></p>
+
+  <h2>Skill Progress</h2>
+
+  <% data.skills.forEach(function(skill) { %>
+    <p>
+      <strong><%= skill.name %>:</strong>
+      <%= skill.progress %>%
+    </p>
+  <% }); %>
+</body>
+</html>

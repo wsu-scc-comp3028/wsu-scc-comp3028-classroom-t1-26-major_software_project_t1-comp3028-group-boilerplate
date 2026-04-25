@@ -1,0 +1,52 @@
+const sampleProgressData = {
+    studentName: "Aalap Vinchure",
+    completedActivities: 8,
+    totalActivities: 12,
+    skills: [
+      { name: "Communication", progress: 80 },
+      { name: "Problem Solving", progress: 70 },
+      { name: "Teamwork", progress: 85 },
+      { name: "Technical Skills", progress: 65 }
+    ]
+  };
+  
+  function calculateReadinessScore(data) {
+    const activityScore =
+      (data.completedActivities / data.totalActivities) * 100;
+  
+    const totalSkillProgress = data.skills.reduce((sum, skill) => {
+      return sum + skill.progress;
+    }, 0);
+  
+    const averageSkillScore =
+      totalSkillProgress / data.skills.length;
+  
+    return Math.round(
+      (activityScore + averageSkillScore) / 2
+    );
+  }
+  
+  export const getAnalyticsDashboard = (req, res) => {
+    const readinessScore =
+      calculateReadinessScore(sampleProgressData);
+  
+    res.render("analytics", {
+      title: "Skill Progress Tracking & Analytics",
+      data: sampleProgressData,
+      readinessScore
+    });
+  };
+  
+  export const getAnalyticsApi = (req, res) => {
+    const readinessScore =
+      calculateReadinessScore(sampleProgressData);
+  
+    res.json({
+      success: true,
+      student: sampleProgressData.studentName,
+      completedActivities: sampleProgressData.completedActivities,
+      totalActivities: sampleProgressData.totalActivities,
+      skills: sampleProgressData.skills,
+      readinessScore
+    });
+  };
