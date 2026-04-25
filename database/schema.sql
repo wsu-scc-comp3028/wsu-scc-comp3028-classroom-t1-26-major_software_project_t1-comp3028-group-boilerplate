@@ -1,7 +1,7 @@
 CREATE TABLE users (
     userID SERIAL PRIMARY KEY, 
     email VARCHAR(255) UNIQUE NOT NULL, 
-    passwordHash VARCHAR(255) NOT NUll, 
+    passwordHash VARCHAR(255) NOT NULL, 
     role VARCHAR(50) NOT NULL CHECK (role IN ('student', 'mentor', 'advisor')),
     createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -34,7 +34,7 @@ CREATE TABLE achievements (
     title VARCHAR(255), 
     description TEXT,
     filePath VARCHAR(500), 
-    fileType VARCHAR(50) CHECK (filetype IN ('pdf', 'jpg', 'png')), 
+    fileType VARCHAR(50) CHECK (fileType IN ('pdf', 'jpg', 'png')), 
     verified BOOLEAN DEFAULT false, 
     achievedAt DATE, 
     createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -48,7 +48,7 @@ CREATE TABLE milestones (
     isCompleted BOOLEAN DEFAULT false, 
     dueDate DATE, 
     completedAt TIMESTAMP, 
-    createAt TIMESTAMP
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS notifications (
