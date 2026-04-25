@@ -48,6 +48,7 @@ Needs Improvement
   <p><%= data.completedActivities %> out of <%= data.totalActivities %></p>
 
   <h2>Skill Progress</h2>
+  <p>Top Skill: <strong><%= data.skills[0].name %></strong></p>
 
   <% data.skills.forEach(function(skill) { %>
     <p>
