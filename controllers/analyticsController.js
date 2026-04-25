@@ -59,7 +59,7 @@ const sampleProgressData = {
       student: sampleProgressData.studentName,
       completedActivities: sampleProgressData.completedActivities,
       totalActivities: sampleProgressData.totalActivities,
-      skills: sampleProgressData.skills,
+      skills: sampleProgressData.skills.sort((a, b) => b.progress - a.progress),
       readinessScore,
       readinessStatus,
       totalSkills: sampleProgressData.skills.length,
