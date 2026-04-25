@@ -6,15 +6,11 @@ const router = express.Router();
 
 router.get('/', authMiddleware, notificationController.index);
 
-// Basic notification
-router.get('/create', authMiddleware, notificationController.create);
+router.post('/create', authMiddleware, notificationController.create);
+router.post('/deadline-demo', authMiddleware, notificationController.createDeadlineDemo);
+router.post('/inactivity-demo', authMiddleware, notificationController.createInactivityDemo);
 
-// Career nudge demo routes
-router.get('/deadline-demo', authMiddleware, notificationController.createDeadlineDemo);
-router.get('/inactivity-demo', authMiddleware, notificationController.createInactivityDemo);
-
-// Actions
-router.get('/read/:id', authMiddleware, notificationController.markAsRead);
-router.get('/delete/:id', authMiddleware, notificationController.remove);
+router.post('/read/:id', authMiddleware, notificationController.markAsRead);
+router.post('/delete/:id', authMiddleware, notificationController.remove);
 
 export default router;
