@@ -1,13 +1,14 @@
 <h1>Edit Profile</h1>
 
-<form>
-    <input type="text" placeholder="Name" />
-    <input type="email" placeholder="Email" />
+<input type="text" id="name" placeholder="Name" />
+<input type="email" id="email" placeholder="Email" />
+<button type="button" onclick="saveProfile()">Save Profile</button>
 
-    <h2>Add Skill</h2>
-    <input type="text" id="skillInput" placeholder="Skill name" />
-    <button type="button" onclick="addSkill()">Add Skill</button>
-</form>
+<p id="successMsg" style="color: green;"></p>
+
+<h2>Add Skill</h2>
+<input type="text" id="skillInput" placeholder="Skill name" />
+<button type="button" onclick="addSkill()">Add Skill</button>
 
 <br>
 
@@ -58,5 +59,19 @@
 
             li.firstChild.textContent = newSkill + ' ';
         }
+
+
+        function saveProfile() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+
+            if (name === '' || email === '') {
+                document.getElementById('successMsg').textContent = "Please fill all fields";
+                return;
+            }
+
+            document.getElementById('successMsg').textContent = "Profile updated successfully";
+        }
+
 
     </script>
