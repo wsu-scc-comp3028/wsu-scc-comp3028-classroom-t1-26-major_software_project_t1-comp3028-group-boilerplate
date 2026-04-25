@@ -15,3 +15,15 @@ This feature allows users to:
 - Mark notifications as read or delete them
 
 The system is designed using MVC architecture with a service layer and validation logic.
+### How to Run
+
+1. Run the application:
+   npm start
+
+2. Open browser:
+   http://127.0.0.1:3000/notifications
+
+3. Test:
+   - Create notifications
+   - Mark as read
+   - Delete notifications
