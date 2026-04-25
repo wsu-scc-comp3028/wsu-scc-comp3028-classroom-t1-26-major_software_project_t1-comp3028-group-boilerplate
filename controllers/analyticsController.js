@@ -45,6 +45,8 @@ const sampleProgressData = {
       calculateReadinessScore(sampleProgressData);
   
     res.json({
+      message: "Analytics data retrieved successfully",
+      generatedAt: new Date().toISOString(),
       success: true,
       student: sampleProgressData.studentName,
       completedActivities: sampleProgressData.completedActivities,
