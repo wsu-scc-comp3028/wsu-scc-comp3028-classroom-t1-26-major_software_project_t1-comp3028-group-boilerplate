@@ -111,6 +111,7 @@ function getCareerRecommendations(skills) {
       eliteSkillsPercentage: Math.round((sampleProgressData.skills.filter(skill => skill.progress >= 80).length / sampleProgressData.skills.length) * 100),
       balancedProfile: calculateAverageSkillScore(sampleProgressData.skills) >= 70 && countLowProgressSkills(sampleProgressData.skills) <= 2,
       employabilityTrend: readinessScore >= 75 ? "Rising Strongly" : readinessScore >= 60 ? "Improving" : "Needs Attention",
+      analyticsConfidence: "High",
       completionPercentage: calculateCompletionPercentage(sampleProgressData),
       lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
       averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
