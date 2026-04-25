@@ -64,6 +64,10 @@ function calculateAverageSkillScore(skills) {
     return Math.round(total / skills.length);
 }
 
+function countStrongSkills(skills) {
+    return skills.filter(skill => skill.progress >= 75).length;
+}
+
   export const getAnalyticsApi = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
@@ -85,5 +89,6 @@ function calculateAverageSkillScore(skills) {
       completionPercentage: calculateCompletionPercentage(sampleProgressData),
       lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
       averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
+      strongSkills: countStrongSkills(sampleProgressData.skills),
     });
   };
