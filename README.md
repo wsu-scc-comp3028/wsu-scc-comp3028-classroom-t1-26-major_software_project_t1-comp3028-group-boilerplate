@@ -5,3 +5,13 @@ This repository is a boiler palte for a Express web Application.
 
 It is using ES Modules rather than commonJS, and has a directory structure that seperates our responsiblities and concerns. 
 
+## Smart Career Notifications Feature
+
+This feature allows users to:
+- Receive career-related notifications
+- Get deadline reminders
+- Receive inactivity alerts
+- Track unread notifications
+- Mark notifications as read or delete them
+
+The system is designed using MVC architecture with a service layer and validation logic.
