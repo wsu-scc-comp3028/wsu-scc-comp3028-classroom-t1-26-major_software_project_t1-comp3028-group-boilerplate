@@ -91,6 +91,7 @@ function getCareerRecommendations(skills) {
       completedActivities: sampleProgressData.completedActivities,
       totalActivities: sampleProgressData.totalActivities,
       highestSkill: sampleProgressData.skills[0].name,
+      highestSkillProgress: sampleProgressData.skills[0].progress,
       weakestSkill: sampleProgressData.skills[sampleProgressData.skills.length - 1].name,
       skills: sampleProgressData.skills.sort((a, b) => b.progress - a.progress),
       readinessScore,
