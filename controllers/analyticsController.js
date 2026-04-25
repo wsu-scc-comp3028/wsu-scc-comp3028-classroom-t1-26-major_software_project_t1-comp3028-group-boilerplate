@@ -29,6 +29,12 @@ const sampleProgressData = {
     );
   }
   
+  function getReadinessStatus(score) {
+    if (score >= 80) return "High";
+    if (score >= 60) return "Moderate";
+    return "Needs Improvement";
+  }
+
   export const getAnalyticsDashboard = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
@@ -43,6 +49,8 @@ const sampleProgressData = {
   export const getAnalyticsApi = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
+    const readinessStatus =
+      getReadinessStatus(readinessScore);
   
     res.json({
       message: "Analytics data retrieved successfully",
@@ -52,6 +60,7 @@ const sampleProgressData = {
       completedActivities: sampleProgressData.completedActivities,
       totalActivities: sampleProgressData.totalActivities,
       skills: sampleProgressData.skills,
-      readinessScore
+      readinessScore,
+      readinessStatus
     });
   };
