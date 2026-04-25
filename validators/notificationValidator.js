@@ -1,3 +1,4 @@
+import { NOTIFICATION_TYPES, NOTIFICATION_STATUS } from '../constants/notificationConstants.js';
 const allowedTypes = ['general', 'skill', 'deadline', 'inactivity', 'skill_gap'];
 const allowedStatuses = ['read', 'unread'];
 
