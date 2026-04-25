@@ -35,6 +35,12 @@ const sampleProgressData = {
     return "Needs Improvement";
   }
 
+  function calculateCompletionPercentage(data) {
+    return Math.round(
+      (data.completedActivities / data.totalActivities) * 100
+    );
+  }
+
   export const getAnalyticsDashboard = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
