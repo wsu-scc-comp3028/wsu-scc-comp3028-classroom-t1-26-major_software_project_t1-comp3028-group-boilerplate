@@ -55,6 +55,10 @@ const sampleProgressData = {
     });
   };
   
+  function countLowProgressSkills(skills) {
+    return skills.filter(skill => skill.progress < 70).length;
+}
+
   export const getAnalyticsApi = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
@@ -74,5 +78,6 @@ const sampleProgressData = {
       readinessStatus,
       totalSkills: sampleProgressData.skills.length,
       completionPercentage: calculateCompletionPercentage(sampleProgressData),
+      lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
     });
   };
