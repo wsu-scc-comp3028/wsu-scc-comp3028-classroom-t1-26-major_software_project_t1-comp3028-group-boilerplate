@@ -96,6 +96,10 @@ function getCareerRecommendations(skills) {
       skills: sampleProgressData.skills.sort((a, b) => b.progress - a.progress),
       readinessScore,
       readinessStatus,
+      careerRank:
+        readinessScore >= 80 ? "Gold" :
+        readinessScore >= 60 ? "Silver" :
+        "Bronze",
       readinessColor: readinessScore >= 80 ? "green" : readinessScore >= 60 ? "orange" : "red",
       pointsToHighReadiness: readinessScore >= 80 ? 0 : 80 - readinessScore,
       totalSkills: sampleProgressData.skills.length,
