@@ -44,11 +44,14 @@ const sampleProgressData = {
   export const getAnalyticsDashboard = (req, res) => {
     const readinessScore =
       calculateReadinessScore(sampleProgressData);
+    const completionPercentage =
+  calculateCompletionPercentage(sampleProgressData);
   
     res.render("analytics", {
       title: "Skill Progress Tracking & Analytics",
       data: sampleProgressData,
-      readinessScore
+      readinessScore,
+      completionPercentage
     });
   };
   
