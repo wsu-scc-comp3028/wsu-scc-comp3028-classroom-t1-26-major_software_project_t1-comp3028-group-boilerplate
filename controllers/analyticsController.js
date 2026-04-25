@@ -107,6 +107,7 @@ function getCareerRecommendations(skills) {
       totalSkills: sampleProgressData.skills.length,
       skillsAboveSeventy: sampleProgressData.skills.filter(skill => skill.progress >= 70).length,
       skillsBelowSeventy: sampleProgressData.skills.filter(skill => skill.progress < 70).length,
+      eliteSkillsCount: sampleProgressData.skills.filter(skill => skill.progress >= 80).length,
       completionPercentage: calculateCompletionPercentage(sampleProgressData),
       lowProgressSkills: countLowProgressSkills(sampleProgressData.skills),
       averageSkillScore: calculateAverageSkillScore(sampleProgressData.skills),
