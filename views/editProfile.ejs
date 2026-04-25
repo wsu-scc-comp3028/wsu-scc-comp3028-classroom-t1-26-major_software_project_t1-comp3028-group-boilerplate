@@ -13,27 +13,50 @@
 
 <h2>Skills</h2>
 <ul id="skillList">
-    <ul id="skillList">
-        <li>JavaScript <button type="button" onclick="deleteSkill(this)">Delete</button></li>
-        <li>Node.js <button type="button" onclick="deleteSkill(this)">Delete</button></li>
+    <li>
+        JavaScript
+        <button onclick="editSkill(this)">Edit</button>
+        <button onclick="deleteSkill(this)">Delete</button>
+    </li>
 
-        <script>
-            function addSkill() {
-                const input = document.getElementById('skillInput');
-                const skill = input.value;
+    <li>
+        Node.js
+        <button onclick="editSkill(this)">Edit</button>
+        <button onclick="deleteSkill(this)">Delete</button>
+    </li>
 
-                if (skill === '') return;
+    <script>
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const skill = input.value;
 
-                const li = document.createElement('li');
-                li.innerHTML = skill + ' <button type="button" onclick="deleteSkill(this)">Delete</button>';
+            if (skill === '') return;
 
-                document.getElementById('skillList').appendChild(li);
+            const li = document.createElement('li');
+            li.innerHTML = skill +
+                ' <button onclick="editSkill(this)">Edit</button>' +
+                ' <button onclick="deleteSkill(this)">Delete</button>';
 
-                input.value = '';
-            }
+            document.getElementById('skillList').appendChild(li);
 
-            function deleteSkill(button) {
-                const li = button.parentElement;
-                li.remove();
-            }
-        </script>
+            input.value = '';
+        }
+
+        function deleteSkill(button) {
+            const li = button.parentElement;
+            li.remove();
+        }
+
+        function editSkill(button) {
+            const li = button.parentElement;
+
+            const currentSkill = li.firstChild.textContent.trim();
+
+            const newSkill = prompt("Edit skill:", currentSkill);
+
+            if (newSkill === null || newSkill === '') return;
+
+            li.firstChild.textContent = newSkill + ' ';
+        }
+
+    </script>
