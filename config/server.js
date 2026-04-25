@@ -48,3 +48,10 @@ export function errorHandling(app) {
         res.render('error', { title: 'Error' });
     });
 }
+import app from '../app.js';
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`CareerLaunch app running on http://localhost:${PORT}`);
+});
