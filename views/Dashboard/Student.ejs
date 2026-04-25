@@ -162,7 +162,7 @@
     <div class="border-2 border-black col-span-12 lg:col-span-4 bg-white p-4 rounded shadow">
     <h3 class="text-2xl font-bold font-headline mt-1" style="padding: 0px 0px 10px;" >Degree Progression 80% </h3>
     <span class="text-lg font-semibold">Bachelor of Information Technology</span>
-    <canvas id="DegreeProgressionChart"></canvas>
+    <canvas id="DegreeProgressionChart" ></canvas>
 </div>
 <!-- Milestone BLOCK -->
       <div class="border-2 border-black col-span-12 lg:col-span-4 bg-white p-4 rounded shadow" style="padding: 15px;" >
@@ -218,24 +218,23 @@
   </div>
 </div>
       </div>
-      
+<!-- Readiness Skills -->
+      <div class="border-2 border-black col-span-12 lg:col-span-4 bg-white p-4 rounded shadow">
+        <h3 class="text-2xl font-bold font-headline mt-1" style="padding: 0px 0px 10px;">Skills</h3>
+      </div>
+
 <!-- Readiness BLOCK -->
       <div class="border-2 border-black col-span-12 lg:col-span-4 bg-white p-4 rounded shadow">
         <h3 class="text-2xl font-bold font-headline mt-1"> Estimated Readiness</h3>
         <canvas id="ReadinessChart"></canvas>
       </div>
-<!-- Last Updated BLOCK -->
-      <div class="border-2 border-black col-span-12 lg:col-span-12 bg-white p-4 rounded shadow">
-        <h3 class="text-2xl font-bold font-headline mt-1" style="padding: 0px 0px 10px;">Last updated</h3>
-        
-      </div>
   </div>
 </main>
 <!-- Script for Chart.js -->
  <script>
-  const ctx = document.getElementById('DegreeProgressionChart');
+  const pieChart = document.getElementById('DegreeProgressionChart');
   const radarChart = document.getElementById('ReadinessChart');
-new Chart(ctx, {
+new Chart(pieChart, {
   type: 'pie',
   data: {
     labels: ['Completed', 'Not Completed'],
@@ -249,14 +248,12 @@ new Chart(ctx, {
   },
   options: {
     plugins: {
-    legend: {
-                display: false
-    },
-},
+      legend: { display: false}
+      },
     radius: '70%',
         animation: {
-        animateRotate: true
-        }
+          animateRotate: true
+          }
     }       
 });
 new Chart(radarChart, {
@@ -277,14 +274,10 @@ new Chart(radarChart, {
   options: {
     scales: {
       r: {
-        angleLines: {
-          color: '#e1bec0',
-        },
-        suggestedMin: 0,
-        suggestedMax: 100,
-        grid: {
-          color: '#e1bec0'
-        },
+        angleLines: {color: '#e1bec0',},
+        min: 0,
+        max: 100,
+        grid: {color: '#e1bec0'},
         pointLabels: {
           color: '#1b1c1c',
           font: {
@@ -299,11 +292,9 @@ new Chart(radarChart, {
       }
     },
     plugins: {
-      legend: {
-                display: false
-            }
+      legend: {display: false}
     },
-    animation: {
+     animation: {
         animateRotate: true
     }
   }
