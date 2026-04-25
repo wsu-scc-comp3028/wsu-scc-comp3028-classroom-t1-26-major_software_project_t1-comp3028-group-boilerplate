@@ -81,6 +81,7 @@ function getCareerRecommendations(skills) {
       getReadinessStatus(readinessScore);
   
     res.json({
+      apiVersion: "1.0",
       message: "Analytics data retrieved successfully",
       generatedAt: new Date().toISOString(),
       success: true,
