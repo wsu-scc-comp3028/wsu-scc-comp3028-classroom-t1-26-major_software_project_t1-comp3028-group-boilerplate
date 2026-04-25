@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/profile.css" />
+</head>
+<body>
+  <div class="profile-container">
+    <h1>My Profile</h1>
+
+    <div class="profile-card">
+      <p><strong>Full Name:</strong> <%= profile.fullname %></p>
+      <p><strong>Student ID:</strong> <%= profile.studentid %></p>
+      <p><strong>Degree:</strong> <%= profile.degree %></p>
+      <p><strong>Career Objective:</strong> <%= profile.careerobjective %></p>
+    </div>
+
+    <div class="actions">
+      <a class="button-link" href="/profile/edit">Edit Profile</a>
+
+      <form method="POST" action="/profile/delete" onsubmit="return confirm('Are you sure you want to delete your profile?');">
+        <button type="submit" class="danger">Delete Profile</button>
+      </form>
+
+      <form method="POST" action="/auth/logout">
+        <button type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

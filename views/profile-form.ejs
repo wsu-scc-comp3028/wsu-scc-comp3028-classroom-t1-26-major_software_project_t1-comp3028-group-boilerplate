@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/profile.css" />
+</head>
+<body>
+  <div class="profile-container">
+    <h1><%= formTitle %></h1>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="error-box">
+        <% errors.forEach(error => { %>
+          <p><%= error %></p>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <form method="POST" action="<%= action %>">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" value="<%= profile?.fullname || '' %>" required />
+
+      <label for="studentId">Student ID</label>
+      <input type="text" id="studentId" name="studentId" value="<%= profile?.studentid || '' %>" required />
+
+      <label for="degree">Degree</label>
+      <input type="text" id="degree" name="degree" value="<%= profile?.degree || '' %>" required />
+
+      <label for="careerObjective">Career Objective</label>
+      <textarea id="careerObjective" name="careerObjective" rows="5" required><%= profile?.careerobjective || '' %></textarea>
+
+      <button type="submit">Save Profile</button>
+    </form>
+  </div>
+</body>
+</html>
