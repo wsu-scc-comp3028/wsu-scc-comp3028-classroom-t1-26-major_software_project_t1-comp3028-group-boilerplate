@@ -20,3 +20,4 @@ suite('Testing StudentDashboard page', () => {
 
 // this test is to confirm that the server routes is running as intended, and that the student dashboard page is rendering correctly. 
 // the page goes from 127.0.0.1:3000/ to 1270.0.0.1:3000/student and checks if the page contains the heading "Welcome Student Name" which is a placeholder for the actual student name
+// to run this test use the command "node --test"
