@@ -1,0 +1,58 @@
+<h1>Smart Career Notifications</h1>
+
+<p>
+  This page displays career-related alerts, reminders, and nudges to help students stay engaged with their professional development.
+</p>
+
+<p><strong>Unread notifications:</strong> <%= unreadCount %></p>
+
+<div style="margin-bottom: 15px;">
+  <form action="/notifications/create" method="POST" style="display:inline;">
+    <button type="submit">Create General Notification</button>
+  </form>
+
+  <form action="/notifications/deadline-demo" method="POST" style="display:inline;">
+    <button type="submit">Create Deadline Reminder</button>
+  </form>
+
+  <form action="/notifications/inactivity-demo" method="POST" style="display:inline;">
+    <button type="submit">Create Inactivity Reminder</button>
+  </form>
+</div>
+
+<hr>
+
+<% if (!notifications || notifications.length === 0) { %>
+  <p>No notifications available yet.</p>
+<% } else { %>
+  <ul>
+    <% notifications.forEach(notification => { %>
+      <li style="margin-bottom: 15px;">
+        <strong>Type:</strong> <%= notification.type %><br>
+        <strong>Message:</strong> <%= notification.message %><br>
+
+        <strong>Status:</strong>
+        <% if (notification.status === 'read') { %>
+          <span style="color: green;">Read</span>
+        <% } else { %>
+          <span style="color: red;">Unread</span>
+        <% } %>
+        <br>
+
+        <strong>Created:</strong> <%= notification.created_at %><br>
+
+        <% if (notification.status !== 'read') { %>
+          <form action="/notifications/read/<%= notification.notification_id %>" method="POST" style="display:inline;">
+            <button type="submit">Mark as read</button>
+          </form>
+        <% } else { %>
+          <span>Already read</span>
+        <% } %>
+
+        <form action="/notifications/delete/<%= notification.notification_id %>" method="POST" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
