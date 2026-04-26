@@ -1,0 +1,29 @@
+ Testing Evidence
+
+## Overview
+Basic functional and UI testing was conducted on all implemented routes and pages using the Express server. Testing focused on verifying correct rendering, layout consistency, and handling of common UI scenarios.
+
+---
+
+## Route Testing
+
+### /skillsStudent
+- Page loads successfully via route
+- Skill list renders correctly
+- Multiple skill items display without layout issues
+- Skill levels (Mastery, Advanced, Intermediate) render consistently
+- Buttons (add, edit, delete) are visible and aligned correctly
+
+### /certificateStudent
+- Page loads successfully via route
+- Certificate items render correctly
+- Layout remains consistent with multiple entries
+
+### /certificateAdvisor
+- Page loads successfully via route
+- Read-only certificate view renders correctly
+- No editing controls visible (role-based UI verified)
+
+### /profile
+- Page loads successfully via route
+- Profile UI structure renders correctly

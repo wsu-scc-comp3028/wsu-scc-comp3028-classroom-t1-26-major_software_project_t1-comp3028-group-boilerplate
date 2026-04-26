@@ -19,6 +19,6 @@ homeRouter.get('/certificateAdvisor', (req, res) => {
     res.render('certificateListAdvisorView');
 });
 homeRouter.get('/profile', (req, res) => {
-    res.render('skillListStudentView');
+    res.render('profile.ejs');
 });
 
