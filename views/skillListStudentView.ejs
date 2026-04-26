@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Validated Skills | CareerLaunch</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;900&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb2ba",
+                        "tertiary-fixed-dim": "#8fd4c0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fd95a2",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#7a2c39",
+                        "on-tertiary-fixed-variant": "#005142",
+                        "on-primary-fixed": "#400010",
+                        "outline": "#8d7072",
+                        "on-secondary-fixed": "#400110",
+                        "on-secondary-container": "#782b38",
+                        "tertiary": "#003c31",
+                        "secondary-fixed": "#ffd9dc",
+                        "on-primary-fixed-variant": "#910030",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#005546",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary-fixed": "#abf0dc",
+                        "surface-bright": "#fcf9f8",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f8",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary-fixed": "#002019",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "on-tertiary-container": "#83c8b4",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffa1ab",
+                        "primary": "#6f0022",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface": "#fcf9f8",
+                        "surface-container-high": "#eae7e7",
+                        "on-surface-variant": "#594043",
+                        "on-background": "#1b1c1c",
+                        "primary-fixed": "#ffd9dc",
+                        "surface-variant": "#e4e2e1",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb2ba",
+                        "outline-variant": "#e1bec0",
+                        "secondary": "#974350",
+                        "surface-tint": "#b52045",
+                        "surface-container": "#f0eded",
+                        "primary-container": "#990033",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ffb2ba"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Work Sans"],
+                        "display": ["Work Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .red-gradient-bg {
+            background: linear-gradient(135deg, #990033 0%, #6f0022 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- CareerLaunch SideNavBar -->
+    <nav
+        class="h-full w-64 fixed left-0 top-0 bg-[#f6f3f2] dark:bg-[#1A1A1A] border-none shadow-none flex flex-col py-6 px-4 z-50">
+        <div class="mb-10 px-2">
+            <span class="font-['Work_Sans'] font-black text-[#990033] text-xl tracking-tighter uppercase"
+                style="">CareerLaunch</span>
+            <p class="text-[10px] uppercase tracking-[0.2em] opacity-50 mt-1 font-bold" style="">Academic Portal</p>
+        </div>
+        <div class="space-y-1 flex-1">
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-colors duration-200 font-['Work_Sans'] font-semibold text-sm tracking-tight group"
+                href="#" style="">
+                <span class="material-symbols-outlined text-xl" style="">dashboard</span>
+                <span class="" style="">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-colors duration-200 font-['Work_Sans'] font-semibold text-sm tracking-tight"
+                href="#" style="">
+                <span class="material-symbols-outlined text-xl" style="">folder_shared</span>
+                <span class="" style="">Portfolio</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#990033] dark:text-[#ffb3b8] border-l-4 border-[#990033] bg-[#eae7e7] dark:bg-[#2D2D2D] font-['Work_Sans'] font-semibold text-sm tracking-tight"
+                href="#" style="">
+                <span class="material-symbols-outlined text-xl"
+                    style='font-variation-settings: "FILL" 1;'>analytics</span>
+                <span class="" style="">Skill Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-colors duration-200 font-['Work_Sans'] font-semibold text-sm tracking-tight"
+                href="#" style="">
+                <span class="material-symbols-outlined text-xl" style="">group</span>
+                <span class="" style="">Mentors</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-colors duration-200 font-['Work_Sans'] font-semibold text-sm tracking-tight"
+                href="#" style="">
+                <span class="material-symbols-outlined text-xl" style="">insights</span>
+                <span class="" style="">Advisor Insights</span>
+            </a>
+        </div>
+        <div class="mt-auto border-t border-outline-variant/10 pt-6 px-2">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="relative">
+                    <img alt="Student profile picture" class="w-10 h-10 rounded-full object-cover"
+                        data-alt="Professional studio portrait of a young man with dark hair and a neutral expression, clean academic setting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE7xwK1KbM_5UbILGIOkLKuLw0NyX4m6G0uav7lN_CXjC-26z4P4ijJOCn60AUvhSzvdNpZX_8ATbta3nyIPhaYV5nWaFu06qwD4YPWEfsMtX4z3Nu_L_ix_ss74kaGpyoneutKGUFusP0rSis3Lwc-YjZ3tdnjuGihEJMcRAy6BlMx3S78ZJ-nSNtTi1hBN4v-tR4im6FcEJGAcY1oh7YLB8b_4oGnmq0mU3au9VgMU1J8UvGqzC5ofMuihsDO5aPgcy1tiA05pNa"
+                        style="" />
+                    <div
+                        class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-tertiary rounded-full border-2 border-[#f6f3f2]">
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-on-surface" style="">Jordan Chen</p>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-wider" style="">Senior Student</p>
+                </div>
+            </div>
+            <button
+                class="w-full red-gradient-bg text-white py-2.5 rounded-lg text-sm font-bold tracking-tight hover:opacity-90 transition-opacity active:scale-[0.99]"
+                style="">
+                Book Advisor
+            </button>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+        <!-- TopAppBar -->
+        <header
+            class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#fcf9f8]/80 dark:bg-black/80 backdrop-blur-md h-16 flex justify-between items-center px-8 shadow-[0_20px_40px_rgba(111,0,34,0.06)]">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container" style="">verified</span>
+                <h1 class="font-['Work_Sans'] font-bold text-lg text-[#990033]" style="">Validated Skills</h1>
+            </div>
+        </header>
+        <!-- Canvas -->
+        <div class="pt-24 pb-12 px-12 max-w-6xl mx-auto">
+            <!-- Hero Section -->
+            <section class="mb-12 border-b border-outline-variant/20 pb-10">
+                <p class="text-primary-container font-semibold tracking-[0.2em] text-xs uppercase mb-2" style="">Student
+                    Academic Record</p>
+                <h2 class="font-display font-black text-5xl tracking-tighter text-on-surface" style="">Jordan Alexander
+                    Chen</h2>
+            </section>
+            <!-- Skill List Container -->
+            <section
+                class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(111,0,34,0.06)] overflow-hidden">
+                <div class="px-8 py-6 border-b border-surface-container">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline font-bold text-xl" style="">Skill Proficiency Matrix</h3>
+                    </div>
+                </div>
+                <!-- High-Density List -->
+                <div class="divide-y divide-surface-container skills-container">
+                    <!-- Item 1 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between skill-item">
+                        <div class="w-1/2">
+                            <p class="font-headline font-bold text-base text-on-surface skill-name" style="">Python</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold" style="">
+                                Data Engineering</p>
+                        </div>
+                        <div class="flex items-center gap-8"><span
+                                class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter bg-primary-container text-white skill-level">Mastery</span>
+                            <div class="flex items-center gap-2"><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">edit</span></button><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">delete</span></button></div>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between skill-item">
+                        <div class="w-1/2">
+                            <p class="font-headline font-bold text-base text-on-surface skill-name" style="">UX Research
+                            </p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold skill-category"
+                                style="">Human Factors</p>
+                        </div>
+                        <div class="flex items-center gap-8"><span
+                                class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter border border-primary text-primary skill-level">Advanced</span>
+                            <div class="flex items-center gap-2"><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">edit</span></button><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">delete</span></button></div>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between skill-item">
+                        <div class="w-1/2">
+                            <p class="font-headline font-bold text-base text-on-surface skill-name" style="">Strategic
+                                Communication</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold skill-category"
+                                style="">Management</p>
+                        </div>
+                        <div class="flex items-center gap-8"><span
+                                class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter border border-outline-variant text-on-surface-variant skill-level">Intermediate</span>
+                            <div class="flex items-center gap-2"><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">edit</span></button><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">delete</span></button></div>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between skill-item">
+                        <div class="w-1/2">
+                            <p class="font-headline font-bold text-base text-on-surface skill-name" style="">Cloud
+                                Architecture</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold skill-category"
+                                style="">AWS Solutions</p>
+                        </div>
+                        <div class="flex items-center gap-8"><span
+                                class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter border border-primary text-primary skill-level">Advanced</span>
+                            <div class="flex items-center gap-2"><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">edit</span></button><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">delete</span></button></div>
+                        </div>
+                    </div>
+                    <!-- Item 5 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between skill-item">
+                        <div class="w-1/2">
+                            <p class="font-headline font-bold text-base text-on-surface skill-name" style="">React
+                                Framework</p>
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold skill-category"
+                                style="">Front-End Development</p>
+                        </div>
+                        <div class="flex items-center gap-8"><span
+                                class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter bg-primary-container text-white skill-level">Mastery</span>
+                            <div class="flex items-center gap-2"><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">edit</span></button><button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-skill-btn"><span
+                                        class="material-symbols-outlined text-xl">delete</span></button></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-surface-container-low/30 border-t border-surface-container"><button
+                        class="w-full flex items-center justify-center gap-2 bg-primary-container text-white py-4 rounded-lg font-bold hover:opacity-90 transition-opacity active:scale-[0.99] add-skill-btn"><span
+                            class="material-symbols-outlined">add_circle</span>Add New Skill Record</button></div>
+            </section>
+            <!-- Metadata/Academic Verification Badge -->
+        </div>
+    </main>
+</body>
+
+</html>
