@@ -48,11 +48,18 @@ export default {
   markAsRead
 };
 
+// Function to mark a specific notification as read
+
 function markAsRead(id) {
+    // Find the notification in the array that matches the given ID
   const notification = notifications.find(n => n.notification_id === id);
 
   if (!notification) return null;
 
+
+    // Return the updated notification object
   notification.status = "read";
+
+    // Return the updated notification object
   return notification;
 }
