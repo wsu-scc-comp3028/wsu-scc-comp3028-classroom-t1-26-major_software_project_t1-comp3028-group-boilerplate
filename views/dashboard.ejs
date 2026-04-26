@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link rel="stylesheet" href="/stylesheets/dashboard.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CareerLaunch</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/alerts">Alerts</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Student Progress Dashboard</h2>
+
+      <section>
+        <h3>Student Details</h3>
+        <p><strong>Name:</strong> <%= student.firstName %> <%= student.lastName %></p>
+        <p><strong>Course:</strong> <%= student.course %></p>
+      </section>
+
+      <section>
+        <h3>Progress Summary</h3>
+        <p><strong>Completed Activities:</strong> <%= completedActivities %></p>
+        <p><strong>Readiness Score:</strong> <%= readinessScore %></p>
+        <p><strong>Readiness Band:</strong> <%= readinessBand %></p>
+        <p><strong>Latest Risk Band:</strong> <%= latestRiskBand %></p>
+      </section>
+
+      <section>
+        <h3>Skill Growth</h3>
+        <ul>
+          <% skillGrowth.forEach((skill) => { %>
+            <li><%= skill.name %> - Level <%= skill.level %></li>
+          <% }) %>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Recent Activities</h3>
+        <ul>
+          <% recentActivities.forEach((activity) => { %>
+            <li>
+              <%= activity.title %> - <%= activity.type %> - <%= activity.completedAt %>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link rel="stylesheet" href="/stylesheets/alerts.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CareerLaunch</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/alerts">Alerts</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Career Risk Alerts</h2>
+
+      <section>
+        <h3>Student Details</h3>
+        <p><strong>Name:</strong> <%= student.firstName %> <%= student.lastName %></p>
+        <p><strong>Readiness Score:</strong> <%= readinessScore %></p>
+        <p><strong>Current Risk Band:</strong> <%= currentRiskBand %></p>
+      </section>
+
+      <section>
+        <h3>Active Alerts</h3>
+        <% if (alerts.length === 0) { %>
+          <p>No alerts found.</p>
+        <% } else { %>
+          <ul>
+            <% alerts.forEach((alert) => { %>
+              <li>
+                <strong><%= alert.riskLevel %></strong> -
+                <%= alert.reason %> -
+                Status: <%= alert.status %>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>

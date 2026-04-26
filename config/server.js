@@ -9,7 +9,6 @@ export const port = 3000;
 
 
 /**
- * Set up the server with boilerplate middleware
  * 
  * @param {Object} app - The Express application object.
  */
@@ -43,15 +42,8 @@ export function errorHandling(app) {
         res.locals.message = err.message;
         res.locals.error = req.app.get('env') === 'development' ? err : {};
     
-        // Render the error page
+        // shows the error page
         res.status(err.status || 500);
         res.render('error', { title: 'Error' });
     });
 }
-import app from '../app.js';
-
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`CareerLaunch app running on http://localhost:${PORT}`);
-});
