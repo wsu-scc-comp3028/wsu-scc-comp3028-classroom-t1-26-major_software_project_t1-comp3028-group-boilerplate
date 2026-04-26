@@ -1,0 +1,32 @@
+<h1>Opportunity Search</h1>
+
+<form method="GET" action="/opportunities">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search opportunities" 
+        value="<%= search %>"
+    >
+
+    <select name="type">
+        <option value="">All Types</option>
+        <option value="Internship" <%= type === 'Internship' ? 'selected' : '' %>>Internship</option>
+        <option value="Workshop" <%= type === 'Workshop' ? 'selected' : '' %>>Workshop</option>
+        <option value="Graduate Role" <%= type === 'Graduate Role' ? 'selected' : '' %>>Graduate Role</option>
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+<% if (opportunities.length === 0) { %>
+    <p>No opportunities found.</p>
+<% } %>
+
+<% opportunities.forEach(opportunity => { %>
+    <div>
+        <h2><%= opportunity.title %></h2>
+        <p><%= opportunity.type %></p>
+        <p><%= opportunity.description %></p>
+        <p>Skills: <%= opportunity.skills.join(', ') %></p>
+    </div>
+<% }) %>
