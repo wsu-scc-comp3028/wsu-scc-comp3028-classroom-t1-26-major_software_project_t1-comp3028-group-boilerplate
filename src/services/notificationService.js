@@ -1,4 +1,5 @@
 // Temporary notification data used before connecting to a real database
+// This simulates stored notifications for testing and development
 
 const notifications = [
   {
@@ -43,5 +44,15 @@ function getNotificationsByUser(userId) {
 
 // Export the function so other files can use it
 export default {
-  getNotificationsByUser
+  getNotificationsByUser,
+  markAsRead
 };
+
+function markAsRead(id) {
+  const notification = notifications.find(n => n.notification_id === id);
+
+  if (!notification) return null;
+
+  notification.status = "read";
+  return notification;
+}

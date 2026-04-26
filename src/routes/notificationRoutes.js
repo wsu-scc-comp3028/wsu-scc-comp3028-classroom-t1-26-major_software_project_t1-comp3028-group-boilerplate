@@ -24,6 +24,18 @@ router.get('/notifications/:userId', (req, res) => {
   });
 });
 
+router.patch('/notifications/:id/read', (req, res) => {
+  const id = Number(req.params.id);
+
+  const notification = notificationService.markAsRead(id);
+
+  if (!notification) {
+    return res.status(404).json({ success: false, message: "Notification not found" });
+  }
+
+  res.json({ success: true, data: notification });
+});
+
 // Export the router so app.js can use it
 
 export default router;
