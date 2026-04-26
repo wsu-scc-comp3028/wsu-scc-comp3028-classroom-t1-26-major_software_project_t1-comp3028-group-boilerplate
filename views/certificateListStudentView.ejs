@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Digital Credentials | Academic Authority</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#003c31",
+                        "tertiary-fixed": "#abf0dc",
+                        "surface": "#fcf9f8",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffd9dc",
+                        "outline": "#8d7072",
+                        "on-surface": "#1b1c1c",
+                        "inverse-primary": "#ffb2ba",
+                        "secondary-container": "#fd95a2",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#7a2c39",
+                        "on-primary-fixed": "#400010",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-fixed-dim": "#ffb2ba",
+                        "surface-variant": "#e4e2e1",
+                        "on-tertiary-fixed": "#002019",
+                        "secondary": "#974350",
+                        "surface-container-highest": "#e4e2e1",
+                        "primary": "#6f0022",
+                        "tertiary-fixed-dim": "#8fd4c0",
+                        "outline-variant": "#e1bec0",
+                        "secondary-fixed-dim": "#ffb2ba",
+                        "on-primary-container": "#ffa1ab",
+                        "on-surface-variant": "#594043",
+                        "primary-container": "#990033",
+                        "on-secondary-fixed": "#400110",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#005546",
+                        "on-tertiary-fixed-variant": "#005142",
+                        "surface-tint": "#b52045",
+                        "background": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "surface-bright": "#fcf9f8",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-tertiary-container": "#83c8b4",
+                        "on-secondary-container": "#782b38",
+                        "surface-container": "#f0eded",
+                        "on-primary-fixed-variant": "#910030",
+                        "on-background": "#1b1c1c",
+                        "inverse-surface": "#303030",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffd9dc",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Work Sans"],
+                        "display": ["Work Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .red-gradient-bg {
+            background: linear-gradient(135deg, #990033 0%, #6f0022 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- SideNavBar Component -->
+    <aside
+        class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f6f3f2] dark:bg-[#1A1A1A] flex flex-col py-8 px-4 border-r-0 font-['Work_Sans'] font-medium text-sm transition-all duration-300">
+        <div class="mb-10 px-4">
+            <div class="flex items-center gap-3 mb-2">
+                <div
+                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden shadow-sm">
+                    <img alt="Institution Logo" class="w-full h-full object-cover"
+                        data-alt="professional academic institution logo with minimalist shield emblem in deep crimson and white"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnRcdC2gwt7G2rFh6sAqkvM_5A6-meuCi7_ZHGQHq6xvg1JyOQnuytJrBBQO0sUq2RhOCs_4yLmfowc9sI7-qJodnqVDWUNh4sZNaCZ_AvnLAn5SAjjHCOjIXyDlr_7yzGAR_uPrYgMg-bFM95xcaJQAqWei9I4HclBw_BuvBk41a6n7ANMjBZ3Kom-_NyKuVm23Y59Dy3uFf6ti-V5bb_6Dsp-WqSzqdYdCTf0u0rA6kw4gl9pG2ilK8OI_r-3NbG8Nn2_e69tIUv" />
+                </div>
+                <div>
+                    <h1 class="text-lg font-black text-[#990033] uppercase tracking-widest leading-none">Student Records
+                    </h1>
+                    <p class="text-[10px] text-neutral-500 uppercase tracking-tighter mt-1 font-bold">University Portal
+                    </p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 text-neutral-600 hover:bg-[#eae7e7] transition-all rounded-lg group"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-[#990033] font-bold relative before:content-[''] before:absolute before:left-0 before:w-1 before:h-6 before:bg-[#990033] before:rounded-r-full transition-all group bg-[#eae7e7]/50 rounded-lg"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="account_box">account_box</span>
+                <span>Portfolio</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-neutral-600 hover:bg-[#eae7e7] transition-all rounded-lg group"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="query_stats">query_stats</span>
+                <span>Skill Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-neutral-600 hover:bg-[#eae7e7] transition-all rounded-lg group"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="school">school</span>
+                <span>Mentors</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-neutral-600 hover:bg-[#eae7e7] transition-all rounded-lg group"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="psychology">psychology</span>
+                <span>Advisor Insights</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-4 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 text-neutral-600 hover:bg-[#eae7e7] transition-all rounded-lg group"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="help">help</span>
+                <span>Support</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-neutral-600 hover:bg-[#eae7e7] transition-all rounded-lg group"
+                href="#">
+                <span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Canvas Area -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        <!-- TopAppBar Component -->
+        <header
+            class="w-full sticky top-0 z-40 bg-[#fcf9f8]/80 backdrop-blur-md flex justify-between items-center px-12 h-16 shadow-[0_20px_40px_rgba(111,0,34,0.06)] font-['Work_Sans'] text-sm tracking-tight">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">verified</span>
+                <span class="text-lg font-bold tracking-tight text-[#990033]">Academic Authority</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-neutral-400 text-lg">search</span>
+                    <input
+                        class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-lg focus:ring-1 focus:ring-primary-container/20 w-64 text-xs font-body"
+                        placeholder="Search records..." type="text" />
+                </div>
+                <div class="flex items-center gap-4 text-neutral-500">
+                    <button class="material-symbols-outlined hover:text-[#6f0022] transition-colors duration-200"
+                        data-icon="notifications">notifications</button>
+                    <button class="material-symbols-outlined hover:text-[#6f0022] transition-colors duration-200"
+                        data-icon="settings">settings</button>
+                    <div class="h-8 w-8 rounded-full border border-outline-variant/30 overflow-hidden ml-2">
+                        <img alt="Student Profile" class="w-full h-full object-cover"
+                            data-alt="close-up portrait of a young professional student with short black hair and glasses, studio lighting, professional attire"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCksvigjkWc2uwhdlcgqPHGlPta_Yz9ITJYF2mB7dWCVhv-5czA3P7Dsi6EYCUV6sHS8DACJS8stwBnXZpONYnOevnWhqBPGB7Ie2fS6TL8aIpw8o8hQTDPImd__aX-03gGtmyJgyRgb3NjwYNWZXwgI0V-eNO0GT87WsFxc-mWxKu46Nrwf6Gf5OtPEqQHVI-1v1_My00Nsl108bP_X6aGKuPeApelBFvVM6nftyGUPOpoQVvCpk9M_n7UQIWp9VKXzDbQ5zfBSapG" />
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Content Section -->
+        <div class="pt-24 pb-12 px-12 max-w-6xl w-full mx-auto">
+            <!-- Hero Section -->
+            <section class="mb-12 border-b border-outline-variant/20 pb-10">
+                <p class="text-primary-container font-semibold tracking-[0.2em] text-xs uppercase mb-2">Student Academic
+                    Record</p>
+                <h2 class="font-display font-black text-5xl tracking-tighter text-on-surface">Jordan Alexander Chen</h2>
+            </section>
+            <!-- Credentials Container -->
+            <section
+                class="bg-surface-container-lowest rounded-xl shadow-[0_20px_40px_rgba(111,0,34,0.06)] overflow-hidden credentials-section">
+                <div class="px-8 py-6 border-b border-surface-container">
+                    <h3 class="font-headline font-bold text-xl">Academic Portfolio - Digital Credentials</h3>
+                </div>
+                <div class="divide-y divide-surface-container credentials-container">
+                    <!-- Record 1 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between credential-card">
+                        <div class="w-1/2">
+                            <h3 class="font-headline font-bold text-base text-on-surface credential-name">Google Data
+                                Analytics Professional Certificate</h3>
+                            <p
+                                class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold credential-source">
+                                Coursera</p>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <a class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter bg-primary-container text-white"
+                                href="#">Verification Link</a>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Record 2 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between credential-card">
+                        <div class="w-1/2">
+                            <h3 class="font-headline font-bold text-base text-on-surface credential-name">AWS Certified
+                                Solutions Architect</h3>
+                            <p
+                                class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold credential-source">
+                                Amazon Web Services</p>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <a class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter bg-primary-container text-white"
+                                href="#">Verification Link</a>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Record 3 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between credential-card">
+                        <div class="w-1/2">
+                            <h3 class="font-headline font-bold text-base text-on-surface credential-name">Advanced UX
+                                Research Specialization</h3>
+                            <p
+                                class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold credential-source">
+                                Coursera</p>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <a class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter bg-primary-container text-white"
+                                href="#">Verification Link</a>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Record 4 -->
+                    <div
+                        class="group hover:bg-surface-container-low transition-colors px-8 py-5 flex items-center justify-between credential-card">
+                        <div class="w-1/2">
+                            <h3 class="font-headline font-bold text-base text-on-surface credential-name">Strategic
+                                Management Certification</h3>
+                            <p
+                                class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold credential-source">
+                                Harvard Online</p>
+                        </div>
+                        <div class="flex items-center gap-8">
+                            <a class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter bg-primary-container text-white"
+                                href="#">Verification Link</a>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors edit-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button
+                                    class="p-2 text-primary-container hover:bg-surface-container-high rounded-full transition-colors delete-credential-btn">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Add Button Section -->
+                <div class="p-6 bg-surface-container-low/30 border-t border-surface-container">
+                    <button
+                        class="w-full flex items-center justify-center gap-2 bg-primary-container text-white py-4 rounded-lg font-bold hover:opacity-90 transition-opacity active:scale-[0.99] add-credential-btn">
+                        <span class="material-symbols-outlined">add_circle</span>
+                        <span>Add New Certificate Record</span>
+                    </button>
+                </div>
+            </section>
+            <!-- Footer Meta -->
+            <div class="mt-24 mb-12 flex items-center justify-between opacity-40">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-neutral-600">© 2024 Academic Authority
+                    Systems</p>
+                <div class="flex gap-8">
+                    <a class="text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#">Credential Policy</a>
+                    <a class="text-[10px] font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#">Privacy Standards</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
