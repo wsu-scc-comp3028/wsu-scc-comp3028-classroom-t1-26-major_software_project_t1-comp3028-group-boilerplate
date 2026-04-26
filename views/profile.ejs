@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Jordan Alexander Chen | Portfolio - CareerLaunch</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8d7072",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#b52045",
+                        "inverse-surface": "#303030",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface-variant": "#594043",
+                        "outline-variant": "#e1bec0",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffd9dc",
+                        "primary-fixed-dim": "#ffb2ba",
+                        "on-primary-container": "#ffa1ab",
+                        "surface-container-highest": "#e4e2e1",
+                        "tertiary-container": "#005546",
+                        "surface": "#fcf9f8",
+                        "on-tertiary-fixed": "#002019",
+                        "inverse-primary": "#ffb2ba",
+                        "secondary-container": "#fd95a2",
+                        "primary-container": "#990033",
+                        "on-primary-fixed": "#400010",
+                        "tertiary": "#003c31",
+                        "on-tertiary-container": "#83c8b4",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#8fd4c0",
+                        "on-secondary-fixed-variant": "#7a2c39",
+                        "on-primary-fixed-variant": "#910030",
+                        "on-secondary-fixed": "#400110",
+                        "secondary": "#974350",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1c",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-surface": "#1b1c1c",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb2ba",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-fixed": "#abf0dc",
+                        "surface-variant": "#e4e2e1",
+                        "primary": "#6f0022",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0eded",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffd9dc",
+                        "on-tertiary-fixed-variant": "#005142",
+                        "on-secondary-container": "#782b38"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Work Sans"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .premium-gradient {
+            background: linear-gradient(135deg, #990033 0%, #6f0022 100%);
+        }
+
+        .glass-nav {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .custom-shadow {
+            box-shadow: 0 20px 40px rgba(111, 0, 34, 0.06);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- SideNavBar -->
+    <aside class="flex flex-col h-screen fixed left-0 top-0 z-40 bg-[#f6f3f2] dark:bg-[#1A1A1A] w-64 border-r-0">
+        <div class="px-6 py-8">
+            <h1 class="text-[#990033] font-black tracking-tight text-2xl">CareerLaunch</h1>
+            <p class="text-xs uppercase tracking-[0.05em] font-medium opacity-60 mt-1">Academic Authority</p>
+        </div>
+        <nav class="flex-1 px-2 space-y-1">
+            <!-- Active State: Portfolio -->
+            <a class="flex items-center space-x-3 text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 py-3 px-4 hover:text-[#990033] hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 text-[#990033] font-bold border-l-4 border-[#990033] bg-[#fcf9f8] dark:bg-[#000000] py-3 px-4 transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                <span class="text-sm font-medium">Portfolio</span>
+            </a>
+            <a class="flex items-center space-x-3 text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 py-3 px-4 hover:text-[#990033] hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                <span class="text-sm font-medium">Skill Analytics</span>
+            </a>
+            <a class="flex items-center space-x-3 text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 py-3 px-4 hover:text-[#990033] hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                <span class="text-sm font-medium">Mentors</span>
+            </a>
+            <a class="flex items-center space-x-3 text-[#2D2D2D] dark:text-[#F4F4F4] opacity-70 py-3 px-4 hover:text-[#990033] hover:bg-[#eae7e7] dark:hover:bg-[#2D2D2D] transition-all duration-200 ease-in-out"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="psychology_alt">psychology_alt</span>
+                <span class="text-sm font-medium">Advisor Insights</span>
+            </a>
+        </nav>
+        <div class="p-6">
+            <button
+                class="w-full premium-gradient text-white py-3 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">
+                Book Advisor
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen relative">
+        <!-- TopNavBar -->
+        <header class="flex justify-between items-center w-full px-8 py-3 h-16 sticky top-0 z-30 glass-nav border-b-0">
+            <div class="flex items-center space-x-6">
+                <button
+                    class="relative text-[#2D2D2D] dark:text-[#F4F4F4] hover:bg-[#eae7e7] p-2 rounded-sm transition-colors">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-surface"></span>
+                </button>
+            </div>
+        </header>
+        <!-- Profile Content -->
+        <div class="p-10 space-y-10">
+            <!-- Student Identity Section (Hero) -->
+            <section class="grid grid-cols-12 gap-8 items-end">
+                <div class="col-span-8">
+                    <h1 class="text-5xl font-black text-on-surface leading-tight tracking-tighter">Jordan Alexander Chen
+                    </h1>
+                </div>
+                <div class="col-span-4 flex flex-col items-end space-y-4">
+                </div>
+            </section>
+            <!-- Bento Layout: Skills & Credentials -->
+            <section class="grid grid-cols-3 gap-6">
+                <!-- Validated Skills (Bento Card) -->
+                <div class="col-span-2 bg-surface-container-low p-8 rounded-lg space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary"
+                                    data-icon="verified">verified</span>
+                                Validated Skill Architecture
+                            </h3>
+                            <div class="flex items-center gap-1 text-primary">
+                                <button class="p-0.5 hover:bg-primary/10 rounded transition-colors">
+                                    <span class="material-symbols-outlined text-base">add</span>
+                                </button>
+                                <button class="p-0.5 hover:bg-primary/10 rounded transition-colors">
+                                    <span class="material-symbols-outlined text-base">edit</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8 skills-container">
+                        <div class="space-y-4">
+                            <div class="skill-item">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+                                    <span>Predictive Modeling</span>
+                                    <span class="text-primary">Advanced</span>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+                                    <span>UX Architecture</span>
+                                    <span class="text-primary">Advanced</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="skill-item">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+                                    <span>SQL / Data Pipelines</span>
+                                    <span class="text-primary">Mastery</span>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider">
+                                    <span>Strategic Communication</span>
+                                    <span class="text-primary">Intermediate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-4 mt-2 border-t border-outline-variant/10 flex justify-end">
+                        <button class="text-primary text-xs font-bold hover:underline uppercase tracking-wider">View
+                            All</button>
+                    </div>
+                </div>
+                <!-- Digital Credentials -->
+                <div class="bg-surface-container-highest p-8 rounded-lg flex flex-col">
+                    <div class="flex items-center gap-3 mb-6">
+                        <h3 class="text-xl font-bold">Digital Credentials</h3>
+                        <button
+                            class="ml-auto text-primary text-xs font-bold hover:underline uppercase tracking-wider">View
+                            All</button>
+                        <div class="flex items-center gap-1 text-primary">
+                            <button class="p-0.5 hover:bg-primary/10 rounded transition-colors add-credential-btn">
+                                <span class="material-symbols-outlined text-base">add</span>
+                            </button>
+                            <button class="p-0.5 hover:bg-primary/10 rounded transition-colors edit-credential-btn">
+                                <span class="material-symbols-outlined text-base">edit</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-4 flex-1 credentials-container">
+                        <div
+                            class="flex items-center space-x-4 p-3 bg-surface-container-lowest rounded border border-outline-variant/10 credential-card">
+                            <div>
+                                <p class="text-sm font-bold leading-tight">Data Integrity Certificate</p>
+                                <p class="text-[10px] uppercase opacity-60">Verified by Microsoft</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center space-x-4 p-3 bg-surface-container-lowest rounded border border-outline-variant/10 credential-card">
+                            <div>
+                                <p class="text-sm font-bold leading-tight">Leadership Excellence</p>
+                                <p class="text-[10px] uppercase opacity-60">WSU Honors Society</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center space-x-4 p-3 bg-surface-container-lowest rounded border border-outline-variant/10 credential-card">
+                            <div>
+                                <p class="text-sm font-bold leading-tight">Ethical AI Research</p>
+                                <p class="text-[10px] uppercase opacity-60">Course Verified</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="mt-6 text-xs font-bold border border-outline-variant/30 py-2 hover:bg-surface-container-low transition-colors">SHARE
+                        EXTERNAL PORTFOLIO</button>
+                </div>
+            </section>
+            <!-- Professional Practice Units Section -->
+            <section class="space-y-6">
+                <div class="flex items-baseline justify-between">
+                    <div class="flex items-center gap-3">
+                        <h2 class="text-3xl font-black tracking-tight">Professional Practice Units</h2>
+                        <div class="flex items-center gap-1 text-primary">
+                            <button class="p-0.5 hover:bg-primary/10 rounded transition-colors">
+                                <span class="material-symbols-outlined text-base">add</span>
+                            </button>
+                            <button class="p-0.5 hover:bg-primary/10 rounded transition-colors">
+                                <span class="material-symbols-outlined text-base">edit</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="h-[1px] flex-1 mx-8 bg-outline-variant/20"></div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] opacity-40">Section 04 / Core
+                        Competencies</span>
+                </div>
+                <div class="grid grid-cols-4 gap-6 milestones-container">
+                    <div
+                        class="group relative overflow-hidden bg-surface-container-low rounded-sm flex flex-col p-6 border border-outline-variant/10 py-8 milestone-card">
+                        <button
+                            class="absolute top-4 right-4 text-primary opacity-40 hover:opacity-100 transition-opacity p-1 rounded hover:bg-primary/5 delete-milestone-btn">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                        <div class="space-y-2">
+                            <p class="text-[10px] font-bold uppercase tracking-widest opacity-60">Case Study 01</p>
+                            <h4 class="text-lg font-bold leading-tight text-on-surface">Urban Analytics &amp; Flow
+                                Systems</h4>
+                            <p class="text-[10px] font-bold text-primary uppercase mt-1 mt-2">ANALYTICS</p>
+                        </div>
+                    </div>
+                    <div
+                        class="group relative overflow-hidden bg-surface-container-low rounded-sm flex flex-col p-6 border border-outline-variant/10 py-8 milestone-card">
+                        <button
+                            class="absolute top-4 right-4 text-primary opacity-40 hover:opacity-100 transition-opacity p-1 rounded hover:bg-primary/5 delete-milestone-btn">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                        <div class="space-y-2">
+                            <p class="text-[10px] font-bold uppercase tracking-widest opacity-60">Case Study 02</p>
+                            <h4 class="text-lg font-bold leading-tight text-on-surface">Human Centered Design Sprint
+                            </h4>
+                            <p class="text-[10px] font-bold text-primary uppercase mt-1 mt-2">UX DESIGN</p>
+                        </div>
+                    </div>
+                    <div
+                        class="group relative overflow-hidden bg-surface-container-low rounded-sm flex flex-col p-6 border border-outline-variant/10 py-8 milestone-card">
+                        <button
+                            class="absolute top-4 right-4 text-primary opacity-40 hover:opacity-100 transition-opacity p-1 rounded hover:bg-primary/5 delete-milestone-btn">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                        <div class="space-y-2">
+                            <p class="text-[10px] font-bold uppercase tracking-widest opacity-60">Internship</p>
+                            <h4 class="text-lg font-bold leading-tight text-on-surface">Predictive Policy @ MetroGov
+                            </h4>
+                            <p class="text-[10px] font-bold text-primary uppercase mt-1 mt-2">PLACEMENT</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>
