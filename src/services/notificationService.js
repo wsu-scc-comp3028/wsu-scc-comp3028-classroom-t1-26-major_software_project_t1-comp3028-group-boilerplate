@@ -1,3 +1,5 @@
+// Temporary notification data used before connecting to a real database
+
 const notifications = [
   {
     notification_id: 1,
@@ -33,10 +35,13 @@ const notifications = [
   }
 ];
 
+
+// Function to get all notifications that belong to a specific user
 function getNotificationsByUser(userId) {
   return notifications.filter(notification => notification.user_id === Number(userId));
 }
 
+// Export the function so other files can use it
 export default {
   getNotificationsByUser
 };
