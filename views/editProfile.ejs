@@ -6,6 +6,8 @@
 
 <p id="successMsg" style="color: green;"></p>
 
+<a href="/profile">Back to Profile</a>
+
 <h2>Add Skill</h2>
 <input type="text" id="skillInput" placeholder="Skill name" />
 <button type="button" onclick="addSkill()">Add Skill</button>
@@ -39,13 +41,14 @@
                 ' <button onclick="deleteSkill(this)">Delete</button>';
 
             document.getElementById('skillList').appendChild(li);
-
+            saveSkills();
             input.value = '';
         }
 
         function deleteSkill(button) {
             const li = button.parentElement;
             li.remove();
+            saveSkills();
         }
 
         function editSkill(button) {
@@ -66,6 +69,7 @@
                 li.innerHTML = input.value +
                     ' <button onclick="editSkill(this)">Edit</button>' +
                     ' <button onclick="deleteSkill(this)">Delete</button>';
+                saveSkills();
 
                 document.getElementById('successMsg').textContent = "Skill updated successfully";
             };
@@ -84,7 +88,22 @@
                 return;
             }
 
+            localStorage.setItem('profileName', name);
+            localStorage.setItem('profileEmail', email);
+
             document.getElementById('successMsg').textContent = "Profile updated successfully";
+        }
+
+        function saveSkills() {
+            const skillItems = document.querySelectorAll('#skillList li');
+            const skills = [];
+
+            skillItems.forEach(item => {
+                const skillText = item.firstChild.textContent.trim();
+                skills.push(skillText);
+            });
+
+            localStorage.setItem('profileSkills', JSON.stringify(skills));
         }
 
 

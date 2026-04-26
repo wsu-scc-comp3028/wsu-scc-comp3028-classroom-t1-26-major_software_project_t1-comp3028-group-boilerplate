@@ -1,4 +1,31 @@
 <h1>Profile Page</h1>
-<p>This is the user profile</p>
+
+<p><strong>Name:</strong> <span id="profileName">Not added yet</span></p>
+<p><strong>Email:</strong> <span id="profileEmail">Not added yet</span></p>
+
+<h2>Skills</h2>
+<ul id="profileSkills"></ul>
 
 <a href="/profile/edit">Edit Profile</a>
+
+<script>
+    const name = localStorage.getItem('profileName');
+    const email = localStorage.getItem('profileEmail');
+    const skills = JSON.parse(localStorage.getItem('profileSkills')) || ['JavaScript', 'Node.js'];
+
+    if (name) {
+        document.getElementById('profileName').textContent = name;
+    }
+
+    if (email) {
+        document.getElementById('profileEmail').textContent = email;
+    }
+
+    const skillList = document.getElementById('profileSkills');
+
+    skills.forEach(skill => {
+        const li = document.createElement('li');
+        li.textContent = skill;
+        skillList.appendChild(li);
+    });
+</script>
