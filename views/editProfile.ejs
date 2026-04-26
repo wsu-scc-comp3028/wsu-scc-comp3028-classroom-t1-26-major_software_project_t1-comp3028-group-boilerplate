@@ -50,14 +50,28 @@
 
         function editSkill(button) {
             const li = button.parentElement;
-
             const currentSkill = li.firstChild.textContent.trim();
 
-            const newSkill = prompt("Edit skill:", currentSkill);
+            li.innerHTML = '';
 
-            if (newSkill === null || newSkill === '') return;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentSkill;
 
-            li.firstChild.textContent = newSkill + ' ';
+            const saveButton = document.createElement('button');
+            saveButton.textContent = 'Save';
+            saveButton.onclick = function () {
+                if (input.value === '') return;
+
+                li.innerHTML = input.value +
+                    ' <button onclick="editSkill(this)">Edit</button>' +
+                    ' <button onclick="deleteSkill(this)">Delete</button>';
+
+                document.getElementById('successMsg').textContent = "Skill updated successfully";
+            };
+
+            li.appendChild(input);
+            li.appendChild(saveButton);
         }
 
 
