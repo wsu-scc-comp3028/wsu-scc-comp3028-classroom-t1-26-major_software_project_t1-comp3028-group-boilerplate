@@ -7,4 +7,3 @@ export const homeRouter = express.Router();
 homeRouter.get('/', home.showHome);
 
 export default homeRouter;
-
