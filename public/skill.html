@@ -40,7 +40,8 @@
     }
 
     input,
-    select {
+    select ,
+    textarea {
       width: 100%;
       padding: 12px;
       margin-top: 5px;
@@ -51,9 +52,13 @@
       font-size: 14px;
       background: #fafafa;
     }
-
+    textarea {
+  height: 80px;
+  resize: none;
+}
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       border-color: #4a7cff;
     }
 
@@ -105,22 +110,35 @@
     <h1>Add Skill</h1>
 
     <form id="skillForm">
-      <label>Skill Name</label>
-      <input id="skillName" placeholder="Enter skill name" />
+  <label>Skill Name</label>
+  <input id="skillName" placeholder="Enter skill name" required />
 
-      <label>Skill Level</label>
-      <select id="level">
-        <option value="">Select level</option>
-        <option value="Beginner">Beginner</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Advanced">Advanced</option>
-      </select>
+  <label>Skill Level</label>
+  <select id="level" required>
+    <option value="">Select level</option>
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+  </select>
 
-      <label>Category</label>
-      <input id="category" placeholder="Enter category" />
+  <label>Target Level</label>
+  <select id="targetLevel">
+    <option value="">Select target level</option>
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+  </select>
 
-      <button type="submit">Add Skill</button>
-    </form>
+  <label>Category</label>
+  <input id="category" placeholder="Enter category" />
+
+  <label>Progress (%)</label>
+  <input id="progress" type="number" min="0" max="100" placeholder="Enter progress 0-100" />
+
+  <label>Notes</label>
+  <textarea id="notes" placeholder="Write short notes"></textarea>
+  <button type="submit">Add Skill</button>
+</form>
 
     <div id="msg" class="message"></div>
 
