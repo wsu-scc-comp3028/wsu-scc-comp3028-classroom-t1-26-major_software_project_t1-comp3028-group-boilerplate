@@ -14,14 +14,20 @@ describe('REQ2 Add Skill', () => {
       .send({
         skillName: 'JavaScript',
         level: 'Intermediate',
-        category: 'Programming'
+        targetLevel: 'Advanced',
+        category: 'Programming',
+        progress: 50,
+        notes: 'Practising JavaScript weekly'
       });
 
     expect(res.statusCode).toBe(201);
     expect(res.body.message).toBe('Skill added successfully');
     expect(res.body.skill.skillName).toBe('JavaScript');
     expect(res.body.skill.level).toBe('Intermediate');
+    expect(res.body.skill.targetLevel).toBe('Advanced');
     expect(res.body.skill.category).toBe('Programming');
+    expect(res.body.skill.progress).toBe(50);
+    expect(res.body.skill.notes).toBe('Practising JavaScript weekly');
   });
 
   test('should return error if required fields are missing', async () => {
@@ -50,6 +56,23 @@ describe('REQ2 Add Skill', () => {
     expect(res.body.message).toBe('Invalid skill level');
   });
 
+  test('should return error if progress is outside 0 to 100', async () => {
+    const res = await request(app)
+      .post('/api/skills')
+      .set('Authorization', 'test-user-1')
+      .send({
+        skillName: 'React',
+        level: 'Beginner',
+        targetLevel: 'Advanced',
+        category: 'Frontend',
+        progress: 150,
+        notes: 'Learning React'
+      });
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.message).toBe('Progress must be between 0 and 100');
+  });
+
   test('should return access denied if no token is provided', async () => {
     const res = await request(app)
       .post('/api/skills')
@@ -69,7 +92,10 @@ describe('REQ2 Add Skill', () => {
       .send({
         skillName: 'HTML',
         level: 'Beginner',
-        category: 'Frontend'
+        targetLevel: 'Intermediate',
+        category: 'Frontend',
+        progress: 30,
+        notes: 'Basic HTML practice'
       });
 
     const res = await request(app)
@@ -80,5 +106,6 @@ describe('REQ2 Add Skill', () => {
     expect(res.body.message).toBe('Skills retrieved successfully');
     expect(res.body.skills.length).toBe(1);
     expect(res.body.skills[0].skillName).toBe('HTML');
+    expect(res.body.skills[0].progress).toBe(30);
   });
 });
