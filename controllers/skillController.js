@@ -1,46 +1,47 @@
-import { createSkill, getAllSkills, getSkillsByUserId } from '../models/skillModel.js';
+import { skills } from "../models/skillModel.js";
 
 export const addSkill = (req, res) => {
-  try {
-    const { skillName, level, category } = req.body;
+  const { skillName, level, targetLevel, category, progress, notes } = req.body;
 
-    if (!skillName || !level) {
-      return res.status(400).json({ message: 'Skill name and level are required' });
-    }
-
-    const validLevels = ['Beginner', 'Intermediate', 'Advanced'];
-    if (!validLevels.includes(level)) {
-      return res.status(400).json({ message: 'Invalid skill level' });
-    }
-
-    const newSkill = {
-      id: Date.now().toString(),
-      userId: req.userId || 'guest',
-      skillName,
-      level,
-      category: category || ''
-    };
-
-    createSkill(newSkill);
-
-    return res.status(201).json({
-      message: 'Skill added successfully',
-      skill: newSkill
-    });
-  } catch (error) {
-    return res.status(500).json({ message: 'Server error' });
+  if (!skillName || !level) {
+    return res.status(400).json({ message: "Skill name and level are required" });
   }
+
+  const validLevels = ["Beginner", "Intermediate", "Advanced"];
+  if (!validLevels.includes(level)) {
+    return res.status(400).json({ message: "Invalid skill level" });
+  }
+
+  const progressNumber = Number(progress || 0);
+
+  if (progressNumber < 0 || progressNumber > 100) {
+    return res.status(400).json({ message: "Progress must be between 0 and 100" });
+  }
+
+  const newSkill = {
+    id: skills.length + 1,
+    userId: req.userId,
+    skillName,
+    level,
+    targetLevel,
+    category,
+    progress: progressNumber,
+    notes
+  };
+
+  skills.push(newSkill);
+
+  return res.status(201).json({
+    message: "Skill added successfully",
+    skill: newSkill
+  });
 };
 
 export const getSkills = (req, res) => {
-  try {
-    const userSkills = req.userId ? getSkillsByUserId(req.userId) : getAllSkills();
+  const userSkills = skills.filter(skill => skill.userId === req.userId);
 
-    return res.status(200).json({
-      message: 'Skills retrieved successfully',
-      skills: userSkills
-    });
-  } catch (error) {
-    return res.status(500).json({ message: 'Server error' });
-  }
+  return res.status(200).json({
+    message: "Skills retrieved successfully",
+    skills: userSkills
+  });
 };
