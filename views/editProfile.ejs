@@ -1,0 +1,110 @@
+<h1>Edit Profile</h1>
+
+<input type="text" id="name" placeholder="Name" />
+<input type="email" id="email" placeholder="Email" />
+<button type="button" onclick="saveProfile()">Save Profile</button>
+
+<p id="successMsg" style="color: green;"></p>
+
+<a href="/profile">Back to Profile</a>
+
+<h2>Add Skill</h2>
+<input type="text" id="skillInput" placeholder="Skill name" />
+<button type="button" onclick="addSkill()">Add Skill</button>
+
+<br>
+
+<h2>Skills</h2>
+<ul id="skillList">
+    <li>
+        JavaScript
+        <button onclick="editSkill(this)">Edit</button>
+        <button onclick="deleteSkill(this)">Delete</button>
+    </li>
+
+    <li>
+        Node.js
+        <button onclick="editSkill(this)">Edit</button>
+        <button onclick="deleteSkill(this)">Delete</button>
+    </li>
+
+    <script>
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const skill = input.value;
+
+            if (skill === '') return;
+
+            const li = document.createElement('li');
+            li.innerHTML = skill +
+                ' <button onclick="editSkill(this)">Edit</button>' +
+                ' <button onclick="deleteSkill(this)">Delete</button>';
+
+            document.getElementById('skillList').appendChild(li);
+            saveSkills();
+            input.value = '';
+        }
+
+        function deleteSkill(button) {
+            const li = button.parentElement;
+            li.remove();
+            saveSkills();
+        }
+
+        function editSkill(button) {
+            const li = button.parentElement;
+            const currentSkill = li.firstChild.textContent.trim();
+
+            li.innerHTML = '';
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentSkill;
+
+            const saveButton = document.createElement('button');
+            saveButton.textContent = 'Save';
+            saveButton.onclick = function () {
+                if (input.value === '') return;
+
+                li.innerHTML = input.value +
+                    ' <button onclick="editSkill(this)">Edit</button>' +
+                    ' <button onclick="deleteSkill(this)">Delete</button>';
+                saveSkills();
+
+                document.getElementById('successMsg').textContent = "Skill updated successfully";
+            };
+
+            li.appendChild(input);
+            li.appendChild(saveButton);
+        }
+
+
+        function saveProfile() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+
+            if (name === '' || email === '') {
+                document.getElementById('successMsg').textContent = "Please fill all fields";
+                return;
+            }
+
+            localStorage.setItem('profileName', name);
+            localStorage.setItem('profileEmail', email);
+
+            document.getElementById('successMsg').textContent = "Profile updated successfully";
+        }
+
+        function saveSkills() {
+            const skillItems = document.querySelectorAll('#skillList li');
+            const skills = [];
+
+            skillItems.forEach(item => {
+                const skillText = item.firstChild.textContent.trim();
+                skills.push(skillText);
+            });
+
+            localStorage.setItem('profileSkills', JSON.stringify(skills));
+        }
+
+
+    </script>
